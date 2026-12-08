@@ -1,5 +1,68 @@
 # nellaihelpline.com
 
-Source for https://nellaihelpline.com, the helpline directory and visitor guide for Tirunelveli (Nellai) and Tenkasi districts.
+Source for https://nellaihelpline.com, the helpline directory and visitor guide for Tirunelveli (Nellai) and Tenkasi districts, in English and Tamil (`/ta/`).
 
-Publishing works like sakthivelraja.ai: DirectAdmin's Git tool pulls this repo's `main` branch into `domains/nellaihelpline.com/public_html`.
+Small PHP site with no database and no build step. PHP reads the listing files in `data/` and prints plain HTML pages, so Google sees every page in full.
+
+## Changing content (no coding)
+
+All listings are in four files. Edit them on GitHub in the browser (open the file, click the pencil, commit to a new branch, open a pull request).
+
+| File | What it holds |
+| --- | --- |
+| `data/site.json` | Site phone, WhatsApp number and email |
+| `data/emergency.json` | Emergency and helpline numbers, in groups |
+| `data/directory.json` | Directory categories (hospitals, government offices, transport, utilities) and their listings |
+| `data/places.json` | Tourist places for Tirunelveli and Tenkasi |
+
+Rules for a listing:
+
+- Every text field has an English version (`name`) and a Tamil version (`name_ta`). If the Tamil one is empty, English is shown.
+- `"verified": true` makes the number tap-to-call. `"verified": false` shows it greyed out with a "to be verified" badge. Use `false` until you have checked the number.
+- `district` is `tirunelveli`, `tenkasi` or `thoothukudi`.
+- `map` is what to search for in Google Maps.
+- A new category or place gets its own page automatically (`/directory/<slug>/`, `/visit/<slug>/`) and is added to the sitemap. The `slug` must be lowercase letters, numbers and dashes.
+- Places also have `season` (best months, 1-12, used for "In season now" and the trip planner), `cluster` (area grouping for the planner) and `hours` (typical visit time).
+- Place `kind` is one of `temple`, `food`, `river`, `waterfall`, `dam`, `wildlife`, `heritage`.
+
+"Did you know?" facts are in `data/places.json` under `facts`. Interface text (menu, headings, buttons) in both languages is in `inc/strings.php`.
+
+## Folder layout
+
+| Path | What it is |
+| --- | --- |
+| `index.php` | Router: matches each URL to a page |
+| `pages/` | One file per page type |
+| `inc/` | Shared code: settings, helpers, header and footer, interface text |
+| `data/` | Listing data (blocked from direct download) |
+| `assets/` | CSS, JavaScript (planner, filters, dark mode), self-hosted fonts, icons, hero illustration |
+| `.htaccess` | Sends page requests to `index.php`, blocks private folders, caching |
+| `robots.txt`, `llms.txt`, `site.webmanifest`, `og-image.jpg` | Search, AI and sharing files. The sitemap is built automatically at `/sitemap.xml` |
+| `router-dev.php` | Local preview only |
+
+## Preview on your computer
+
+```
+php -S localhost:8000 router-dev.php
+```
+
+Then open http://localhost:8000.
+
+## How publishing works
+
+Same as sakthivelraja.ai. DirectAdmin's Git tool pulls this repo's `main` branch into `domains/nellaihelpline.com/public_html`.
+
+1. Changes are made on a branch and opened as a pull request.
+2. Merge the pull request into `main`.
+3. In DirectAdmin, open **Advanced Features → Git**, open this repository, click **Pull**, then **Deploy**.
+
+### First-time setup (once)
+
+1. In DirectAdmin File Manager, download a backup of `domains/nellaihelpline.com/public_html`, then empty the folder (the old site's `login.php`, `images/` and other files should not stay online).
+2. **Advanced Features → Git → Create**: repository `https://github.com/jsvraja/nellai-help-line` (private, so add the deploy key DirectAdmin shows under the repo's GitHub **Settings → Deploy keys**), branch `main`, target `domains/nellaihelpline.com/public_html`.
+3. Click **Pull**, then **Deploy**.
+4. In **SSL Certificates**, make sure the certificate is active and **Force SSL with https redirect** is on.
+5. Open https://nellaihelpline.com/, https://nellaihelpline.com/ta/ and https://nellaihelpline.com/sitemap.xml to check.
+6. Add the site to Google Search Console and submit `https://nellaihelpline.com/sitemap.xml`.
+
+Needs PHP 8.0 or newer (DirectAdmin: **Domain Setup → PHP version**).

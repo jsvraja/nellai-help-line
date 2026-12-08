@@ -1,0 +1,41 @@
+# Nellai Help Line: send every page request to index.php (the router).
+Options -Indexes
+AddDefaultCharset UTF-8
+DirectoryIndex index.php
+
+RewriteEngine On
+
+# Send www.nellaihelpline.com to nellaihelpline.com.
+# (Turn on "Force SSL" for the domain in DirectAdmin to send http to https.)
+RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
+
+# Old pages from the previous site.
+RewriteRule ^login\.php$ / [R=301,L]
+
+# Keep code, data and the local preview script private.
+RewriteRule ^(inc|pages|data)(/|$) - [F,L]
+RewriteRule ^(router-dev\.php|README\.md)$ - [F,L]
+
+# Real files (CSS, images, robots.txt) are served as they are; everything else goes to the router.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^ index.php [QSA,L]
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 30 days"
+  ExpiresByType image/svg+xml "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType image/webp "access plus 30 days"
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/xml image/svg+xml
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+</IfModule>

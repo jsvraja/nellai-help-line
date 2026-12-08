@@ -1,0 +1,145 @@
+<?php
+// Shared setup: site settings, language, data loading and small helpers.
+declare(strict_types=1);
+
+const ROOT = __DIR__ . '/..';
+
+function site(): array
+{
+    static $site = null;
+    return $site ??= load_json('site');
+}
+
+function load_json(string $name): array
+{
+    static $cache = [];
+    if (!isset($cache[$name])) {
+        $path = ROOT . "/data/$name.json";
+        $data = json_decode((string) file_get_contents($path), true);
+        if (!is_array($data)) {
+            throw new RuntimeException("data/$name.json is missing or not valid JSON");
+        }
+        $cache[$name] = $data;
+    }
+    return $cache[$name];
+}
+
+/** Current language: 'en' or 'ta'. Set by the router. */
+function lang(?string $set = null): string
+{
+    static $lang = 'en';
+    if ($set !== null) {
+        $lang = $set === 'ta' ? 'ta' : 'en';
+    }
+    return $lang;
+}
+
+/** UI string in the current language. */
+function t(string $key): string
+{
+    static $strings = null;
+    $strings ??= require ROOT . '/inc/strings.php';
+    return $strings[lang()][$key] ?? $strings['en'][$key] ?? $key;
+}
+
+/** A data field in the current language, e.g. tr($place, 'name') reads name_ta in Tamil. */
+function tr(array $item, string $field): string
+{
+    if (lang() === 'ta' && !empty($item[$field . '_ta'])) {
+        return (string) $item[$field . '_ta'];
+    }
+    return (string) ($item[$field] ?? '');
+}
+
+function e(?string $s): string
+{
+    return htmlspecialchars((string) $s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+}
+
+/** Site path in the current language: url('visit/') gives /visit/ or /ta/visit/. */
+function url(string $path = '', ?string $forLang = null): string
+{
+    $l = $forLang ?? lang();
+    $path = ltrim($path, '/');
+    return ($l === 'ta' ? '/ta/' : '/') . $path;
+}
+
+function abs_url(string $path): string
+{
+    return rtrim(site()['base_url'], '/') . $path;
+}
+
+/** Digits and + only, for tel: links. */
+function tel(string $phone): string
+{
+    return preg_replace('/[^0-9+]/', '', $phone) ?? '';
+}
+
+/** Phone number markup: tap-to-call when verified, plain text with a badge when not. */
+function phone_html(array $item): string
+{
+    $phone = (string) ($item['phone'] ?? '');
+    if ($phone === '') {
+        return '<span class="badge">' . e(t('number_soon')) . '</span>';
+    }
+    if (!empty($item['verified'])) {
+        return '<a class="call" href="tel:' . e(tel($phone)) . '">' . e($phone) . '</a>';
+    }
+    return '<span class="phone-unverified">' . e($phone) . '</span> <span class="badge">' . e(t('to_verify')) . '</span>';
+}
+
+function maps_link(string $query): string
+{
+    return 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode($query);
+}
+
+function whatsapp_link(string $text = ''): string
+{
+    $n = preg_replace('/\D/', '', site()['whatsapp']);
+    return 'https://wa.me/' . $n . ($text !== '' ? '?text=' . rawurlencode($text) : '');
+}
+
+function find_by_slug(array $items, string $slug): ?array
+{
+    foreach ($items as $item) {
+        if (($item['slug'] ?? '') === $slug) {
+            return $item;
+        }
+    }
+    return null;
+}
+
+/** Current month (1-12) in India time. */
+function current_month(): int
+{
+    return (int) (new DateTimeImmutable('now', new DateTimeZone('Asia/Kolkata')))->format('n');
+}
+
+function in_season(array $place, ?int $month = null): bool
+{
+    return in_array($month ?? current_month(), $place['season'] ?? [], true);
+}
+
+function all_year(array $place): bool
+{
+    return count($place['season'] ?? []) === 12;
+}
+
+/** Short month names in the current language, 1-indexed. */
+function month_names(): array
+{
+    $m = explode(',', t('months'));
+    return array_combine(range(1, 12), $m);
+}
+
+/** Visual theme for a place kind: used for card colours. */
+function kind_theme(string $kind): string
+{
+    return match ($kind) {
+        'temple', 'heritage' => 'saffron',
+        'waterfall', 'river', 'dam' => 'water',
+        'wildlife' => 'forest',
+        'food' => 'sweet',
+        default => 'water',
+    };
+}

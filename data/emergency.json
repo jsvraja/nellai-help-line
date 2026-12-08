@@ -1,0 +1,52 @@
+{
+  "groups": [
+    {
+      "title": "Call first",
+      "title_ta": "முதலில் அழைக்க",
+      "items": [
+        {"name": "All emergencies (police, fire, ambulance)", "name_ta": "அனைத்து அவசர உதவி (காவல், தீ, ஆம்புலன்ஸ்)", "phone": "112", "verified": true},
+        {"name": "Police", "name_ta": "காவல்துறை", "phone": "100", "verified": true},
+        {"name": "Ambulance", "name_ta": "ஆம்புலன்ஸ்", "phone": "108", "verified": true},
+        {"name": "Fire and rescue", "name_ta": "தீயணைப்பு மற்றும் மீட்பு", "phone": "101", "verified": true}
+      ]
+    },
+    {
+      "title": "Women, children and elders",
+      "title_ta": "பெண்கள், குழந்தைகள், முதியோர்",
+      "items": [
+        {"name": "Women helpline (police)", "name_ta": "பெண்கள் உதவி எண் (காவல்)", "phone": "1091", "verified": true},
+        {"name": "Women helpline (Tamil Nadu)", "name_ta": "பெண்கள் உதவி எண் (தமிழ்நாடு)", "phone": "181", "verified": true},
+        {"name": "Child helpline", "name_ta": "குழந்தைகள் உதவி எண்", "phone": "1098", "verified": true},
+        {"name": "Elder helpline (Elderline)", "name_ta": "முதியோர் உதவி எண்", "phone": "14567", "verified": true},
+        {"name": "Mother and child ambulance", "name_ta": "தாய் சேய் ஆம்புலன்ஸ்", "phone": "102", "verified": true}
+      ]
+    },
+    {
+      "title": "Health",
+      "title_ta": "மருத்துவம்",
+      "items": [
+        {"name": "Health advice helpline (Tamil Nadu)", "name_ta": "மருத்துவ ஆலோசனை உதவி எண் (தமிழ்நாடு)", "phone": "104", "verified": true},
+        {"name": "Tirunelveli Medical College Hospital casualty", "name_ta": "திருநெல்வேலி மருத்துவக் கல்லூரி மருத்துவமனை அவசர சிகிச்சை", "phone": "+91 00000 00000", "verified": false},
+        {"name": "Tenkasi Government Hospital casualty", "name_ta": "தென்காசி அரசு மருத்துவமனை அவசர சிகிச்சை", "phone": "+91 00000 00000", "verified": false}
+      ]
+    },
+    {
+      "title": "Disaster, road and rail",
+      "title_ta": "பேரிடர், சாலை, ரயில்",
+      "items": [
+        {"name": "District disaster control room (floods, heavy rain)", "name_ta": "மாவட்ட பேரிடர் கட்டுப்பாட்டு அறை (வெள்ளம், கனமழை)", "phone": "1077", "verified": true},
+        {"name": "National highway emergency", "name_ta": "தேசிய நெடுஞ்சாலை அவசர உதவி", "phone": "1033", "verified": true},
+        {"name": "Railway help (security, medical, complaints)", "name_ta": "ரயில்வே உதவி (பாதுகாப்பு, மருத்துவம், புகார்)", "phone": "139", "verified": true},
+        {"name": "Gas (LPG) leak emergency", "name_ta": "எரிவாயு (LPG) கசிவு அவசர உதவி", "phone": "1906", "verified": true}
+      ]
+    },
+    {
+      "title": "Fraud and power",
+      "title_ta": "மோசடி மற்றும் மின்சாரம்",
+      "items": [
+        {"name": "Cyber crime and online fraud", "name_ta": "சைபர் குற்றம் மற்றும் ஆன்லைன் மோசடி", "phone": "1930", "verified": true},
+        {"name": "Electricity complaints (Minnagam)", "name_ta": "மின்சாரப் புகார் (மின்னகம்)", "phone": "94987 94987", "verified": false}
+      ]
+    }
+  ]
+}
