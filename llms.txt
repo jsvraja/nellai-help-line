@@ -1,0 +1,18 @@
+# Nellai Help Line
+
+> Helpline directory and visitor guide for Tirunelveli (Nellai) and Tenkasi districts, Tamil Nadu, India. English and Tamil.
+
+Nellai Help Line aims to be the first place anyone checks for a phone number, public service or tourist place in Tirunelveli and Tenkasi. People can also ask questions on WhatsApp.
+
+## Pages
+
+- [Emergency numbers](https://nellaihelpline.com/emergency/): police, ambulance, fire, women, child and elder helplines, disaster control room
+- [Directory](https://nellaihelpline.com/directory/): hospitals, government offices, transport, power and water
+- [Visit Nellai](https://nellaihelpline.com/visit/): temples, waterfalls (Courtallam, Papanasam, Agasthiyar Falls), dams, wildlife and food in both districts
+- [Ask us](https://nellaihelpline.com/contact/): WhatsApp, phone and email
+- [Tamil version](https://nellaihelpline.com/ta/)
+
+## Notes
+
+- Numbers marked "to be verified" on the site have not yet been confirmed.
+- In an emergency in India, call 112.

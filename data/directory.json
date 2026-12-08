@@ -1,0 +1,272 @@
+{
+  "categories": [
+    {
+      "slug": "hospitals",
+      "name": "Hospitals and blood banks",
+      "name_ta": "மருத்துவமனைகள் மற்றும் இரத்த வங்கிகள்",
+      "intro": "Government hospitals and blood banks in Tirunelveli and Tenkasi districts. For a life-threatening emergency, call 108 first.",
+      "intro_ta": "திருநெல்வேலி மற்றும் தென்காசி மாவட்ட அரசு மருத்துவமனைகள், இரத்த வங்கிகள். உயிர் ஆபத்து என்றால் முதலில் 108 அழைக்கவும்.",
+      "items": [
+        {
+          "name": "Tirunelveli Medical College Hospital",
+          "name_ta": "திருநெல்வேலி மருத்துவக் கல்லூரி மருத்துவமனை",
+          "area": "High Ground, Palayamkottai",
+          "area_ta": "ஹைகிரவுண்ட், பாளையங்கோட்டை",
+          "district": "tirunelveli",
+          "phone": "+91 00000 00000",
+          "verified": false,
+          "map": "Tirunelveli Medical College Hospital"
+        },
+        {
+          "name": "Blood bank, Tirunelveli Medical College Hospital",
+          "name_ta": "இரத்த வங்கி, திருநெல்வேலி மருத்துவக் கல்லூரி மருத்துவமனை",
+          "area": "High Ground, Palayamkottai",
+          "area_ta": "ஹைகிரவுண்ட், பாளையங்கோட்டை",
+          "district": "tirunelveli",
+          "phone": "+91 00000 00000",
+          "verified": false,
+          "map": "Tirunelveli Medical College Hospital Blood Bank"
+        },
+        {
+          "name": "Government Siddha Medical College Hospital",
+          "name_ta": "அரசு சித்த மருத்துவக் கல்லூரி மருத்துவமனை",
+          "area": "Palayamkottai",
+          "area_ta": "பாளையங்கோட்டை",
+          "district": "tirunelveli",
+          "phone": "+91 00000 00000",
+          "verified": false,
+          "map": "Government Siddha Medical College Palayamkottai"
+        },
+        {
+          "name": "Government Hospital, Ambasamudram",
+          "name_ta": "அரசு மருத்துவமனை, அம்பாசமுத்திரம்",
+          "area": "Ambasamudram",
+          "area_ta": "அம்பாசமுத்திரம்",
+          "district": "tirunelveli",
+          "phone": "+91 00000 00000",
+          "verified": false,
+          "map": "Government Hospital Ambasamudram"
+        },
+        {
+          "name": "Government Hospital, Nanguneri",
+          "name_ta": "அரசு மருத்துவமனை, நாங்குநேரி",
+          "area": "Nanguneri",
+          "area_ta": "நாங்குநேரி",
+          "district": "tirunelveli",
+          "phone": "+91 00000 00000",
+          "verified": false,
+          "map": "Government Hospital Nanguneri"
+        },
+        {
+          "name": "Government Hospital, Tenkasi",
+          "name_ta": "அரசு மருத்துவமனை, தென்காசி",
+          "area": "Tenkasi",
+          "area_ta": "தென்காசி",
+          "district": "tenkasi",
+          "phone": "+91 00000 00000",
+          "verified": false,
+          "map": "Government Hospital Tenkasi"
+        },
+        {
+          "name": "Government Hospital, Sankarankovil",
+          "name_ta": "அரசு மருத்துவமனை, சங்கரன்கோவில்",
+          "area": "Sankarankovil",
+          "area_ta": "சங்கரன்கோவில்",
+          "district": "tenkasi",
+          "phone": "+91 00000 00000",
+          "verified": false,
+          "map": "Government Hospital Sankarankovil"
+        }
+      ]
+    },
+    {
+      "slug": "government-offices",
+      "name": "Government offices",
+      "name_ta": "அரசு அலுவலகங்கள்",
+      "intro": "District offices for certificates, complaints and public services.",
+      "intro_ta": "சான்றிதழ், புகார், பொது சேவைகளுக்கான மாவட்ட அலுவலகங்கள்.",
+      "items": [
+        {
+          "name": "District Collectorate, Tirunelveli",
+          "name_ta": "மாவட்ட ஆட்சியர் அலுவலகம், திருநெல்வேலி",
+          "area": "Tirunelveli",
+          "area_ta": "திருநெல்வேலி",
+          "district": "tirunelveli",
+          "phone": "+91 00000 00000",
+          "verified": false,
+          "map": "Collectorate Tirunelveli"
+        },
+        {
+          "name": "District Collectorate, Tenkasi",
+          "name_ta": "மாவட்ட ஆட்சியர் அலுவலகம், தென்காசி",
+          "area": "Tenkasi",
+          "area_ta": "தென்காசி",
+          "district": "tenkasi",
+          "phone": "+91 00000 00000",
+          "verified": false,
+          "map": "Collectorate Tenkasi"
+        },
+        {
+          "name": "Tirunelveli City Municipal Corporation",
+          "name_ta": "திருநெல்வேலி மாநகராட்சி",
+          "area": "Tirunelveli",
+          "area_ta": "திருநெல்வேலி",
+          "district": "tirunelveli",
+          "phone": "+91 00000 00000",
+          "verified": false,
+          "map": "Tirunelveli City Municipal Corporation office",
+          "note": "Water supply, roads, drainage, birth and death certificates",
+          "note_ta": "குடிநீர், சாலை, கழிவுநீர், பிறப்பு மற்றும் இறப்புச் சான்றிதழ்"
+        },
+        {
+          "name": "Tirunelveli City Police Commissioner's Office",
+          "name_ta": "திருநெல்வேலி மாநகர காவல் ஆணையர் அலுவலகம்",
+          "area": "Palayamkottai",
+          "area_ta": "பாளையங்கோட்டை",
+          "district": "tirunelveli",
+          "phone": "+91 00000 00000",
+          "verified": false,
+          "map": "Police Commissioner Office Tirunelveli"
+        },
+        {
+          "name": "Superintendent of Police Office, Tenkasi",
+          "name_ta": "காவல் கண்காணிப்பாளர் அலுவலகம், தென்காசி",
+          "area": "Tenkasi",
+          "area_ta": "தென்காசி",
+          "district": "tenkasi",
+          "phone": "+91 00000 00000",
+          "verified": false,
+          "map": "SP Office Tenkasi"
+        },
+        {
+          "name": "Regional Transport Office (RTO), Tirunelveli",
+          "name_ta": "வட்டார போக்குவரத்து அலுவலகம், திருநெல்வேலி",
+          "area": "Tirunelveli",
+          "area_ta": "திருநெல்வேலி",
+          "district": "tirunelveli",
+          "phone": "+91 00000 00000",
+          "verified": false,
+          "map": "RTO Tirunelveli",
+          "note": "Driving licence and vehicle registration",
+          "note_ta": "ஓட்டுநர் உரிமம், வாகனப் பதிவு"
+        }
+      ]
+    },
+    {
+      "slug": "transport",
+      "name": "Bus, train and travel",
+      "name_ta": "பேருந்து, ரயில், பயணம்",
+      "intro": "Bus stands, railway stations, the nearest airport, and taxis.",
+      "intro_ta": "பேருந்து நிலையங்கள், ரயில் நிலையங்கள், அருகிலுள்ள விமான நிலையம், டாக்சி.",
+      "items": [
+        {
+          "name": "Tirunelveli Junction railway station",
+          "name_ta": "திருநெல்வேலி சந்திப்பு ரயில் நிலையம்",
+          "area": "Tirunelveli Junction",
+          "area_ta": "திருநெல்வேலி சந்திப்பு",
+          "district": "tirunelveli",
+          "phone": "+91 00000 00000",
+          "verified": false,
+          "map": "Tirunelveli Junction railway station",
+          "note": "Train enquiry: call 139",
+          "note_ta": "ரயில் விசாரணை: 139 அழைக்கவும்"
+        },
+        {
+          "name": "Tenkasi Junction railway station",
+          "name_ta": "தென்காசி சந்திப்பு ரயில் நிலையம்",
+          "area": "Tenkasi",
+          "area_ta": "தென்காசி",
+          "district": "tenkasi",
+          "phone": "+91 00000 00000",
+          "verified": false,
+          "map": "Tenkasi Junction railway station"
+        },
+        {
+          "name": "Tirunelveli New Bus Stand",
+          "name_ta": "திருநெல்வேலி புதிய பேருந்து நிலையம்",
+          "area": "Tirunelveli",
+          "area_ta": "திருநெல்வேலி",
+          "district": "tirunelveli",
+          "phone": "+91 00000 00000",
+          "verified": false,
+          "map": "Tirunelveli New Bus Stand",
+          "note": "Long-distance and town buses",
+          "note_ta": "வெளியூர் மற்றும் நகரப் பேருந்துகள்"
+        },
+        {
+          "name": "Tenkasi Bus Stand",
+          "name_ta": "தென்காசி பேருந்து நிலையம்",
+          "area": "Tenkasi",
+          "area_ta": "தென்காசி",
+          "district": "tenkasi",
+          "phone": "+91 00000 00000",
+          "verified": false,
+          "map": "Tenkasi Bus Stand"
+        },
+        {
+          "name": "Thoothukudi Airport (nearest airport)",
+          "name_ta": "தூத்துக்குடி விமான நிலையம் (அருகிலுள்ளது)",
+          "area": "Vagaikulam, Thoothukudi",
+          "area_ta": "வாகைகுளம், தூத்துக்குடி",
+          "district": "thoothukudi",
+          "phone": "+91 00000 00000",
+          "verified": false,
+          "map": "Thoothukudi Airport"
+        },
+        {
+          "name": "Call taxi (to be listed)",
+          "name_ta": "கால் டாக்சி (விரைவில்)",
+          "area": "Tirunelveli",
+          "area_ta": "திருநெல்வேலி",
+          "district": "tirunelveli",
+          "phone": "+91 00000 00000",
+          "verified": false,
+          "map": "",
+          "note": "Taxi and auto numbers are being collected",
+          "note_ta": "டாக்சி, ஆட்டோ எண்கள் சேகரிக்கப்படுகின்றன"
+        }
+      ]
+    },
+    {
+      "slug": "utilities",
+      "name": "Power, water and gas",
+      "name_ta": "மின்சாரம், குடிநீர், எரிவாயு",
+      "intro": "Complaint numbers for power cuts, water supply and cooking gas. For a gas leak, call 1906 now.",
+      "intro_ta": "மின்வெட்டு, குடிநீர், சமையல் எரிவாயு புகார் எண்கள். எரிவாயு கசிவு என்றால் உடனே 1906 அழைக்கவும்.",
+      "items": [
+        {
+          "name": "Electricity office, Tirunelveli",
+          "name_ta": "மின்வாரிய அலுவலகம், திருநெல்வேலி",
+          "area": "Tirunelveli",
+          "area_ta": "திருநெல்வேலி",
+          "district": "tirunelveli",
+          "phone": "+91 00000 00000",
+          "verified": false,
+          "map": "TNEB office Tirunelveli",
+          "note": "Statewide complaints: Minnagam 94987 94987",
+          "note_ta": "மாநில அளவிலான புகார்: மின்னகம் 94987 94987"
+        },
+        {
+          "name": "Electricity office, Tenkasi",
+          "name_ta": "மின்வாரிய அலுவலகம், தென்காசி",
+          "area": "Tenkasi",
+          "area_ta": "தென்காசி",
+          "district": "tenkasi",
+          "phone": "+91 00000 00000",
+          "verified": false,
+          "map": "TNEB office Tenkasi"
+        },
+        {
+          "name": "Corporation water supply complaints",
+          "name_ta": "மாநகராட்சி குடிநீர் புகார்",
+          "area": "Tirunelveli",
+          "area_ta": "திருநெல்வேலி",
+          "district": "tirunelveli",
+          "phone": "+91 00000 00000",
+          "verified": false,
+          "map": ""
+        }
+      ]
+    }
+  ]
+}

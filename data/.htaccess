@@ -1,0 +1,2 @@
+# Data files are read by PHP only; nobody can download them directly.
+Require all denied

@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /search/
+Disallow: /ta/search/
+
+Sitemap: https://nellaihelpline.com/sitemap.xml
