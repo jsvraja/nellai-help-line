@@ -4,9 +4,33 @@ $byDistrict = [];
 foreach ($category['items'] as $item) {
     $byDistrict[$item['district'] ?? 'tirunelveli'][] = $item;
 }
+$schemaType = match ($category['slug']) {
+    'hospitals' => 'Hospital',
+    'government-offices', 'utilities' => 'GovernmentOffice',
+    default => 'Place',
+};
+$listItems = [];
+foreach ($category['items'] as $i => $item) {
+    $entry = [
+        '@type' => $item['schema_type'] ?? $schemaType,
+        'name' => tr($item, 'name'),
+        'address' => [
+            '@type' => 'PostalAddress',
+            'addressLocality' => $item['area'] ?? '',
+            'addressRegion' => 'Tamil Nadu',
+            'addressCountry' => 'IN',
+        ],
+        'hasMap' => maps_link($item['map'] ?? $item['name']),
+    ];
+    // Only publish numbers that have been checked.
+    if (!empty($item['verified']) && real_phone($item['phone'] ?? '')) {
+        $entry['telephone'] = tel($item['phone']);
+    }
+    $listItems[] = ['@type' => 'ListItem', 'position' => $i + 1, 'item' => $entry];
+}
 page_start([
-    'title' => tr($category, 'name'),
-    'description' => tr($category, 'intro'),
+    'title' => sprintf(t('cat_title'), tr($category, 'name')),
+    'description' => rtrim(tr($category, 'intro')) . ' ' . t('cat_desc_tail'),
     'path' => 'directory/' . $category['slug'] . '/',
     'jsonld' => [[
         '@context' => 'https://schema.org',
@@ -16,6 +40,11 @@ page_start([
             ['@type' => 'ListItem', 'position' => 2, 'name' => t('nav_directory'), 'item' => abs_url(url('directory/'))],
             ['@type' => 'ListItem', 'position' => 3, 'name' => tr($category, 'name')],
         ],
+    ], [
+        '@context' => 'https://schema.org',
+        '@type' => 'ItemList',
+        'name' => tr($category, 'name'),
+        'itemListElement' => $listItems,
     ]],
 ]);
 ?>
@@ -40,6 +69,6 @@ page_start([
     </ul>
   </section>
 <?php endforeach; ?>
-  <p class="note"><a href="<?= e(whatsapp_link()) ?>" rel="noopener"><?= e(t('add_listing')) ?></a></p>
+  <p class="note"><a href="<?= e(ask_href()) ?>"><?= e(t('add_listing')) ?></a></p>
 </div>
 <?php page_end();

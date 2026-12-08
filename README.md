@@ -24,6 +24,14 @@ Rules for a listing:
 - A new category or place gets its own page automatically (`/directory/<slug>/`, `/visit/<slug>/`) and is added to the sitemap. The `slug` must be lowercase letters, numbers and dashes.
 - Places also have `season` (best months, 1-12, used for "In season now" and the trip planner), `cluster` (area grouping for the planner) and `hours` (typical visit time).
 - Place `kind` is one of `temple`, `food`, `river`, `waterfall`, `dam`, `wildlife`, `heritage`.
+- Optional place fields for search and visitors (each text field also takes a `_ta` version). Leave any out and the page still works:
+  - `seo_title`, `description`: override the Google title and description. By default the title is "Name, District: best time, how to reach" and the description is the summary plus a short line.
+  - `timings`, `entry_fee`, `how_to_reach`: shown on the place page.
+  - `images`: list of photos, e.g. `[{"src": "/assets/img/places/papanasam.jpg", "alt": "Papanasam temple by the river", "alt_ta": "…", "width": 1200, "height": 800, "credit": "Name"}]`. The first photo is shown on the page and used as the WhatsApp/Facebook share picture. Use your own photos or ones you have permission to use; keep them under about 200 KB (WebP or JPEG).
+  - `faq`: list of questions, e.g. `[{"q": "Is bathing allowed?", "q_ta": "…", "a": "…", "a_ta": "…"}]`.
+  - `lat`, `lng`: map coordinates (numbers). `opening_hours`: schema.org format, e.g. `"Mo-Su 05:00-12:00,16:00-21:00"`.
+- `data/site.json` can also hold `"social": ["https://instagram.com/…", "https://youtube.com/@…"]` for the site's social profiles. While `phone` or `whatsapp` is still the `+91 00000 00000` placeholder, the site hides it and WhatsApp buttons go to the contact page instead.
+- A listing whose `phone` is the placeholder shows "Number coming soon". Directory listings can set `schema_type` (for example `TrainStation`, `BusStation`, `Airport`) for Google; otherwise the category decides it.
 
 "Did you know?" facts are in `data/places.json` under `facts`. Interface text (menu, headings, buttons) in both languages is in `inc/strings.php`.
 

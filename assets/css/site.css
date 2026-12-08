@@ -346,6 +346,10 @@ div.num-main { grid-template-columns: 1fr auto; }
 /* Place page */
 .place-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 28px; align-items: start; margin-bottom: 20px; }
 .big-text { font-size: 1.15rem; line-height: 1.75; margin-top: 0; }
+.place-photo { margin: 0 0 20px; }
+.place-photo img { display: block; width: 100%; height: auto; border-radius: var(--radius); }
+.place-photo figcaption { margin-top: 6px; font-size: .8rem; color: var(--muted); }
+.prose h3 { margin: 1.1em 0 .3em; font-size: 1.05rem; }
 .info-card { position: sticky; top: 90px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow-lg); }
 .info-card h2 { display: flex; align-items: center; gap: 8px; font-size: 1rem; margin: 0 0 4px; color: var(--green-500); }
 .info-card p { margin: 0 0 14px; }

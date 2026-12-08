@@ -1,5 +1,5 @@
 <?php
-page_start(['title' => t('terms'), 'description' => 'Terms of use for Nellai Help Line.', 'path' => 'terms/']);
+page_start(['title' => t('terms'), 'description' => t('terms_desc'), 'path' => 'terms/']);
 $email = site()['email'];
 ?>
 <div class="wrap section prose narrow">

@@ -5,12 +5,14 @@ declare(strict_types=1);
 require_once __DIR__ . '/icons.php';
 
 /**
- * @param array{title:string, description:string, path:string, jsonld?:array, noindex?:bool, body_class?:string} $p
+ * @param array{title:string, description:string, path:string, jsonld?:array, noindex?:bool, body_class?:string, image?:string} $p
+ *   image is a site path for the share picture, e.g. '/assets/img/places/papanasam.jpg'.
  *   path is the page path without the language prefix, e.g. 'visit/' or '' for home.
  */
 function page_start(array $p): void
 {
-    $title = $p['path'] === '' ? $p['title'] : $p['title'] . ' | ' . t('site_name');
+    // Add the brand only when there is room: Google shows about 60 characters, and the keywords matter more.
+    $title = $p['path'] === '' || mb_strlen($p['title']) > 50 ? $p['title'] : $p['title'] . ' | ' . t('site_name');
     $canonical = abs_url(url($p['path']));
     $en = abs_url(url($p['path'], 'en'));
     $ta = abs_url(url($p['path'], 'ta'));
@@ -28,12 +30,8 @@ function page_start(array $p): void
         'name' => 'Nellai Help Line',
         'url' => abs_url('/'),
         'inLanguage' => ['en-IN', 'ta-IN'],
-        'potentialAction' => [
-            '@type' => 'SearchAction',
-            'target' => abs_url('/search/?q={q}'),
-            'query-input' => 'required name=q',
-        ],
     ];
+    $image = abs_url($p['image'] ?? '/og-image.jpg');
     $i18n = ['copy' => t('copy'), 'copied' => t('copied'), 'share' => t('share')];
     ?>
 <!DOCTYPE html>
@@ -55,21 +53,22 @@ function page_start(array $p): void
 <meta property="og:title" content="<?= e($title) ?>">
 <meta property="og:description" content="<?= e($p['description']) ?>">
 <meta property="og:url" content="<?= e($canonical) ?>">
-<meta property="og:image" content="<?= e(abs_url('/og-image.jpg')) ?>">
+<meta property="og:image" content="<?= e($image) ?>">
 <meta property="og:locale" content="<?= lang() === 'ta' ? 'ta_IN' : 'en_IN' ?>">
+<meta property="og:locale:alternate" content="<?= lang() === 'ta' ? 'en_IN' : 'ta_IN' ?>">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#06352c">
 <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=2">
+<link rel="stylesheet" href="/assets/css/site.css?v=3">
 <script>
   // Apply the saved light/dark choice before the page paints.
   try { var th = localStorage.getItem('theme'); if (th) document.documentElement.dataset.theme = th; } catch (e) {}
   document.documentElement.classList.add('js');
 </script>
-<script src="/assets/js/site.js?v=2" defer></script>
+<script src="/assets/js/site.js?v=3" defer></script>
 <?php foreach ($jsonld as $ld): ?>
 <script type="application/ld+json"><?= json_encode($ld, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) ?></script>
 <?php endforeach; ?>
@@ -127,8 +126,12 @@ function page_end(): void
     <div>
       <h2><?= e(t('contact_us')) ?></h2>
       <p>
+<?php if (real_phone($s['phone'])): ?>
         <?= e(t('phone')) ?>: <?= phone_html(['phone' => $s['phone'], 'verified' => $s['phone_verified']]) ?><br>
+<?php endif; ?>
+<?php if (whatsapp_ready()): ?>
         WhatsApp: <a href="<?= e(whatsapp_link()) ?>" rel="noopener"><?= e($s['whatsapp']) ?></a><br>
+<?php endif; ?>
         <?= e(t('email')) ?>: <a href="mailto:<?= e($s['email']) ?>"><?= e($s['email']) ?></a>
       </p>
     </div>
@@ -150,7 +153,11 @@ function page_end(): void
   <a class="dock-sos" href="tel:112"><?= icon('phone') ?><span><?= e(t('call')) ?> 112</span></a>
   <a href="<?= e(url('directory/')) ?>"><?= icon('hospitals') ?><span><?= e(t('nav_directory')) ?></span></a>
   <a href="<?= e(url('visit/')) ?>"><?= icon('map') ?><span><?= e(t('explore')) ?></span></a>
+<?php if (whatsapp_ready()): ?>
   <a href="<?= e(whatsapp_link()) ?>" rel="noopener"><?= icon('whatsapp') ?><span><?= e(t('chat')) ?></span></a>
+<?php else: ?>
+  <a href="<?= e(url('contact/')) ?>"><?= icon('chat') ?><span><?= e(t('chat')) ?></span></a>
+<?php endif; ?>
 </nav>
 </body>
 </html>
@@ -161,7 +168,7 @@ function page_end(): void
 function number_actions(array $item): string
 {
     $phone = (string) ($item['phone'] ?? '');
-    if ($phone === '') {
+    if (!real_phone($phone)) {
         return '';
     }
     return '<button class="mini-btn" type="button" data-copy="' . e($phone) . '" aria-label="' . e(t('copy') . ' ' . $phone) . '">' . icon('copy') . '</button>';
@@ -252,7 +259,7 @@ function trip_planner(): void
         'places' => $places,
         'clusters' => $clusters,
         'month' => current_month(),
-        'wa' => whatsapp_link(),
+        'wa' => whatsapp_ready() ? whatsapp_link() : '',
         't' => [
             'day' => t('planner_day'),
             'hrs' => t('planner_hours'),
@@ -291,7 +298,7 @@ function trip_planner(): void
       </div>
     </form>
     <div class="plan-out" aria-live="polite"></div>
-    <noscript><p class="note"><a href="<?= e(whatsapp_link()) ?>"><?= e(t('plan_help')) ?></a></p></noscript>
+    <noscript><p class="note"><a href="<?= e(ask_href()) ?>"><?= e(t('plan_help')) ?></a></p></noscript>
   </section>
 <?php
 }

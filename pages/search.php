@@ -48,7 +48,7 @@ page_start(['title' => t('search_title'), 'description' => t('search_desc'), 'pa
   <p><?= e(t('search_type')) ?></p>
 <?php elseif (!$results): ?>
   <p><?= e(t('search_none')) ?></p>
-  <p><a class="button" href="<?= e(whatsapp_link($q)) ?>" rel="noopener"><?= e(t('whatsapp_us')) ?></a></p>
+  <p><?= ask_button($q, 'button') ?></p>
 <?php else: ?>
   <h2><?= e(t('search_results_for')) ?> “<?= e($q) ?>”</h2>
   <ul class="results">

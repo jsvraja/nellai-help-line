@@ -75,11 +75,40 @@ function tel(string $phone): string
     return preg_replace('/[^0-9+]/', '', $phone) ?? '';
 }
 
+/** False for an empty number or a placeholder such as "+91 00000 00000". */
+function real_phone(?string $phone): bool
+{
+    $digits = preg_replace('/\D/', '', (string) $phone) ?? '';
+    $local = str_starts_with($digits, '91') && strlen($digits) > 10 ? substr($digits, 2) : $digits;
+    return strlen($local) >= 3 && trim($local, '0') !== '';
+}
+
+/** True once data/site.json has a real WhatsApp number. Until then WhatsApp buttons point to the contact page. */
+function whatsapp_ready(): bool
+{
+    return real_phone(site()['whatsapp'] ?? '');
+}
+
+/** "Ask us" button: WhatsApp (with a prefilled message) when the number is set, otherwise the contact page. */
+function ask_button(string $text = '', string $class = 'btn wa'): string
+{
+    if (whatsapp_ready()) {
+        return '<a class="' . e($class) . '" href="' . e(whatsapp_link($text)) . '" rel="noopener">' . icon('whatsapp') . ' ' . e(t('whatsapp_us')) . '</a>';
+    }
+    return '<a class="' . e(str_replace(' wa', '', $class)) . '" href="' . e(url('contact/')) . '">' . icon('chat') . ' ' . e(t('nav_contact')) . '</a>';
+}
+
+/** Link for "tell us" notes: WhatsApp when set, otherwise the contact page. */
+function ask_href(string $text = ''): string
+{
+    return whatsapp_ready() ? whatsapp_link($text) : url('contact/');
+}
+
 /** Phone number markup: tap-to-call when verified, plain text with a badge when not. */
 function phone_html(array $item): string
 {
     $phone = (string) ($item['phone'] ?? '');
-    if ($phone === '') {
+    if (!real_phone($phone)) {
         return '<span class="badge">' . e(t('number_soon')) . '</span>';
     }
     if (!empty($item['verified'])) {

@@ -7,22 +7,34 @@ $nearby = array_merge($nearby, $more);
 $nearby = array_slice($nearby, 0, 3);
 $type = match ($place['kind']) {
     'temple' => 'HinduTemple',
-    'waterfall', 'river', 'dam' => 'TouristAttraction',
     'wildlife' => 'Park',
-    'food' => 'TouristAttraction',
+    'food' => null, // a dish, not a place: breadcrumbs only
     default => 'TouristAttraction',
 };
-page_start([
-    'title' => tr($place, 'name'),
-    'description' => tr($place, 'summary'),
-    'path' => 'visit/' . $place['slug'] . '/',
-    'jsonld' => [[
+$name = tr($place, 'name');
+$district = t('district_short_' . $place['district']);
+// Title: data can set seo_title / seo_title_ta; otherwise "Name, District: best time, how to reach".
+$seoTitle = tr($place, 'seo_title');
+if ($seoTitle === '') {
+    $where = str_contains($name, $district) ? $name : $name . ', ' . $district;
+    $seoTitle = $where . ': ' . t('place_title_tail');
+}
+$description = tr($place, 'description');
+if ($description === '') {
+    $description = rtrim(tr($place, 'summary')) . ' ' . t('place_desc_tail');
+}
+$images = $place['images'] ?? [];
+$imageUrls = array_map(fn($img) => abs_url($img['src']), $images);
+$path = 'visit/' . $place['slug'] . '/';
+$jsonld = [];
+if ($type !== null) {
+    $entity = [
         '@context' => 'https://schema.org',
         '@type' => $type,
-        'name' => $place['name'],
-        'alternateName' => $place['name_ta'],
-        'description' => $place['summary'],
-        'url' => abs_url(url('visit/' . $place['slug'] . '/')),
+        'name' => $name,
+        'alternateName' => lang() === 'ta' ? $place['name'] : ($place['name_ta'] ?? ''),
+        'description' => tr($place, 'summary'),
+        'url' => abs_url(url($path)),
         'address' => [
             '@type' => 'PostalAddress',
             'addressLocality' => $place['nearest_town'],
@@ -30,16 +42,35 @@ page_start([
             'addressCountry' => 'IN',
         ],
         'hasMap' => maps_link($place['map']),
-    ], [
-        '@context' => 'https://schema.org',
-        '@type' => 'BreadcrumbList',
-        'itemListElement' => [
-            ['@type' => 'ListItem', 'position' => 1, 'name' => t('home'), 'item' => abs_url(url())],
-            ['@type' => 'ListItem', 'position' => 2, 'name' => t('nav_visit'), 'item' => abs_url(url('visit/'))],
-            ['@type' => 'ListItem', 'position' => 3, 'name' => tr($place, 'name')],
-        ],
-    ]],
+    ];
+    if ($imageUrls) {
+        $entity['image'] = $imageUrls;
+    }
+    if (isset($place['lat'], $place['lng'])) {
+        $entity['geo'] = ['@type' => 'GeoCoordinates', 'latitude' => $place['lat'], 'longitude' => $place['lng']];
+    }
+    if (!empty($place['opening_hours'])) {
+        $entity['openingHours'] = $place['opening_hours'];
+    }
+    $jsonld[] = $entity;
+}
+$jsonld[] = [
+    '@context' => 'https://schema.org',
+    '@type' => 'BreadcrumbList',
+    'itemListElement' => [
+        ['@type' => 'ListItem', 'position' => 1, 'name' => t('home'), 'item' => abs_url(url())],
+        ['@type' => 'ListItem', 'position' => 2, 'name' => t('nav_visit'), 'item' => abs_url(url('visit/'))],
+        ['@type' => 'ListItem', 'position' => 3, 'name' => $name],
+    ],
+];
+page_start([
+    'title' => $seoTitle,
+    'description' => $description,
+    'path' => $path,
+    'jsonld' => $jsonld,
+    'image' => $images[0]['src'] ?? null,
 ]);
+$faq = $place['faq'] ?? [];
 ?>
 <section class="page-hero place-hero t-<?= e(kind_theme($place['kind'])) ?>">
   <span class="hero-watermark" aria-hidden="true"><?= icon($place['kind'], 'ic huge') ?></span>
@@ -62,15 +93,42 @@ page_start([
 <article class="wrap section place">
   <div class="place-grid">
     <div class="prose reveal">
+<?php if ($photo = $images[0] ?? null): ?>
+      <figure class="place-photo">
+        <img src="<?= e($photo['src']) ?>" alt="<?= e(tr($photo, 'alt') ?: $name) ?>"<?= isset($photo['width'], $photo['height']) ? ' width="' . (int) $photo['width'] . '" height="' . (int) $photo['height'] . '"' : '' ?> decoding="async">
+<?php if (!empty($photo['credit'])): ?>
+        <figcaption><?= e(t('photo_by')) ?>: <?= e($photo['credit']) ?></figcaption>
+<?php endif; ?>
+      </figure>
+<?php endif; ?>
       <p class="big-text"><?= e(tr($place, 'about')) ?></p>
+<?php if (tr($place, 'how_to_reach') !== ''): ?>
+      <h2><?= e(t('how_to_reach')) ?></h2>
+      <p><?= e(tr($place, 'how_to_reach')) ?></p>
+<?php endif; ?>
+<?php if ($faq): ?>
+      <h2><?= e(t('faq_title')) ?></h2>
+<?php foreach ($faq as $f): ?>
+      <h3><?= e(tr($f, 'q')) ?></h3>
+      <p><?= e(tr($f, 'a')) ?></p>
+<?php endforeach; ?>
+<?php endif; ?>
     </div>
     <aside class="info-card reveal">
       <h2><?= icon('calendar') ?> <?= e(t('best_time')) ?></h2>
       <p><?= e(tr($place, 'best_time')) ?></p>
 <?php season_strip($place); ?>
+<?php if (tr($place, 'timings') !== ''): ?>
+      <h2><?= icon('clock') ?> <?= e(t('timings')) ?></h2>
+      <p><?= e(tr($place, 'timings')) ?></p>
+<?php endif; ?>
+<?php if (tr($place, 'entry_fee') !== ''): ?>
+      <h2><?= icon('sparkle') ?> <?= e(t('entry_fee')) ?></h2>
+      <p><?= e(tr($place, 'entry_fee')) ?></p>
+<?php endif; ?>
       <h2><?= icon('map') ?> <?= e(t('nearest_town')) ?></h2>
       <p><?= e(tr($place, 'nearest_town')) ?></p>
-      <a class="btn wa full" href="<?= e(whatsapp_link($place['name'])) ?>" rel="noopener"><?= icon('whatsapp') ?> <?= e(t('whatsapp_us')) ?></a>
+      <?= ask_button($place['name'], 'btn wa full') ?>
       <p class="note"><?= e(t('plan_help')) ?></p>
     </aside>
   </div>

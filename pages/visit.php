@@ -1,7 +1,17 @@
 <?php
 $places = load_json('places')['places'];
 $kinds = array_values(array_unique(array_column($places, 'kind')));
-page_start(['title' => t('visit_title'), 'description' => t('visit_desc'), 'path' => 'visit/']);
+page_start(['title' => t('visit_title'), 'description' => t('visit_desc'), 'path' => 'visit/', 'jsonld' => [[
+    '@context' => 'https://schema.org',
+    '@type' => 'ItemList',
+    'name' => t('visit_title'),
+    'itemListElement' => array_map(fn($pl, $i) => [
+        '@type' => 'ListItem',
+        'position' => $i + 1,
+        'name' => tr($pl, 'name'),
+        'url' => abs_url(url('visit/' . $pl['slug'] . '/')),
+    ], $places, array_keys($places)),
+]]]);
 ?>
 <section class="page-hero t-water">
   <img class="hero-art" src="/assets/img/hero.svg" alt="" width="1440" height="420">
