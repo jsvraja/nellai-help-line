@@ -5,7 +5,7 @@ $nearby = array_values(array_filter($all, fn($p) => $p['cluster'] === $place['cl
 $more = array_values(array_filter($all, fn($p) => $p['district'] === $place['district'] && $p['cluster'] !== $place['cluster']));
 $nearby = array_merge($nearby, $more);
 $nearby = array_slice($nearby, 0, 3);
-$type = match ($place['kind']) {
+$type = $place['schema_type'] ?? match ($place['kind']) {
     'temple' => 'HinduTemple',
     'wildlife' => 'Park',
     'food' => null, // a dish, not a place: breadcrumbs only
@@ -72,12 +72,15 @@ page_start([
 ]);
 $faq = $place['faq'] ?? [];
 ?>
-<section class="page-hero place-hero t-<?= e(kind_theme($place['kind'])) ?>">
-  <span class="hero-watermark" aria-hidden="true"><?= icon($place['kind'], 'ic huge') ?></span>
+<section class="page-hero place-hero t-<?= e(place_theme($place)) ?>">
+  <span class="hero-watermark" aria-hidden="true"><?= icon(place_icon($place), 'ic huge') ?></span>
   <div class="wrap">
     <p class="crumbs"><a href="<?= e(url('visit/')) ?>"><?= e(t('nav_visit')) ?></a> / <a href="<?= e(url('visit/#' . $place['district'])) ?>"><?= e(t('district_' . $place['district'])) ?></a></p>
     <span class="chips">
-      <span class="kind on-dark"><?= icon($place['kind']) ?> <?= e(t('kind_' . $place['kind'])) ?></span>
+      <span class="kind on-dark"><?= icon(place_icon($place)) ?> <?= e(t('kind_' . $place['kind'])) ?></span>
+<?php if (!empty($place['own'])): ?>
+      <span class="kind hot"><?= icon('sparkle') ?> <?= e(t('own_badge')) ?></span>
+<?php endif; ?>
 <?php if (in_season($place) && !all_year($place)): ?>
       <span class="kind hot"><?= icon('sparkle') ?> <?= e(t('in_season')) ?></span>
 <?php endif; ?>
@@ -130,6 +133,7 @@ $faq = $place['faq'] ?? [];
       <p><?= e(tr($place, 'nearest_town')) ?></p>
       <?= ask_button($place['name'], 'btn wa full') ?>
       <p class="note"><?= e(t('plan_help')) ?></p>
+<?php if ($place['district'] === 'tenkasi' && empty($place['own'])) { tea_promo(true); } ?>
     </aside>
   </div>
 <?php if ($nearby): ?>

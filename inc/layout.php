@@ -203,15 +203,18 @@ function listing_card(array $item): void
 /** Card for one tourist place, linking to its page. */
 function place_card(array $place, string $extra = ''): void
 {
-    $theme = kind_theme($place['kind']);
+    $theme = place_theme($place);
     $season = in_season($place) && !all_year($place);
     ?>
   <li class="place-card reveal t-<?= e($theme) ?> <?= e($extra) ?>" data-kind="<?= e($place['kind']) ?>" data-district="<?= e($place['district']) ?>" data-season="<?= in_season($place) ? '1' : '0' ?>">
     <a href="<?= e(url('visit/' . $place['slug'] . '/')) ?>">
-      <span class="place-art" aria-hidden="true"><?= icon($place['kind'], 'ic big') ?></span>
+      <span class="place-art" aria-hidden="true"><?= icon(place_icon($place), 'ic big') ?></span>
       <span class="place-body">
         <span class="chips">
           <span class="kind"><?= e(t('kind_' . $place['kind'])) ?></span>
+<?php if (!empty($place['own'])): ?>
+          <span class="kind own"><?= icon('sparkle') ?> <?= e(t('own_badge')) ?></span>
+<?php endif; ?>
 <?php if ($season): ?>
           <span class="kind hot"><?= icon('sparkle') ?> <?= e(t('in_season')) ?></span>
 <?php endif; ?>
@@ -300,5 +303,63 @@ function trip_planner(): void
     <div class="plan-out" aria-live="polite"></div>
     <noscript><p class="note"><a href="<?= e(ask_href()) ?>"><?= e(t('plan_help')) ?></a></p></noscript>
   </section>
+<?php
+}
+
+/** Tea glass illustration for the Namma Tea Kadai feature (decorative). */
+function tea_art(): string
+{
+    return '<svg class="tea-art" viewBox="0 0 200 220" aria-hidden="true" focusable="false">'
+        . '<defs><linearGradient id="teaG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9a25a"/><stop offset="1" stop-color="#8a4512"/></linearGradient>'
+        . '<linearGradient id="glassG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".35" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity=".35"/></linearGradient></defs>'
+        . '<ellipse cx="100" cy="206" rx="70" ry="9" fill="#000" opacity=".22"/>'
+        . '<g class="steam" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".75">'
+        . '<path d="M78 52c-10-10 10-18 0-30"/><path d="M100 46c-10-12 12-20 0-36"/><path d="M122 52c-10-10 10-18 0-30"/></g>'
+        . '<path d="M52 62h96l-11 132a10 10 0 0 1-10 9H73a10 10 0 0 1-10-9z" fill="url(#glassG)" stroke="#fff" stroke-opacity=".7" stroke-width="3"/>'
+        . '<path d="M56 86h88l-9 106a8 8 0 0 1-8 7H73a8 8 0 0 1-8-7z" fill="url(#teaG)"/>'
+        . '<path d="M56 86h88l-1 10c-12 5-26-3-43 2s-30 2-43-2z" fill="#f7dcb4"/>'
+        . '<path d="M58 106h84M60 130h80M62 154h76" stroke="#fff" stroke-opacity=".18" stroke-width="3"/>'
+        . '<path d="M70 70l8 120" stroke="#fff" stroke-opacity=".45" stroke-width="5" stroke-linecap="round"/>'
+        . '</svg>';
+}
+
+/** Featured card for the site's own tea shop. $compact gives the small side-card version. */
+function tea_promo(bool $compact = false): void
+{
+    $shop = own_place();
+    if ($shop === null) {
+        return;
+    }
+    $href = url('visit/' . $shop['slug'] . '/');
+    if ($compact) {
+        ?>
+      <a class="tea-mini" href="<?= e($href) ?>">
+        <span class="tea-mini-ic"><?= icon('tea') ?></span>
+        <span><small><?= e(t('tea_mini_label')) ?></small><strong><?= e(t('tea_name')) ?></strong><span><?= e(t('tea_mini_text')) ?></span></span>
+        <?= icon('arrow') ?>
+      </a>
+<?php
+        return;
+    }
+    ?>
+<section class="wrap section">
+  <div class="tea-promo reveal">
+    <div class="tea-copy">
+      <span class="eyebrow on-dark"><?= icon('sparkle') ?> <?= e(t('tea_eyebrow')) ?></span>
+      <h2><?= e(t('tea_name')) ?> <span class="tea-place"><?= e(tr($shop, 'nearest_town')) ?></span></h2>
+      <p><?= e(t('tea_text')) ?></p>
+      <ul class="tea-points">
+        <li><?= icon('tea') ?> <?= e(t('tea_point_1')) ?></li>
+        <li><?= icon('route') ?> <?= e(t('tea_point_2')) ?></li>
+        <li><?= icon('clock') ?> <?= e(t('tea_point_3')) ?></li>
+      </ul>
+      <div class="hero-actions">
+        <a class="btn chai" href="<?= e($href) ?>"><?= e(t('tea_cta')) ?> <?= icon('arrow') ?></a>
+        <a class="btn ghost on-dark" href="<?= e(maps_link($shop['map'])) ?>" rel="noopener" target="_blank"><?= icon('route') ?> <?= e(t('directions')) ?></a>
+      </div>
+    </div>
+    <div class="tea-visual"><?= tea_art() ?><span class="tea-stamp"><?= e(t('own_badge')) ?></span></div>
+  </div>
+</section>
 <?php
 }

@@ -31,6 +31,7 @@ Rules for a listing:
   - `faq`: list of questions, e.g. `[{"q": "Is bathing allowed?", "q_ta": "…", "a": "…", "a_ta": "…"}]`.
   - `lat`, `lng`: map coordinates (numbers). `opening_hours`: schema.org format, e.g. `"Mo-Su 05:00-12:00,16:00-21:00"`.
 - `data/site.json` can also hold `"social": ["https://instagram.com/…", "https://youtube.com/@…"]` for the site's social profiles. While `phone` or `whatsapp` is still the `+91 00000 00000` placeholder, the site hides it and WhatsApp buttons go to the contact page instead.
+- Namma Tea Kadai (our own tea shop) is the place with `"own": true` in `data/places.json`. It gets the brown featured card on the home page and a small card on Tenkasi place pages. Add its real `map` (shop name or address for Google Maps), `timings`, `opening_hours`, `lat`/`lng` and `images` there when ready. Places can also set `theme` (card colour, e.g. `chai`), `icon` and `schema_type`.
 - A listing whose `phone` is the placeholder shows "Number coming soon". Directory listings can set `schema_type` (for example `TrainStation`, `BusStation`, `Airport`) for Google; otherwise the category decides it.
 
 "Did you know?" facts are in `data/places.json` under `facts`. Interface text (menu, headings, buttons) in both languages is in `inc/strings.php`.

@@ -32,6 +32,7 @@ function icon(string $name, string $class = 'ic'): string
         'clock' => '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
         'shuffle' => '<path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>',
         'check' => '<path d="M20 6 9 17l-5-5"/>',
+        'tea' => '<path d="M6 4h12l-1.6 15.2A2 2 0 0 1 14.4 21H9.6a2 2 0 0 1-2-1.8z"/><path d="M6.6 9h10.8"/><path d="M10 2c-.6.6-.6 1.4 0 2M14 2c-.6.6-.6 1.4 0 2"/>',
         'chat' => '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
     ];
     $p = $paths[$name] ?? $paths['sparkle'];
