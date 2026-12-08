@@ -1,0 +1,3 @@
+Fonts are self-hosted from Fontsource (npm):
+- jakarta.woff2: Plus Jakarta Sans (variable, Latin), SIL Open Font License 1.1
+- noto-tamil-*.woff2: Noto Sans Tamil (Tamil subset), SIL Open Font License 1.1

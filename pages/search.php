@@ -36,10 +36,11 @@ if ($q !== '') {
 }
 page_start(['title' => t('search_title'), 'description' => t('search_desc'), 'path' => 'search/', 'noindex' => true]);
 ?>
-<div class="wrap section">
+<div class="wrap section narrow">
   <h1><?= e(t('search_title')) ?></h1>
   <form class="search" action="<?= e(url('search/')) ?>" method="get" role="search">
     <label class="sr-only" for="q"><?= e(t('search_title')) ?></label>
+    <?= icon('search', 'ic search-ic') ?>
     <input id="q" name="q" type="search" value="<?= e($q) ?>" placeholder="<?= e(t('search_placeholder')) ?>">
     <button type="submit"><?= e(t('search_button')) ?></button>
   </form>

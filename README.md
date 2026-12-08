@@ -22,9 +22,10 @@ Rules for a listing:
 - `district` is `tirunelveli`, `tenkasi` or `thoothukudi`.
 - `map` is what to search for in Google Maps.
 - A new category or place gets its own page automatically (`/directory/<slug>/`, `/visit/<slug>/`) and is added to the sitemap. The `slug` must be lowercase letters, numbers and dashes.
+- Places also have `season` (best months, 1-12, used for "In season now" and the trip planner), `cluster` (area grouping for the planner) and `hours` (typical visit time).
 - Place `kind` is one of `temple`, `food`, `river`, `waterfall`, `dam`, `wildlife`, `heritage`.
 
-Interface text (menu, headings, buttons) in both languages is in `inc/strings.php`.
+"Did you know?" facts are in `data/places.json` under `facts`. Interface text (menu, headings, buttons) in both languages is in `inc/strings.php`.
 
 ## Folder layout
 
@@ -34,7 +35,7 @@ Interface text (menu, headings, buttons) in both languages is in `inc/strings.ph
 | `pages/` | One file per page type |
 | `inc/` | Shared code: settings, helpers, header and footer, interface text |
 | `data/` | Listing data (blocked from direct download) |
-| `assets/` | CSS and icons |
+| `assets/` | CSS, JavaScript (planner, filters, dark mode), self-hosted fonts, icons, hero illustration |
 | `.htaccess` | Sends page requests to `index.php`, blocks private folders, caching |
 | `robots.txt`, `llms.txt`, `site.webmanifest`, `og-image.jpg` | Search, AI and sharing files. The sitemap is built automatically at `/sitemap.xml` |
 | `router-dev.php` | Local preview only |

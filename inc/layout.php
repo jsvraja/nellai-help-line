@@ -1,14 +1,15 @@
 <?php
-// Page header and footer shared by every page.
+// Page header and footer shared by every page, plus reusable cards.
 declare(strict_types=1);
 
+require_once __DIR__ . '/icons.php';
+
 /**
- * @param array{title:string, description:string, path:string, jsonld?:array, noindex?:bool} $p
+ * @param array{title:string, description:string, path:string, jsonld?:array, noindex?:bool, body_class?:string} $p
  *   path is the page path without the language prefix, e.g. 'visit/' or '' for home.
  */
 function page_start(array $p): void
 {
-    $s = site();
     $title = $p['path'] === '' ? $p['title'] : $p['title'] . ' | ' . t('site_name');
     $canonical = abs_url(url($p['path']));
     $en = abs_url(url($p['path'], 'en'));
@@ -33,12 +34,13 @@ function page_start(array $p): void
             'query-input' => 'required name=q',
         ],
     ];
+    $i18n = ['copy' => t('copy'), 'copied' => t('copied'), 'share' => t('share')];
     ?>
 <!DOCTYPE html>
 <html lang="<?= lang() === 'ta' ? 'ta' : 'en' ?>">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title><?= e($title) ?></title>
 <meta name="description" content="<?= e($p['description']) ?>">
 <?php if (!empty($p['noindex'])): ?>
@@ -56,20 +58,28 @@ function page_start(array $p): void
 <meta property="og:image" content="<?= e(abs_url('/og-image.jpg')) ?>">
 <meta property="og:locale" content="<?= lang() === 'ta' ? 'ta_IN' : 'en_IN' ?>">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0b5d4b">
+<meta name="theme-color" content="#06352c">
 <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/assets/css/site.css?v=1">
+<link rel="preload" href="/assets/fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css?v=2">
+<script>
+  // Apply the saved light/dark choice before the page paints.
+  try { var th = localStorage.getItem('theme'); if (th) document.documentElement.dataset.theme = th; } catch (e) {}
+  document.documentElement.classList.add('js');
+</script>
+<script src="/assets/js/site.js?v=2" defer></script>
 <?php foreach ($jsonld as $ld): ?>
 <script type="application/ld+json"><?= json_encode($ld, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) ?></script>
 <?php endforeach; ?>
 </head>
-<body>
+<body class="<?= e($p['body_class'] ?? '') ?>" data-i18n="<?= e(json_encode($i18n, JSON_UNESCAPED_UNICODE)) ?>">
 <a class="skip" href="#main"><?= e(t('skip')) ?></a>
 <div class="sos-bar">
-  <div class="wrap">
-    <span><?= e(t('sos_label')) ?></span>
+  <div class="wrap sos-inner">
+    <span class="pulse-dot" aria-hidden="true"></span>
+    <span class="sos-label"><?= e(t('sos_label')) ?></span>
     <a href="tel:112">112</a>
     <a href="tel:100"><?= e(t('police')) ?> 100</a>
     <a href="tel:108"><?= e(t('ambulance')) ?> 108</a>
@@ -79,17 +89,21 @@ function page_start(array $p): void
 <header class="site-header">
   <div class="wrap header-row">
     <a class="brand" href="<?= e(url()) ?>">
-      <img src="/assets/icons/favicon.svg" alt="" width="36" height="36">
+      <img src="/assets/icons/favicon.svg" alt="" width="38" height="38">
       <span><strong>Nellai Help Line</strong><small><?= e(t('tagline_short')) ?></small></span>
     </a>
     <nav aria-label="<?= e(t('main_menu')) ?>">
       <ul>
 <?php foreach ($nav as $href => $label): ?>
-        <li><a href="<?= e(url($href)) ?>"<?= $p['path'] === $href ? ' aria-current="page"' : '' ?>><?= e($label) ?></a></li>
+        <li><a href="<?= e(url($href)) ?>"<?= $p['path'] === $href || str_starts_with($p['path'], $href) ? ' aria-current="page"' : '' ?>><?= e($label) ?></a></li>
 <?php endforeach; ?>
-        <li><a class="lang" href="<?= e($other) ?>" hreflang="<?= lang() === 'ta' ? 'en' : 'ta' ?>"><?= lang() === 'ta' ? 'English' : 'தமிழ்' ?></a></li>
       </ul>
     </nav>
+    <div class="header-tools">
+      <a class="pill-btn" href="<?= e(url('search/')) ?>" aria-label="<?= e(t('search_title')) ?>"><?= icon('search') ?></a>
+      <button class="pill-btn theme-toggle" type="button" aria-label="<?= e(t('theme')) ?>" title="<?= e(t('theme')) ?>"><?= icon('moon', 'ic i-moon') ?><?= icon('sun', 'ic i-sun') ?></button>
+      <a class="pill-btn lang" href="<?= e($other) ?>" hreflang="<?= lang() === 'ta' ? 'en' : 'ta' ?>"><?= lang() === 'ta' ? 'EN' : 'தமிழ்' ?></a>
+    </div>
   </div>
 </header>
 <main id="main">
@@ -103,12 +117,15 @@ function page_end(): void
 </main>
 <footer class="site-footer">
   <div class="wrap footer-grid">
-    <div>
-      <strong>Nellai Help Line</strong>
+    <div class="footer-brand">
+      <a class="brand" href="<?= e(url()) ?>">
+        <img src="/assets/icons/favicon.svg" alt="" width="38" height="38">
+        <span><strong>Nellai Help Line</strong><small><?= e(t('tagline_short')) ?></small></span>
+      </a>
       <p><?= e(t('footer_about')) ?></p>
     </div>
     <div>
-      <strong><?= e(t('contact_us')) ?></strong>
+      <h2><?= e(t('contact_us')) ?></h2>
       <p>
         <?= e(t('phone')) ?>: <?= phone_html(['phone' => $s['phone'], 'verified' => $s['phone_verified']]) ?><br>
         WhatsApp: <a href="<?= e(whatsapp_link()) ?>" rel="noopener"><?= e($s['whatsapp']) ?></a><br>
@@ -116,8 +133,11 @@ function page_end(): void
       </p>
     </div>
     <div>
-      <strong><?= e(t('links')) ?></strong>
+      <h2><?= e(t('links')) ?></h2>
       <ul>
+        <li><a href="<?= e(url('emergency/')) ?>"><?= e(t('nav_emergency')) ?></a></li>
+        <li><a href="<?= e(url('directory/')) ?>"><?= e(t('nav_directory')) ?></a></li>
+        <li><a href="<?= e(url('visit/')) ?>"><?= e(t('nav_visit')) ?></a></li>
         <li><a href="<?= e(url('about/')) ?>"><?= e(t('nav_about')) ?></a></li>
         <li><a href="<?= e(url('privacy/')) ?>"><?= e(t('privacy')) ?></a></li>
         <li><a href="<?= e(url('terms/')) ?>"><?= e(t('terms')) ?></a></li>
@@ -126,9 +146,25 @@ function page_end(): void
   </div>
   <p class="wrap copyright">© <?= date('Y') ?> nellaihelpline.com · <?= e(t('footer_note')) ?></p>
 </footer>
+<nav class="dock" aria-label="<?= e(t('main_menu')) ?>">
+  <a class="dock-sos" href="tel:112"><?= icon('phone') ?><span><?= e(t('call')) ?> 112</span></a>
+  <a href="<?= e(url('directory/')) ?>"><?= icon('hospitals') ?><span><?= e(t('nav_directory')) ?></span></a>
+  <a href="<?= e(url('visit/')) ?>"><?= icon('map') ?><span><?= e(t('explore')) ?></span></a>
+  <a href="<?= e(whatsapp_link()) ?>" rel="noopener"><?= icon('whatsapp') ?><span><?= e(t('chat')) ?></span></a>
+</nav>
 </body>
 </html>
 <?php
+}
+
+/** Number row actions: call (verified only) and copy. */
+function number_actions(array $item): string
+{
+    $phone = (string) ($item['phone'] ?? '');
+    if ($phone === '') {
+        return '';
+    }
+    return '<button class="mini-btn" type="button" data-copy="' . e($phone) . '" aria-label="' . e(t('copy') . ' ' . $phone) . '">' . icon('copy') . '</button>';
 }
 
 /** Card for one directory listing. */
@@ -136,32 +172,126 @@ function listing_card(array $item): void
 {
     $area = tr($item, 'area');
     ?>
-  <li class="listing">
+  <li class="listing reveal" data-text="<?= e(mb_strtolower($item['name'] . ' ' . ($item['name_ta'] ?? '') . ' ' . ($item['area'] ?? '') . ' ' . ($item['area_ta'] ?? ''))) ?>">
     <h3><?= e(tr($item, 'name')) ?></h3>
 <?php if ($area !== ''): ?>
-    <p class="area"><?= e($area) ?></p>
+    <p class="area"><?= icon('map') ?> <?= e($area) ?></p>
 <?php endif; ?>
 <?php if (tr($item, 'note') !== ''): ?>
     <p class="note"><?= e(tr($item, 'note')) ?></p>
 <?php endif; ?>
-    <p class="phone"><?= phone_html($item) ?></p>
+    <div class="listing-foot">
+      <p class="phone"><?= phone_html($item) ?></p>
+      <div class="actions">
+        <?= number_actions($item) ?>
 <?php if (!empty($item['map'])): ?>
-    <p><a href="<?= e(maps_link($item['map'])) ?>" rel="noopener" target="_blank"><?= e(t('open_map')) ?></a></p>
+        <a class="mini-btn" href="<?= e(maps_link($item['map'])) ?>" rel="noopener" target="_blank" aria-label="<?= e(t('open_map')) ?>"><?= icon('route') ?></a>
 <?php endif; ?>
+      </div>
+    </div>
   </li>
 <?php
 }
 
 /** Card for one tourist place, linking to its page. */
-function place_card(array $place): void
+function place_card(array $place, string $extra = ''): void
 {
+    $theme = kind_theme($place['kind']);
+    $season = in_season($place) && !all_year($place);
     ?>
-  <li class="place-card">
+  <li class="place-card reveal t-<?= e($theme) ?> <?= e($extra) ?>" data-kind="<?= e($place['kind']) ?>" data-district="<?= e($place['district']) ?>" data-season="<?= in_season($place) ? '1' : '0' ?>">
     <a href="<?= e(url('visit/' . $place['slug'] . '/')) ?>">
-      <span class="kind"><?= e(t('kind_' . $place['kind'])) ?></span>
-      <h3><?= e(tr($place, 'name')) ?></h3>
-      <p><?= e(tr($place, 'summary')) ?></p>
+      <span class="place-art" aria-hidden="true"><?= icon($place['kind'], 'ic big') ?></span>
+      <span class="place-body">
+        <span class="chips">
+          <span class="kind"><?= e(t('kind_' . $place['kind'])) ?></span>
+<?php if ($season): ?>
+          <span class="kind hot"><?= icon('sparkle') ?> <?= e(t('in_season')) ?></span>
+<?php endif; ?>
+        </span>
+        <h3><?= e(tr($place, 'name')) ?></h3>
+        <span class="desc"><?= e(tr($place, 'summary')) ?></span>
+        <span class="go"><?= e(tr($place, 'nearest_town')) ?> <?= icon('arrow') ?></span>
+      </span>
     </a>
   </li>
+<?php
+}
+
+/** Twelve-month bar that lights up a place's best months. */
+function season_strip(array $place): void
+{
+    $now = current_month();
+    ?>
+  <div class="season-strip" role="img" aria-label="<?= e(t('season_strip') . ': ' . tr($place, 'best_time')) ?>">
+<?php foreach (month_names() as $n => $label): ?>
+    <span class="<?= in_array($n, $place['season'] ?? [], true) ? 'on' : '' ?><?= $n === $now ? ' now' : '' ?>"><?= e($label) ?></span>
+<?php endforeach; ?>
+  </div>
+<?php
+}
+
+/** Trip planner widget; the plan itself is built in the browser by assets/js/site.js. */
+function trip_planner(): void
+{
+    $data = load_json('places');
+    $places = array_map(fn($p) => [
+        'slug' => $p['slug'],
+        'name' => tr($p, 'name'),
+        'kind' => $p['kind'],
+        'cluster' => $p['cluster'],
+        'hours' => $p['hours'],
+        'season' => $p['season'],
+        'url' => url('visit/' . $p['slug'] . '/'),
+    ], $data['places']);
+    $clusters = [];
+    foreach ($data['clusters'] as $c) {
+        $clusters[$c['slug']] = tr($c, 'name');
+    }
+    $cfg = [
+        'places' => $places,
+        'clusters' => $clusters,
+        'month' => current_month(),
+        'wa' => whatsapp_link(),
+        't' => [
+            'day' => t('planner_day'),
+            'hrs' => t('planner_hours'),
+            'send' => t('planner_send'),
+            'empty' => t('planner_empty'),
+            'season' => t('in_season'),
+        ],
+    ];
+    ?>
+  <section class="planner reveal" id="planner">
+    <div class="planner-head">
+      <span class="eyebrow"><?= icon('route') ?> <?= e(t('planner_title')) ?></span>
+      <h2><?= e(t('planner_title')) ?></h2>
+      <p><?= e(t('planner_lead')) ?></p>
+    </div>
+    <form class="planner-form" data-planner="<?= e(json_encode($cfg, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)) ?>">
+      <fieldset>
+        <legend><?= e(t('planner_days')) ?></legend>
+        <div class="seg">
+<?php foreach ([1, 2, 3] as $d): ?>
+          <label><input type="radio" name="days" value="<?= $d ?>"<?= $d === 2 ? ' checked' : '' ?>><span><?= $d ?></span></label>
+<?php endforeach; ?>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend><?= e(t('planner_interests')) ?></legend>
+        <div class="toggles">
+<?php foreach (['temple', 'nature', 'food', 'wildlife'] as $k): ?>
+          <label><input type="checkbox" name="interest" value="<?= $k ?>"<?= in_array($k, ['temple', 'nature', 'food'], true) ? ' checked' : '' ?>><span><?= e(t('int_' . $k)) ?></span></label>
+<?php endforeach; ?>
+        </div>
+      </fieldset>
+      <div class="planner-actions">
+        <button class="btn" type="submit"><?= icon('sparkle') ?> <?= e(t('planner_make')) ?></button>
+        <button class="btn ghost" type="button" data-shuffle hidden><?= icon('shuffle') ?> <?= e(t('planner_shuffle')) ?></button>
+      </div>
+    </form>
+    <div class="plan-out" aria-live="polite"></div>
+    <noscript><p class="note"><a href="<?= e(whatsapp_link()) ?>"><?= e(t('plan_help')) ?></a></p></noscript>
+  </section>
 <?php
 }

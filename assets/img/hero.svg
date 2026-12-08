@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice">
+  <defs>
+    <linearGradient id="h1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f7a63"/><stop offset="1" stop-color="#0d4d40"/></linearGradient>
+    <linearGradient id="h2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#155e4d"/><stop offset="1" stop-color="#093a31"/></linearGradient>
+    <linearGradient id="h3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b4337"/><stop offset="1" stop-color="#052a23"/></linearGradient>
+    <linearGradient id="fall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8fbff" stop-opacity=".95"/><stop offset="1" stop-color="#9fe3ff" stop-opacity=".5"/></linearGradient>
+    <linearGradient id="river" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3fb8c9" stop-opacity=".15"/><stop offset=".5" stop-color="#7fe0e8" stop-opacity=".55"/><stop offset="1" stop-color="#3fb8c9" stop-opacity=".15"/></linearGradient>
+    <style>
+      .flow{stroke-dasharray:6 10;animation:f 1.2s linear infinite}
+      @keyframes f{to{stroke-dashoffset:-32}}
+      .wave{animation:w 6s ease-in-out infinite alternate}
+      @keyframes w{to{transform:translateX(-40px)}}
+      @media (prefers-reduced-motion: reduce){.flow,.wave{animation:none}}
+    </style>
+  </defs>
+  <!-- far hills (Western Ghats) -->
+  <path d="M0 210 C120 150 220 120 330 160 S520 90 640 130 S820 60 960 120 S1200 80 1300 130 S1400 140 1440 120 V420 H0Z" fill="url(#h1)" opacity=".55"/>
+  <!-- waterfall on the hill -->
+  <g transform="translate(1090 118)">
+    <path d="M0 0 C6 40 4 90 10 150" stroke="url(#fall)" stroke-width="14" fill="none" stroke-linecap="round"/>
+    <path class="flow" d="M-3 0 C3 40 1 90 7 150" stroke="#fff" stroke-width="2" fill="none" opacity=".8"/>
+    <path class="flow" d="M5 4 C11 44 9 94 15 150" stroke="#fff" stroke-width="1.5" fill="none" opacity=".6" style="animation-duration:1.6s"/>
+  </g>
+  <!-- middle hills -->
+  <path d="M0 270 C140 220 260 200 380 235 S600 180 760 220 S980 190 1120 250 S1340 220 1440 240 V420 H0Z" fill="url(#h2)"/>
+  <!-- temple gopuram -->
+  <g transform="translate(250 168)" fill="#06302a">
+    <rect x="-46" y="120" width="92" height="40"/>
+    <path d="M-40 120 L-34 96 H34 L40 120Z"/>
+    <path d="M-34 96 L-28 74 H28 L34 96Z"/>
+    <path d="M-28 74 L-22 54 H22 L28 74Z"/>
+    <path d="M-22 54 L-16 36 H16 L22 54Z"/>
+    <path d="M-16 36 L-10 20 H10 L16 36Z"/>
+    <path d="M-12 20 Q0 2 12 20Z"/>
+    <circle cx="-6" cy="6" r="2.5"/><circle cx="0" cy="3" r="2.5"/><circle cx="6" cy="6" r="2.5"/>
+    <rect x="-10" y="132" width="20" height="28" rx="10" fill="#0d4d40"/>
+  </g>
+  <g transform="translate(355 222)" fill="#06302a" opacity=".85">
+    <rect x="-24" y="66" width="48" height="24"/>
+    <path d="M-20 66 L-15 48 H15 L20 66Z"/><path d="M-15 48 L-11 32 H11 L15 48Z"/><path d="M-11 32 L-7 18 H7 L11 32Z"/><path d="M-8 18 Q0 4 8 18Z"/>
+  </g>
+  <!-- palms -->
+  <g stroke="#052a23" stroke-width="5" fill="none" stroke-linecap="round">
+    <path d="M560 330 Q566 280 556 240"/><path d="M1250 340 Q1244 290 1256 250"/>
+  </g>
+  <g fill="#052a23">
+    <path d="M556 240 q-30 -4 -46 14 q22 -6 46 -14z"/><path d="M556 240 q26 -10 48 4 q-26 -2 -48 -4z"/><path d="M556 240 q-6 -26 -30 -34 q18 14 30 34z"/><path d="M556 240 q10 -24 34 -28 q-22 10 -34 28z"/>
+    <path d="M1256 250 q-30 -4 -46 14 q22 -6 46 -14z"/><path d="M1256 250 q26 -10 48 4 q-26 -2 -48 -4z"/><path d="M1256 250 q-6 -26 -30 -34 q18 14 30 34z"/><path d="M1256 250 q10 -24 34 -28 q-22 10 -34 28z"/>
+  </g>
+  <!-- paddy fields -->
+  <path d="M0 330 C200 300 420 320 720 310 S1200 300 1440 320 V420 H0Z" fill="url(#h3)"/>
+  <g stroke="#1d6b55" stroke-width="2" opacity=".5">
+    <path d="M0 360 H1440"/><path d="M0 385 H1440"/>
+  </g>
+  <!-- river -->
+  <g class="wave"><path d="M-60 398 C160 380 360 410 600 394 S1040 380 1280 398 S1500 404 1540 396" stroke="url(#river)" stroke-width="10" fill="none" stroke-linecap="round"/></g>
+</svg>

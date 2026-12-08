@@ -2,7 +2,7 @@
 page_start(['title' => t('privacy'), 'description' => 'How Nellai Help Line handles your information.', 'path' => 'privacy/']);
 $email = site()['email'];
 ?>
-<div class="wrap section prose">
+<div class="wrap section prose narrow">
   <h1><?= e(t('privacy')) ?></h1>
   <p><em>Last updated: 8 December 2026</em></p>
 <?php if (lang() === 'ta'): ?>

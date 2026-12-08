@@ -1,7 +1,7 @@
 <?php
 page_start(['title' => t('about_title'), 'description' => t('about_desc'), 'path' => 'about/']);
 ?>
-<div class="wrap section prose">
+<div class="wrap section prose narrow">
   <h1><?= e(t('about_title')) ?></h1>
 <?php if (lang() === 'ta'): ?>
   <p>நெல்லை ஹெல்ப் லைன் திருநெல்வேலி, தென்காசி மாவட்ட மக்களுக்கும் இங்கு வருபவர்களுக்குமான உதவித் தளம். அவசர எண், அரசு அலுவலகம், மருத்துவமனை, பேருந்து, சுற்றுலா இடம் என எந்தத் தேவைக்கும் முதலில் பார்க்கும் இடமாக இருப்பதே எங்கள் நோக்கம்.</p>

@@ -19,15 +19,26 @@ page_start([
     ]],
 ]);
 ?>
+<section class="page-hero">
+  <div class="wrap">
+    <p class="crumbs"><a href="<?= e(url('directory/')) ?>"><?= e(t('nav_directory')) ?></a> /</p>
+    <span class="hero-ic"><?= icon($category['slug']) ?></span>
+    <h1><?= e(tr($category, 'name')) ?></h1>
+    <p class="lead"><?= e(tr($category, 'intro')) ?></p>
+  </div>
+</section>
 <div class="wrap section">
-  <p class="crumbs"><a href="<?= e(url('directory/')) ?>"><?= e(t('nav_directory')) ?></a> /</p>
-  <h1><?= e(tr($category, 'name')) ?></h1>
-  <p class="lead"><?= e(tr($category, 'intro')) ?></p>
+  <div class="filter-box reveal">
+    <?= icon('search', 'ic search-ic') ?>
+    <input type="search" placeholder="<?= e(t('filter_numbers')) ?>" data-filter=".listing" aria-label="<?= e(t('filter_numbers')) ?>">
+  </div>
 <?php foreach ($byDistrict as $district => $items): ?>
-  <h2><?= e(t('district_' . $district)) ?></h2>
-  <ul class="listings">
+  <section data-group>
+    <h2><?= e(t('district_' . $district)) ?></h2>
+    <ul class="listings">
 <?php foreach ($items as $item) { listing_card($item); } ?>
-  </ul>
+    </ul>
+  </section>
 <?php endforeach; ?>
   <p class="note"><a href="<?= e(whatsapp_link()) ?>" rel="noopener"><?= e(t('add_listing')) ?></a></p>
 </div>

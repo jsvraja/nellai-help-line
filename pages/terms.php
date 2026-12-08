@@ -2,7 +2,7 @@
 page_start(['title' => t('terms'), 'description' => 'Terms of use for Nellai Help Line.', 'path' => 'terms/']);
 $email = site()['email'];
 ?>
-<div class="wrap section prose">
+<div class="wrap section prose narrow">
   <h1><?= e(t('terms')) ?></h1>
   <p><em>Last updated: 8 December 2026</em></p>
 <?php if (lang() === 'ta'): ?>

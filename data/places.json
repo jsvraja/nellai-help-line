@@ -14,7 +14,23 @@
       "best_time_ta": "ஆண்டு முழுவதும். அதிகாலை அல்லது மாலை நேரம் குளிர்ச்சியாக இருக்கும். ஆனித் தேரோட்டம் (ஜூன்–ஜூலை) பெரும் கூட்டத்தை ஈர்க்கும்.",
       "nearest_town": "Tirunelveli Town",
       "nearest_town_ta": "திருநெல்வேலி டவுன்",
-      "map": "Nellaiyappar Temple Tirunelveli"
+      "map": "Nellaiyappar Temple Tirunelveli",
+      "season": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "cluster": "nellai-town",
+      "hours": 2
     },
     {
       "slug": "nellai-halwa",
@@ -30,7 +46,23 @@
       "best_time_ta": "மாலை நேரம், ஆண்டு முழுவதும்.",
       "nearest_town": "Tirunelveli Town",
       "nearest_town_ta": "திருநெல்வேலி டவுன்",
-      "map": "Iruttu Kadai Halwa Tirunelveli"
+      "map": "Iruttu Kadai Halwa Tirunelveli",
+      "season": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "cluster": "nellai-town",
+      "hours": 1
     },
     {
       "slug": "thamirabarani-river",
@@ -46,7 +78,17 @@
       "best_time_ta": "அக்டோபர் முதல் மார்ச் வரை. வெள்ள எச்சரிக்கை நேரத்தில் ஆற்றைத் தவிர்க்கவும்.",
       "nearest_town": "Tirunelveli",
       "nearest_town_ta": "திருநெல்வேலி",
-      "map": "Kurukkuthurai Murugan Temple Tirunelveli"
+      "map": "Kurukkuthurai Murugan Temple Tirunelveli",
+      "season": [
+        1,
+        2,
+        3,
+        10,
+        11,
+        12
+      ],
+      "cluster": "nellai-town",
+      "hours": 1
     },
     {
       "slug": "papanasam",
@@ -62,7 +104,16 @@
       "best_time_ta": "அக்டோபர் முதல் பிப்ரவரி வரை; கனமழையில் அனுமதியைச் சரிபார்க்கவும்.",
       "nearest_town": "Vikramasingapuram / Ambasamudram",
       "nearest_town_ta": "விக்கிரமசிங்கபுரம் / அம்பாசமுத்திரம்",
-      "map": "Papanasam Tirunelveli"
+      "map": "Papanasam Tirunelveli",
+      "season": [
+        1,
+        2,
+        10,
+        11,
+        12
+      ],
+      "cluster": "papanasam-hills",
+      "hours": 2
     },
     {
       "slug": "agasthiyar-falls",
@@ -78,7 +129,16 @@
       "best_time_ta": "அக்டோபர் முதல் பிப்ரவரி வரை.",
       "nearest_town": "Papanasam",
       "nearest_town_ta": "பாபநாசம்",
-      "map": "Agasthiyar Falls Papanasam"
+      "map": "Agasthiyar Falls Papanasam",
+      "season": [
+        1,
+        2,
+        10,
+        11,
+        12
+      ],
+      "cluster": "papanasam-hills",
+      "hours": 2
     },
     {
       "slug": "manimuthar",
@@ -94,7 +154,16 @@
       "best_time_ta": "அக்டோபர் முதல் பிப்ரவரி வரை.",
       "nearest_town": "Ambasamudram",
       "nearest_town_ta": "அம்பாசமுத்திரம்",
-      "map": "Manimuthar Dam"
+      "map": "Manimuthar Dam",
+      "season": [
+        1,
+        2,
+        10,
+        11,
+        12
+      ],
+      "cluster": "papanasam-hills",
+      "hours": 2
     },
     {
       "slug": "kalakkad-mundanthurai",
@@ -110,7 +179,17 @@
       "best_time_ta": "அக்டோபர் முதல் மார்ச் வரை.",
       "nearest_town": "Kalakkad / Ambasamudram",
       "nearest_town_ta": "களக்காடு / அம்பாசமுத்திரம்",
-      "map": "Kalakkad Mundanthurai Tiger Reserve"
+      "map": "Kalakkad Mundanthurai Tiger Reserve",
+      "season": [
+        1,
+        2,
+        3,
+        10,
+        11,
+        12
+      ],
+      "cluster": "papanasam-hills",
+      "hours": 4
     },
     {
       "slug": "krishnapuram-temple",
@@ -126,7 +205,23 @@
       "best_time_ta": "ஆண்டு முழுவதும்.",
       "nearest_town": "Tirunelveli",
       "nearest_town_ta": "திருநெல்வேலி",
-      "map": "Krishnapuram Venkatachalapathy Temple"
+      "map": "Krishnapuram Venkatachalapathy Temple",
+      "season": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "cluster": "nellai-town",
+      "hours": 1
     },
     {
       "slug": "thirukurungudi",
@@ -142,7 +237,23 @@
       "best_time_ta": "ஆண்டு முழுவதும்.",
       "nearest_town": "Nanguneri",
       "nearest_town_ta": "நாங்குநேரி",
-      "map": "Thirukurungudi Nambi Temple"
+      "map": "Thirukurungudi Nambi Temple",
+      "season": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "cluster": "nanguneri",
+      "hours": 2
     },
     {
       "slug": "koonthankulam",
@@ -158,7 +269,18 @@
       "best_time_ta": "டிசம்பர் முதல் ஜூன் வரை (கூடு கட்டும் காலம்).",
       "nearest_town": "Nanguneri",
       "nearest_town_ta": "நாங்குநேரி",
-      "map": "Koonthankulam Bird Sanctuary"
+      "map": "Koonthankulam Bird Sanctuary",
+      "season": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        12
+      ],
+      "cluster": "nanguneri",
+      "hours": 2
     },
     {
       "slug": "courtallam-main-falls",
@@ -174,7 +296,15 @@
       "best_time_ta": "ஜூன் முதல் செப்டம்பர் வரை (குற்றால சீசன்).",
       "nearest_town": "Courtallam / Tenkasi",
       "nearest_town_ta": "குற்றாலம் / தென்காசி",
-      "map": "Courtallam Main Falls"
+      "map": "Courtallam Main Falls",
+      "season": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "cluster": "courtallam",
+      "hours": 2
     },
     {
       "slug": "five-falls",
@@ -190,7 +320,15 @@
       "best_time_ta": "ஜூன் முதல் செப்டம்பர் வரை.",
       "nearest_town": "Courtallam",
       "nearest_town_ta": "குற்றாலம்",
-      "map": "Five Falls Courtallam"
+      "map": "Five Falls Courtallam",
+      "season": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "cluster": "courtallam",
+      "hours": 2
     },
     {
       "slug": "old-courtallam",
@@ -206,7 +344,15 @@
       "best_time_ta": "ஜூன் முதல் செப்டம்பர் வரை.",
       "nearest_town": "Courtallam",
       "nearest_town_ta": "குற்றாலம்",
-      "map": "Old Courtallam Falls"
+      "map": "Old Courtallam Falls",
+      "season": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "cluster": "courtallam",
+      "hours": 1
     },
     {
       "slug": "tenkasi-kasi-viswanathar",
@@ -222,7 +368,23 @@
       "best_time_ta": "ஆண்டு முழுவதும்.",
       "nearest_town": "Tenkasi",
       "nearest_town_ta": "தென்காசி",
-      "map": "Kasi Viswanathar Temple Tenkasi"
+      "map": "Kasi Viswanathar Temple Tenkasi",
+      "season": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "cluster": "courtallam",
+      "hours": 1
     },
     {
       "slug": "sankarankovil",
@@ -238,7 +400,23 @@
       "best_time_ta": "ஆண்டு முழுவதும்; ஆடித் தபசு ஜூலை–ஆகஸ்ட்.",
       "nearest_town": "Sankarankovil",
       "nearest_town_ta": "சங்கரன்கோவில்",
-      "map": "Sankaranarayanar Temple Sankarankovil"
+      "map": "Sankaranarayanar Temple Sankarankovil",
+      "season": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "cluster": "sankarankovil",
+      "hours": 2
     },
     {
       "slug": "thirumalai-kovil",
@@ -254,7 +432,23 @@
       "best_time_ta": "ஆண்டு முழுவதும்.",
       "nearest_town": "Panpozhi / Sengottai",
       "nearest_town_ta": "பண்பொழி / செங்கோட்டை",
-      "map": "Thirumalai Kovil Panpozhi"
+      "map": "Thirumalai Kovil Panpozhi",
+      "season": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "cluster": "courtallam",
+      "hours": 2
     },
     {
       "slug": "gundar-dam",
@@ -270,7 +464,71 @@
       "best_time_ta": "ஜூன் முதல் டிசம்பர் வரை.",
       "nearest_town": "Sengottai",
       "nearest_town_ta": "செங்கோட்டை",
-      "map": "Gundar Dam Sengottai"
+      "map": "Gundar Dam Sengottai",
+      "season": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "cluster": "courtallam",
+      "hours": 2
+    }
+  ],
+  "clusters": [
+    {
+      "slug": "nellai-town",
+      "name": "Tirunelveli town",
+      "name_ta": "திருநெல்வேலி நகரம்"
+    },
+    {
+      "slug": "papanasam-hills",
+      "name": "Papanasam and the hills",
+      "name_ta": "பாபநாசம் மற்றும் மலைப்பகுதி"
+    },
+    {
+      "slug": "nanguneri",
+      "name": "Nanguneri side",
+      "name_ta": "நாங்குநேரி பகுதி"
+    },
+    {
+      "slug": "courtallam",
+      "name": "Courtallam and Tenkasi",
+      "name_ta": "குற்றாலம் மற்றும் தென்காசி"
+    },
+    {
+      "slug": "sankarankovil",
+      "name": "Sankarankovil",
+      "name_ta": "சங்கரன்கோவில்"
+    }
+  ],
+  "facts": [
+    {
+      "text": "Tirunelveli means 'sacred paddy hedge'. Legend says Lord Shiva fenced a devotee's paddy from the rain, giving the town and its god Nellaiyappar their name.",
+      "text_ta": "திருநெல்வேலி என்றால் 'புனித நெல் வேலி'. பக்தரின் நெல்லை மழையிலிருந்து சிவபெருமான் வேலியிட்டுக் காத்தார் என்பது புராணம்; அதனால்தான் ஊருக்கும் நெல்லையப்பருக்கும் இந்தப் பெயர்."
+    },
+    {
+      "text": "The Thamirabarani rises and meets the sea within Tamil Nadu, and flows all year round.",
+      "text_ta": "தாமிரபரணி தமிழ்நாட்டுக்குள்ளேயே தோன்றிக் கடலில் கலக்கிறது; ஆண்டு முழுவதும் ஓடும் ஆறு."
+    },
+    {
+      "text": "Palayamkottai is often called the 'Oxford of South India' for its many old schools and colleges.",
+      "text_ta": "பல பழமையான பள்ளிகள், கல்லூரிகள் இருப்பதால் பாளையங்கோட்டை 'தென்னகத்தின் ஆக்ஸ்போர்டு' என அழைக்கப்படுகிறது."
+    },
+    {
+      "text": "Courtallam is known as the 'Spa of South India'. The season runs roughly June to September, when the southwest monsoon fills the falls.",
+      "text_ta": "குற்றாலம் 'தென்னகத்தின் ஸ்பா' எனப்படுகிறது. தென்மேற்குப் பருவமழை அருவிகளை நிரப்பும் ஜூன் முதல் செப்டம்பர் வரை சீசன்."
+    },
+    {
+      "text": "Kalakkad Mundanthurai, in the hills above Ambasamudram, was Tamil Nadu's first tiger reserve.",
+      "text_ta": "அம்பாசமுத்திரத்துக்கு மேலே உள்ள களக்காடு முண்டந்துறை தமிழ்நாட்டின் முதல் புலிகள் காப்பகம்."
+    },
+    {
+      "text": "Tenkasi became a separate district in 2019. Before that it was part of Tirunelveli district.",
+      "text_ta": "தென்காசி 2019-ல் தனி மாவட்டமானது. அதற்கு முன் திருநெல்வேலி மாவட்டத்தின் பகுதியாக இருந்தது."
     }
   ]
 }

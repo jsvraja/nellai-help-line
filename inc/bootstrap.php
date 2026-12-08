@@ -108,3 +108,38 @@ function find_by_slug(array $items, string $slug): ?array
     }
     return null;
 }
+
+/** Current month (1-12) in India time. */
+function current_month(): int
+{
+    return (int) (new DateTimeImmutable('now', new DateTimeZone('Asia/Kolkata')))->format('n');
+}
+
+function in_season(array $place, ?int $month = null): bool
+{
+    return in_array($month ?? current_month(), $place['season'] ?? [], true);
+}
+
+function all_year(array $place): bool
+{
+    return count($place['season'] ?? []) === 12;
+}
+
+/** Short month names in the current language, 1-indexed. */
+function month_names(): array
+{
+    $m = explode(',', t('months'));
+    return array_combine(range(1, 12), $m);
+}
+
+/** Visual theme for a place kind: used for card colours. */
+function kind_theme(string $kind): string
+{
+    return match ($kind) {
+        'temple', 'heritage' => 'saffron',
+        'waterfall', 'river', 'dam' => 'water',
+        'wildlife' => 'forest',
+        'food' => 'sweet',
+        default => 'water',
+    };
+}
