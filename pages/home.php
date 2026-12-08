@@ -123,6 +123,8 @@ page_start([
 </section>
 <?php endif; ?>
 
+<?php tea_promo(); ?>
+
 <div class="wrap section">
 <?php trip_planner(); ?>
 </div>

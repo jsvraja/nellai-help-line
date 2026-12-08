@@ -161,6 +161,29 @@ function month_names(): array
     return array_combine(range(1, 12), $m);
 }
 
+/** Card colour theme for a place: its own "theme" field, else from its kind. */
+function place_theme(array $place): string
+{
+    return (string) ($place['theme'] ?? kind_theme($place['kind']));
+}
+
+/** Icon name for a place: its own "icon" field, else its kind. */
+function place_icon(array $place): string
+{
+    return (string) ($place['icon'] ?? $place['kind']);
+}
+
+/** The site's own featured business (a place with "own": true), if any. */
+function own_place(): ?array
+{
+    foreach (load_json('places')['places'] as $p) {
+        if (!empty($p['own'])) {
+            return $p;
+        }
+    }
+    return null;
+}
+
 /** Visual theme for a place kind: used for card colours. */
 function kind_theme(string $kind): string
 {
