@@ -8,23 +8,34 @@ $places = $placeData['places'];
 $seasonal = array_values(array_filter($places, fn($p) => in_season($p) && !all_year($p)));
 $featured = ['nellaiyappar-temple', 'courtallam-main-falls', 'papanasam', 'nellai-halwa', 'koonthankulam', 'tenkasi-kasi-viswanathar'];
 $courtallamOn = in_season(find_by_slug($places, 'courtallam-main-falls') ?? []);
-$quick = lang() === 'ta'
+// Popular shortcuts link straight to the pages (search results are not indexed).
+$quickLinks = ['directory/hospitals/', 'directory/hospitals/', 'directory/transport/', 'directory/government-offices/', 'visit/courtallam-main-falls/', 'visit/nellai-halwa/'];
+$quickLabels = lang() === 'ta'
     ? ['மருத்துவமனை', 'இரத்த வங்கி', 'பேருந்து', 'ஆட்சியர்', 'குற்றாலம்', 'அல்வா']
     : ['Hospital', 'Blood bank', 'Bus stand', 'Collector', 'Courtallam', 'Halwa'];
+$quick = array_combine($quickLabels, $quickLinks);
+$org = [
+    '@context' => 'https://schema.org',
+    '@type' => 'Organization',
+    'name' => 'Nellai Help Line',
+    'url' => abs_url('/'),
+    'logo' => abs_url('/assets/icons/apple-touch-icon.png'),
+    'email' => site()['email'],
+    'areaServed' => ['Tirunelveli district', 'Tenkasi district'],
+];
+if (real_phone(site()['phone'])) {
+    $org['contactPoint'] = ['@type' => 'ContactPoint', 'telephone' => tel(site()['phone']), 'contactType' => 'customer support', 'availableLanguage' => ['English', 'Tamil']];
+}
+// Social profiles (Instagram, YouTube, WhatsApp channel): add their URLs to "social" in data/site.json.
+if (!empty(site()['social'])) {
+    $org['sameAs'] = array_values(site()['social']);
+}
 page_start([
     'title' => t('home_title'),
     'description' => t('home_desc'),
     'path' => '',
     'body_class' => 'home',
-    'jsonld' => [[
-        '@context' => 'https://schema.org',
-        '@type' => 'Organization',
-        'name' => 'Nellai Help Line',
-        'url' => abs_url('/'),
-        'logo' => abs_url('/assets/icons/apple-touch-icon.png'),
-        'email' => site()['email'],
-        'areaServed' => ['Tirunelveli district', 'Tenkasi district'],
-    ]],
+    'jsonld' => [$org],
 ]);
 ?>
 <section class="hero">
@@ -43,8 +54,8 @@ page_start([
       </form>
       <p class="quick">
         <span><?= e(t('popular')) ?></span>
-<?php foreach ($quick as $q): ?>
-        <a href="<?= e(url('search/') . '?q=' . rawurlencode($q)) ?>"><?= e($q) ?></a>
+<?php foreach ($quick as $label => $href): ?>
+        <a href="<?= e(url($href)) ?>"><?= e($label) ?></a>
 <?php endforeach; ?>
       </p>
     </div>
@@ -139,7 +150,7 @@ page_start([
     <span class="eyebrow on-dark"><?= icon('chat') ?> <?= e(t('nav_contact')) ?></span>
     <h2><?= e(t('home_ask_title')) ?></h2>
     <p><?= e(t('home_ask_text')) ?></p>
-    <a class="btn wa" href="<?= e(whatsapp_link()) ?>" rel="noopener"><?= icon('whatsapp') ?> <?= e(t('whatsapp_us')) ?></a>
+    <?= ask_button() ?>
   </div>
 </section>
 <?php page_end();

@@ -1,5 +1,5 @@
 <?php
-page_start(['title' => t('privacy'), 'description' => 'How Nellai Help Line handles your information.', 'path' => 'privacy/']);
+page_start(['title' => t('privacy'), 'description' => t('privacy_desc'), 'path' => 'privacy/']);
 $email = site()['email'];
 ?>
 <div class="wrap section prose narrow">
