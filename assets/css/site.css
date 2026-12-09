@@ -431,6 +431,9 @@ html[lang="ta"] .tea-stamp { text-transform: none; letter-spacing: 0; }
 html[lang="ta"] .tea-mini small { text-transform: none; letter-spacing: 0; }
 .tea-mini strong { font-size: 1.05rem; }
 .tea-mini span span { font-size: .85rem; color: #f6e3cf; }
+.tea-logo { position: relative; width: min(300px, 80%); height: auto; border-radius: 50%; filter: drop-shadow(0 20px 34px rgba(0,0,0,.45)); transform: rotate(-4deg); transition: transform .5s var(--ease); }
+.tea-promo:hover .tea-logo { transform: rotate(0) scale(1.03); }
+.tea-mini-logo { width: 48px; height: 48px; flex: none; border-radius: 50%; background: #f5ead2; }
 .tea-mini-ic { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: 14px; background: rgba(255,255,255,.14); }
 .tea-mini-ic .ic { width: 24px; height: 24px; }
 
@@ -463,6 +466,7 @@ html[lang="ta"] .tea-mini small { text-transform: none; letter-spacing: 0; }
   .tea-promo { grid-template-columns: 1fr; }
   .tea-visual { order: -1; }
   .tea-art { width: 110px; }
+  .tea-logo { width: 170px; }
   .tea-stamp { top: 0; right: 0; }
   .tea-promo { gap: 8px; }
   .ic.huge { width: 220px; height: 220px; }
