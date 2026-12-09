@@ -334,7 +334,11 @@ function tea_promo(bool $compact = false): void
     if ($compact) {
         ?>
       <a class="tea-mini" href="<?= e($href) ?>">
+<?php if (!empty($shop['logo'])): ?>
+        <img class="tea-mini-logo" src="<?= e($shop['logo']) ?>" alt="" width="48" height="47" loading="lazy" decoding="async">
+<?php else: ?>
         <span class="tea-mini-ic"><?= icon('tea') ?></span>
+<?php endif; ?>
         <span><small><?= e(t('tea_mini_label')) ?></small><strong><?= e(t('tea_name')) ?></strong><span><?= e(t('tea_mini_text')) ?></span></span>
         <?= icon('arrow') ?>
       </a>
@@ -355,10 +359,17 @@ function tea_promo(bool $compact = false): void
       </ul>
       <div class="hero-actions">
         <a class="btn chai" href="<?= e($href) ?>"><?= e(t('tea_cta')) ?> <?= icon('arrow') ?></a>
-        <a class="btn ghost on-dark" href="<?= e(maps_link($shop['map'])) ?>" rel="noopener" target="_blank"><?= icon('route') ?> <?= e(t('directions')) ?></a>
+        <a class="btn ghost on-dark" href="<?= e(place_map_href($shop)) ?>" rel="noopener" target="_blank"><?= icon('route') ?> <?= e(t('directions')) ?></a>
       </div>
     </div>
-    <div class="tea-visual"><?= tea_art() ?><span class="tea-stamp"><?= e(t('own_badge')) ?></span></div>
+    <div class="tea-visual">
+<?php if (!empty($shop['logo'])): ?>
+      <img class="tea-logo" src="<?= e($shop['logo']) ?>" alt="<?= e(t('tea_name')) ?> logo" width="480" height="468" loading="lazy" decoding="async">
+<?php else: ?>
+      <?= tea_art() ?>
+<?php endif; ?>
+      <span class="tea-stamp"><?= e(t('own_badge')) ?></span>
+    </div>
   </div>
 </section>
 <?php

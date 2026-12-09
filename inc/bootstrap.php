@@ -117,6 +117,12 @@ function phone_html(array $item): string
     return '<span class="phone-unverified">' . e($phone) . '</span> <span class="badge">' . e(t('to_verify')) . '</span>';
 }
 
+/** Directions link for a place: its own "map_url" (an exact Google Maps pin) when set, else a search. */
+function place_map_href(array $place): string
+{
+    return (string) ($place['map_url'] ?? maps_link($place['map']));
+}
+
 function maps_link(string $query): string
 {
     return 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode($query);

@@ -37,12 +37,17 @@ if ($type !== null) {
         'url' => abs_url(url($path)),
         'address' => [
             '@type' => 'PostalAddress',
-            'addressLocality' => $place['nearest_town'],
+            'streetAddress' => $place['address'] ?? null,
+            'addressLocality' => $place['locality'] ?? $place['nearest_town'],
             'addressRegion' => 'Tamil Nadu',
             'addressCountry' => 'IN',
         ],
-        'hasMap' => maps_link($place['map']),
+        'hasMap' => place_map_href($place),
     ];
+    $entity['address'] = array_filter($entity['address'], fn($v) => $v !== null);
+    if (!empty($place['logo'])) {
+        $entity['logo'] = abs_url($place['logo']);
+    }
     if ($imageUrls) {
         $entity['image'] = $imageUrls;
     }
@@ -88,7 +93,7 @@ $faq = $place['faq'] ?? [];
     <h1><?= e(tr($place, 'name')) ?></h1>
     <p class="lead"><?= e(tr($place, 'summary')) ?></p>
     <div class="hero-actions">
-      <a class="btn" href="<?= e(maps_link($place['map'])) ?>" rel="noopener" target="_blank"><?= icon('route') ?> <?= e(t('directions')) ?></a>
+      <a class="btn" href="<?= e(place_map_href($place)) ?>" rel="noopener" target="_blank"><?= icon('route') ?> <?= e(t('directions')) ?></a>
       <button class="btn ghost on-dark" type="button" data-share data-title="<?= e(tr($place, 'name')) ?>"><?= icon('share') ?> <?= e(t('share')) ?></button>
     </div>
   </div>
