@@ -171,7 +171,7 @@
     var cfg; try { cfg = JSON.parse(form.dataset.planner); } catch (e) { return; }
     var out = form.parentNode.querySelector('.plan-out');
     var shuffleBtn = form.querySelector('[data-shuffle]');
-    var groups = { temple: ['temple', 'heritage'], nature: ['waterfall', 'river', 'dam'], food: ['food'], wildlife: ['wildlife'] };
+    var groups = { temple: ['temple', 'heritage'], nature: ['waterfall', 'river', 'dam', 'scenic'], food: ['food'], wildlife: ['wildlife'] };
     var seed = 0;
 
     function build() {

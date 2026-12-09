@@ -71,13 +71,13 @@ function page_start(array $p): void
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=4">
+<link rel="stylesheet" href="/assets/css/site.css?v=5">
 <script>
   // Apply the saved light/dark choice before the page paints.
   try { var th = localStorage.getItem('theme'); if (th) document.documentElement.dataset.theme = th; } catch (e) {}
   document.documentElement.classList.add('js');
 </script>
-<script src="/assets/js/site.js?v=4" defer></script>
+<script src="/assets/js/site.js?v=5" defer></script>
 <?php foreach ($jsonld as $ld): ?>
 <script type="application/ld+json"><?= json_encode($ld, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) ?></script>
 <?php endforeach; ?>
@@ -218,7 +218,11 @@ function place_card(array $place, string $extra = ''): void
     ?>
   <li class="place-card reveal t-<?= e($theme) ?> <?= e($extra) ?>" data-kind="<?= e($place['kind']) ?>" data-district="<?= e($place['district']) ?>" data-season="<?= in_season($place) ? '1' : '0' ?>">
     <a href="<?= e(url('visit/' . $place['slug'] . '/')) ?>">
+<?php if ($photo = $place['images'][0] ?? null): ?>
+      <span class="place-art has-photo" aria-hidden="true"><img src="<?= e($photo['src']) ?>" alt="" width="<?= (int) $photo['width'] ?>" height="<?= (int) $photo['height'] ?>" loading="lazy" decoding="async"></span>
+<?php else: ?>
       <span class="place-art" aria-hidden="true"><?= icon(place_icon($place), 'ic big') ?></span>
+<?php endif; ?>
       <span class="place-body">
         <span class="chips">
           <span class="kind"><?= e(t('kind_' . $place['kind'])) ?></span>

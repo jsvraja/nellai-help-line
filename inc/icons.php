@@ -11,6 +11,7 @@ function icon(string $name, string $class = 'ic'): string
         'river' => '<path d="M2 7c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0M2 12c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0M2 17c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0"/>',
         'dam' => '<path d="M3 20h18M5 20V8l4-2v14M9 10h10v10"/><path d="M12 13c1-.8 2-.8 3 0s2 .8 3 0M12 16c1-.8 2-.8 3 0s2 .8 3 0"/>',
         'wildlife' => '<path d="M12 21c-4 0-7-2.5-7-6 0-2.5 1.5-4 3-5l-1-5 4 2.5h2L17 5l-1 5c1.5 1 3 2.5 3 5 0 3.5-3 6-7 6z"/><path d="M9.5 13h.01M14.5 13h.01M11 17h2"/>',
+        'scenic' => '<path d="M2 20l6-9 4 5 3-4 7 8z"/><circle cx="17" cy="6" r="2.5"/>',
         'heritage' => '<path d="M3 21h18M5 21V10M19 21V10M9 21V10M15 21V10M2 10l10-6 10 6z"/>',
         'hospitals' => '<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/>',
         'government-offices' => '<path d="M3 21h18M4 10h16M12 3l8 5H4z"/><path d="M6 10v8M10 10v8M14 10v8M18 10v8"/>',

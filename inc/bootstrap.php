@@ -196,7 +196,7 @@ function kind_theme(string $kind): string
     return match ($kind) {
         'temple', 'heritage' => 'saffron',
         'waterfall', 'river', 'dam' => 'water',
-        'wildlife' => 'forest',
+        'wildlife', 'scenic' => 'forest',
         'food' => 'sweet',
         default => 'water',
     };

@@ -90,7 +90,16 @@
         12
       ],
       "cluster": "nellai-town",
-      "hours": 1
+      "hours": 1,
+      "images": [
+        {
+          "src": "/assets/img/places/thamirabarani-river.jpg",
+          "alt": "The Thamirabarani river with the Western Ghats in the distance",
+          "alt_ta": "தொலைவில் மேற்குத் தொடர்ச்சி மலையுடன் தாமிரபரணி ஆறு",
+          "width": 960,
+          "height": 585
+        }
+      ]
     },
     {
       "slug": "papanasam",
@@ -115,7 +124,16 @@
         12
       ],
       "cluster": "papanasam-hills",
-      "hours": 2
+      "hours": 2,
+      "images": [
+        {
+          "src": "/assets/img/places/papanasam.jpg",
+          "alt": "Bathing ghat on the Thamirabarani at Papanasam",
+          "alt_ta": "பாபநாசத்தில் தாமிரபரணி நதியின் குளியல் படித்துறை",
+          "width": 456,
+          "height": 342
+        }
+      ]
     },
     {
       "slug": "agasthiyar-falls",
@@ -140,7 +158,16 @@
         12
       ],
       "cluster": "papanasam-hills",
-      "hours": 2
+      "hours": 2,
+      "images": [
+        {
+          "src": "/assets/img/places/agasthiyar-falls.jpg",
+          "alt": "Visitors bathing at Agasthiyar Falls",
+          "alt_ta": "அகஸ்தியர் அருவியில் குளிக்கும் பயணிகள்",
+          "width": 1024,
+          "height": 768
+        }
+      ]
     },
     {
       "slug": "manimuthar",
@@ -165,7 +192,16 @@
         12
       ],
       "cluster": "papanasam-hills",
-      "hours": 2
+      "hours": 2,
+      "images": [
+        {
+          "src": "/assets/img/places/manimuthar.jpg",
+          "alt": "Manimuthar falls pouring into a green pool below forested hills",
+          "alt_ta": "காடுகள் சூழ்ந்த மலைகளின் கீழ் பச்சை நீர்க் குளத்தில் விழும் மணிமுத்தாறு அருவி",
+          "width": 447,
+          "height": 447
+        }
+      ]
     },
     {
       "slug": "kalakkad-mundanthurai",
@@ -191,7 +227,16 @@
         12
       ],
       "cluster": "papanasam-hills",
-      "hours": 4
+      "hours": 4,
+      "images": [
+        {
+          "src": "/assets/img/places/kalakkad-mundanthurai.jpg",
+          "alt": "A tiger standing on rocks",
+          "alt_ta": "பாறைகளின் மீது நிற்கும் புலி",
+          "width": 400,
+          "height": 400
+        }
+      ]
     },
     {
       "slug": "krishnapuram-temple",
@@ -223,7 +268,16 @@
         12
       ],
       "cluster": "nellai-town",
-      "hours": 1
+      "hours": 1,
+      "images": [
+        {
+          "src": "/assets/img/places/krishnapuram-temple.jpg",
+          "alt": "Gopuram of Krishnapuram Venkatachalapathy Temple",
+          "alt_ta": "கிருஷ்ணாபுரம் வெங்கடாசலபதி கோயில் கோபுரம்",
+          "width": 580,
+          "height": 344
+        }
+      ]
     },
     {
       "slug": "thirukurungudi",
@@ -255,7 +309,16 @@
         12
       ],
       "cluster": "nanguneri",
-      "hours": 2
+      "hours": 2,
+      "images": [
+        {
+          "src": "/assets/img/places/thirukurungudi.jpg",
+          "alt": "Stone entrance and steps of Thirukurungudi Nambi Temple",
+          "alt_ta": "திருக்குறுங்குடி நம்பி கோயிலின் கல் நுழைவாயில், படிகள்",
+          "width": 800,
+          "height": 600
+        }
+      ]
     },
     {
       "slug": "koonthankulam",
@@ -282,7 +345,16 @@
         12
       ],
       "cluster": "nanguneri",
-      "hours": 2
+      "hours": 2,
+      "images": [
+        {
+          "src": "/assets/img/places/koonthankulam.jpg",
+          "alt": "Bar-headed geese walking by the lake at Koonthankulam",
+          "alt_ta": "கூந்தன்குளம் ஏரிக்கரையில் நடக்கும் வரித்தலை வாத்துகள்",
+          "width": 597,
+          "height": 335
+        }
+      ]
     },
     {
       "slug": "courtallam-main-falls",
@@ -308,7 +380,16 @@
         9
       ],
       "cluster": "courtallam",
-      "hours": 2
+      "hours": 2,
+      "images": [
+        {
+          "src": "/assets/img/places/courtallam-main-falls.jpg",
+          "alt": "Courtallam Main Falls with bathers below",
+          "alt_ta": "குற்றாலம் பேரருவியும் கீழே குளிக்கும் மக்களும்",
+          "width": 550,
+          "height": 413
+        }
+      ]
     },
     {
       "slug": "five-falls",
@@ -332,7 +413,16 @@
         9
       ],
       "cluster": "courtallam",
-      "hours": 2
+      "hours": 2,
+      "images": [
+        {
+          "src": "/assets/img/places/five-falls.jpg",
+          "alt": "The five streams of Five Falls, Courtallam",
+          "alt_ta": "குற்றாலம் ஐந்தருவியின் ஐந்து கிளைகள்",
+          "width": 1200,
+          "height": 800
+        }
+      ]
     },
     {
       "slug": "old-courtallam",
@@ -356,7 +446,16 @@
         9
       ],
       "cluster": "courtallam",
-      "hours": 1
+      "hours": 1,
+      "images": [
+        {
+          "src": "/assets/img/places/old-courtallam.jpg",
+          "alt": "Old Courtallam Falls dropping down a rock face",
+          "alt_ta": "பாறையில் விழும் பழைய குற்றால அருவி",
+          "width": 387,
+          "height": 516
+        }
+      ]
     },
     {
       "slug": "tenkasi-kasi-viswanathar",
@@ -388,7 +487,16 @@
         12
       ],
       "cluster": "courtallam",
-      "hours": 1
+      "hours": 1,
+      "images": [
+        {
+          "src": "/assets/img/places/tenkasi-kasi-viswanathar.jpg",
+          "alt": "Tenkasi Kasi Viswanathar Temple gopuram lit up at night",
+          "alt_ta": "இரவில் ஒளிரும் தென்காசி காசி விஸ்வநாதர் கோயில் கோபுரம்",
+          "width": 335,
+          "height": 597
+        }
+      ]
     },
     {
       "slug": "sankarankovil",
@@ -420,7 +528,16 @@
         12
       ],
       "cluster": "sankarankovil",
-      "hours": 2
+      "hours": 2,
+      "images": [
+        {
+          "src": "/assets/img/places/sankarankovil.jpg",
+          "alt": "Golden gopuram and temple tank of Sankaranarayanar Temple",
+          "alt_ta": "சங்கரநாராயணர் கோயிலின் தங்க நிறக் கோபுரமும் தெப்பக்குளமும்",
+          "width": 500,
+          "height": 350
+        }
+      ]
     },
     {
       "slug": "thirumalai-kovil",
@@ -452,7 +569,16 @@
         12
       ],
       "cluster": "courtallam",
-      "hours": 2
+      "hours": 2,
+      "images": [
+        {
+          "src": "/assets/img/places/thirumalai-kovil.jpg",
+          "alt": "Aerial view of Thirumalai Kovil on its hilltop, with the steps and road winding up",
+          "alt_ta": "மலை உச்சியில் திருமலைக் கோயில், படிகளும் சாலையும் வளைந்து செல்லும் வான்வழிக் காட்சி",
+          "width": 1024,
+          "height": 577
+        }
+      ]
     },
     {
       "slug": "gundar-dam",
@@ -479,7 +605,122 @@
         12
       ],
       "cluster": "courtallam",
-      "hours": 2
+      "hours": 2,
+      "images": [
+        {
+          "src": "/assets/img/places/gundar-dam.jpg",
+          "alt": "Water spilling over Gundar Dam with the hills behind",
+          "alt_ta": "மலைகளின் பின்னணியில் நிரம்பி வழியும் குண்டாறு அணை",
+          "width": 1000,
+          "height": 750
+        }
+      ]
+    },
+    {
+      "slug": "thoranamalai",
+      "district": "tenkasi",
+      "kind": "temple",
+      "name": "Thoranamalai Murugan Temple",
+      "name_ta": "தோரணமலை முருகன் கோயில்",
+      "summary": "A cave temple to Murugan on a hill near Kadayam, reached by about a thousand steps.",
+      "summary_ta": "கடையம் அருகே மலை மீதுள்ள குகைக் கோயில்; சுமார் ஆயிரம் படிகள் ஏறிச் செல்ல வேண்டும்.",
+      "about": "Murugan sits in a cave near the top of Thoranamalai. The climb is roughly a thousand steps through green slopes full of herbs, with springs along the way. Legend says Sage Agasthiyar studied medicinal plants here and his disciple Theraiyar attained samadhi on the hill. The view from the top over the Kadayam fields and the Ghats is the reward. Carry water, and start early before the rock heats up.",
+      "about_ta": "தோரணமலை உச்சி அருகே குகையில் முருகன் வீற்றிருக்கிறார். மூலிகைகள் நிறைந்த பசுமையான சரிவுகள் வழியாக சுமார் ஆயிரம் படிகள் ஏற வேண்டும்; வழியில் சுனைகளும் உண்டு. அகத்தியர் இங்கே மூலிகைகளை ஆராய்ந்ததாகவும், அவரது சீடர் தேரையர் இந்த மலையில் சமாதி அடைந்ததாகவும் புராணம். உச்சியிலிருந்து கடையம் வயல்வெளிகளும் மேற்குத் தொடர்ச்சி மலையும் அழகாகத் தெரியும். தண்ணீர் எடுத்துச் செல்லுங்கள்; பாறை சூடாகும் முன் அதிகாலையில் ஏறத் தொடங்குங்கள்.",
+      "best_time": "All year, early morning. Thaipoosam and Vaikasi Visakam are the big festival days.",
+      "best_time_ta": "ஆண்டு முழுவதும், அதிகாலை நேரம். தைப்பூசம், வைகாசி விசாகம் முக்கியத் திருவிழா நாட்கள்.",
+      "nearest_town": "Kadayam",
+      "nearest_town_ta": "கடையம்",
+      "map": "Thoranamalai Murugan Temple Kadayam",
+      "season": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "cluster": "courtallam",
+      "hours": 3
+    },
+    {
+      "slug": "sundarapandiapuram",
+      "district": "tenkasi",
+      "kind": "scenic",
+      "icon": "sun",
+      "name": "Sundarapandiapuram sunflower fields",
+      "name_ta": "சுந்தரபாண்டியபுரம் சூரியகாந்தி வயல்கள்",
+      "summary": "A village near Tenkasi where sunflower fields bloom gold against the hills in the monsoon months.",
+      "summary_ta": "தென்காசி அருகே, மழைக்கால மாதங்களில் மலைகளின் பின்னணியில் தங்கமாய்ப் பூக்கும் சூரியகாந்தி வயல்கள் உள்ள கிராமம்.",
+      "about": "Sundarapandiapuram is an old agraharam village with tanks, windmills and the Ghats as a backdrop, and it has turned up in many Tamil films. In season the farms around it fill with sunflowers, and visitors come from all over Tamil Nadu and Kerala for photos. Go early morning or late afternoon, when the flowers face the sun and the light is soft. These are working farms: stay on the edges, and some owners ask a small fee to walk in.",
+      "about_ta": "சுந்தரபாண்டியபுரம் குளங்கள், காற்றாலைகள், மேற்குத் தொடர்ச்சி மலைப் பின்னணியுடன் கூடிய பழைய அக்ரஹாரக் கிராமம்; பல தமிழ்த் திரைப்படங்களில் இடம்பெற்றுள்ளது. சீசனில் சுற்றியுள்ள வயல்கள் சூரியகாந்திப் பூக்களால் நிறையும்; தமிழகம், கேரளம் எங்கிருந்தும் படம் எடுக்க மக்கள் வருகிறார்கள். பூக்கள் சூரியனை நோக்கி இருக்கும் அதிகாலை அல்லது மாலை நேரம் செல்லுங்கள். இவை விவசாய நிலங்கள்: ஓரமாகவே நடங்கள்; சில உரிமையாளர்கள் உள்ளே செல்ல சிறு கட்டணம் வாங்குவார்கள்.",
+      "best_time": "July to September for the sunflowers, 6 to 8 AM or 4:30 to 6:30 PM. Blooms vary with the year's planting.",
+      "best_time_ta": "சூரியகாந்திக்கு ஜூலை முதல் செப்டம்பர் வரை; காலை 6–8 அல்லது மாலை 4:30–6:30. ஆண்டுதோறும் விதைப்பைப் பொறுத்து பூக்கும் காலம் மாறும்.",
+      "nearest_town": "Tenkasi",
+      "nearest_town_ta": "தென்காசி",
+      "map": "Sundarapandiapuram Sunflower Fields Tenkasi",
+      "season": [
+        7,
+        8,
+        9
+      ],
+      "cluster": "courtallam",
+      "hours": 1.5,
+      "images": [
+        {
+          "src": "/assets/img/places/sundarapandiapuram.jpg",
+          "alt": "Sunflower fields in bloom at Sundarapandiapuram, with coconut palms behind",
+          "alt_ta": "தென்னை மரங்களின் பின்னணியில் பூத்துக் குலுங்கும் சுந்தரபாண்டியபுரம் சூரியகாந்தி வயல்",
+          "width": 495,
+          "height": 619
+        }
+      ]
+    },
+    {
+      "slug": "anniyan-parai",
+      "district": "tenkasi",
+      "kind": "scenic",
+      "name": "Anniyan Parai View Point",
+      "name_ta": "அந்நியன் பாறை வியூ பாயிண்ட்",
+      "summary": "Windy rocks above Sundarapandiapuram, with painted film-star faces and wide views of fields and hills.",
+      "summary_ta": "சுந்தரபாண்டியபுரம் அருகே காற்று வீசும் பாறைகள்; திரை நட்சத்திரங்களின் ஓவியங்கள், வயல்கள், மலைகளின் பரந்த காட்சி.",
+      "about": "A song from the film Anniyan was shot on these rocks, and the name stuck. Local artists have painted the faces of Rajinikanth, Sivaji Ganesan and other stars on the boulders, which makes it a favourite selfie stop. From the top you can see the Sundarapandiapuram fields, windmills and the Western Ghats. Search 'Anniyan Parai' on Google Maps from the Sundarapandiapuram bus stand; it pairs well with the sunflower fields on the same trip.",
+      "about_ta": "அந்நியன் படத்தின் ஒரு பாடல் இந்தப் பாறைகளில் படமாக்கப்பட்டதால் இந்தப் பெயர் வந்தது. ரஜினிகாந்த், சிவாஜி கணேசன் உள்ளிட்ட நட்சத்திரங்களின் முகங்களை உள்ளூர் ஓவியர்கள் பாறைகளில் வரைந்துள்ளனர்; செல்ஃபி எடுக்க பிடித்த இடம். மேலிருந்து சுந்தரபாண்டியபுரம் வயல்கள், காற்றாலைகள், மேற்குத் தொடர்ச்சி மலை தெரியும். சுந்தரபாண்டியபுரம் பேருந்து நிலையத்திலிருந்து Google Maps-ல் 'Anniyan Parai' எனத் தேடுங்கள்; சூரியகாந்தி வயல்களுடன் ஒரே பயணத்தில் பார்க்கலாம்.",
+      "best_time": "All year, near sunset. Best in July to September when the sunflowers are out and the wind is strong.",
+      "best_time_ta": "ஆண்டு முழுவதும், சூரியன் மறையும் நேரம். சூரியகாந்தி பூக்கும், காற்று வீசும் ஜூலை முதல் செப்டம்பர் வரை சிறப்பு.",
+      "nearest_town": "Sundarapandiapuram / Tenkasi",
+      "nearest_town_ta": "சுந்தரபாண்டியபுரம் / தென்காசி",
+      "map": "Anniyan Parai Sundarapandiapuram",
+      "season": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "cluster": "courtallam",
+      "hours": 1,
+      "images": [
+        {
+          "src": "/assets/img/places/anniyan-parai.jpg",
+          "alt": "Film star faces painted on the boulders at Anniyan Parai",
+          "alt_ta": "அந்நியன் பாறையில் திரை நட்சத்திரங்களின் முகங்கள் வரையப்பட்ட பாறைகள்",
+          "width": 335,
+          "height": 597
+        }
+      ]
     },
     {
       "slug": "namma-tea-kadai-pavoorchatram",

@@ -252,6 +252,10 @@ nav a[aria-current="page"] { background: var(--ink); color: var(--bg); }
 .t-saffron .place-art { background: linear-gradient(135deg, #f59e0b, #c2410c); }
 .t-forest .place-art { background: linear-gradient(135deg, #4caf50, #1b5e20); }
 .t-sweet .place-art { background: linear-gradient(135deg, #f97362, #b4231a); }
+.place-art.has-photo { height: 168px; background: var(--surface-2); }
+.place-art.has-photo::after { background: linear-gradient(180deg, transparent 60%, rgba(0,0,0,.18)); }
+.place-art.has-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--ease); }
+.place-card a:hover .place-art.has-photo img { transform: scale(1.06); }
 .place-body { display: flex; flex-direction: column; padding: 16px 18px 18px; flex: 1; }
 .place-body h3 { margin-bottom: 6px; }
 .place-body .desc { color: var(--muted); font-size: .93rem; }
