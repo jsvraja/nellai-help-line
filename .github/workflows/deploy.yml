@@ -33,7 +33,7 @@ jobs:
           for attempt in 1 2 3; do
             # DirectAdmin on :2222 often has a cert that doesn't match the
             # hostname, so fall back to -k for this one call if TLS fails.
-            code=$(call || call -k || echo 000)
+            code=$(call) || code=$(call -k) || code=000
             echo "Attempt $attempt: HTTP $code"
             head -c 500 resp.txt 2>/dev/null; echo
             if [ "$code" -ge 200 ] && [ "$code" -lt 300 ]; then
