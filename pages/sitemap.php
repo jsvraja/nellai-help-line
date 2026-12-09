@@ -7,6 +7,7 @@ $paths = [
     'emergency/' => $mod('data/emergency.json'),
     'directory/' => $mod('data/directory.json'),
     'visit/' => $mod('data/places.json'),
+    'food/' => $mod('data/food.json'),
     'contact/' => $mod('data/site.json'),
     'about/' => $mod('pages/about.php'),
     'privacy/' => $mod('pages/privacy.php'),
@@ -17,6 +18,9 @@ foreach (load_json('directory')['categories'] as $c) {
 }
 foreach (load_json('places')['places'] as $p) {
     $paths['visit/' . $p['slug'] . '/'] = $mod('data/places.json');
+}
+foreach (food_shops() as $s) {
+    $paths['food/' . $s['slug'] . '/'] = $mod('data/food.json');
 }
 header('Content-Type: application/xml; charset=utf-8');
 echo '<?xml version="1.0" encoding="UTF-8"?>', "\n";

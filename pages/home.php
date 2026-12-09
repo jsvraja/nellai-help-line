@@ -123,6 +123,22 @@ page_start([
 </section>
 <?php endif; ?>
 
+<section class="wrap section">
+  <div class="food-teaser reveal">
+    <div>
+      <span class="eyebrow"><?= icon('food') ?> <?= e(t('nav_food')) ?></span>
+      <h2><?= e(t('food_home_title')) ?></h2>
+      <p><?= e(t('food_home_lead')) ?></p>
+      <a class="btn" href="<?= e(url('food/')) ?>"><?= e(t('food_home_cta')) ?> <?= icon('arrow') ?></a>
+    </div>
+    <ul class="teaser-dishes">
+<?php foreach (food_data()['dishes'] as $d): ?>
+      <li><a href="<?= e(url('food/?dish=' . $d['key'])) ?>#shops"><?= icon($d['icon']) ?> <?= e(tr($d, 'name')) ?></a></li>
+<?php endforeach; ?>
+    </ul>
+  </div>
+</section>
+
 <?php tea_promo(); ?>
 
 <div class="wrap section">

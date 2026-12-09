@@ -33,6 +33,12 @@ if ($q !== '') {
             $results[] = ['title' => tr($pl, 'name'), 'text' => tr($pl, 'summary'), 'href' => url('visit/' . $pl['slug'] . '/')];
         }
     }
+    foreach (food_shops() as $fs) {
+        $dishNames = implode(' ', array_map(fn($k) => (food_dish($k)['name'] ?? '') . ' ' . (food_dish($k)['name_ta'] ?? ''), $fs['dishes']));
+        if ($match($fs, ['name', 'known_for', 'address']) || str_contains(mb_strtolower($dishNames), $needle)) {
+            $results[] = ['title' => tr($fs, 'name'), 'text' => t('nav_food') . ' · ' . tr($fs, 'known_for'), 'href' => url('food/' . $fs['slug'] . '/')];
+        }
+    }
 }
 page_start(['title' => t('search_title'), 'description' => t('search_desc'), 'path' => 'search/', 'noindex' => true]);
 ?>

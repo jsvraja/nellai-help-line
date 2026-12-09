@@ -14,6 +14,7 @@ All listings are in four files. Edit them on GitHub in the browser (open the fil
 | `data/emergency.json` | Emergency and helpline numbers, in groups |
 | `data/directory.json` | Directory categories (hospitals, government offices, transport, utilities) and their listings |
 | `data/places.json` | Tourist places for Tirunelveli and Tenkasi |
+| `data/food.json` | Food Zone: famous dishes, areas and food shops |
 
 Rules for a listing:
 
@@ -35,6 +36,33 @@ Rules for a listing:
 - A listing whose `phone` is the placeholder shows "Number coming soon". Directory listings can set `schema_type` (for example `TrainStation`, `BusStation`, `Airport`) for Google; otherwise the category decides it.
 
 "Did you know?" facts are in `data/places.json` under `facts`. Interface text (menu, headings, buttons) in both languages is in `inc/strings.php`.
+
+## Food Zone
+
+`/food/` lists famous dishes and food shops, with filters by dish, area and time (open now, early morning, late night, pure veg). Each shop has its own page (`/food/<slug>/`) with ratings and short reviews.
+
+Shops are in `data/food.json`:
+
+- `dishes` and `areas` are the filter chips. Each shop has `area` (one area key) and `dishes` (list of dish keys).
+- `opening_hours` uses the same format as places, e.g. `"Mo-Sa 12:00-15:00,17:00-22:00; Su 12:00-15:30"`. It drives "Open now". Leave it out when the hours are not known.
+- `veg` is `veg`, `nonveg` or `both`. `type` is the Google type (`Restaurant`, `Bakery`, `CafeOrCoffeeShop`).
+- `verified: false` shows a "please confirm before you go" note and greys out the phone. Set it to `true` once you have checked the shop.
+- `featured: true` puts the shop in the big card at the top and on the list with a "Featured" badge (Namma Tea Kadai).
+- `sources` records where each detail came from. It is not shown on the site.
+- Add `images` only for photos you own or have permission to use.
+
+### Food Zone ratings (one-time setup)
+
+Ratings, reviews and "Suggest a kadai" need a MySQL database. Until it is set up, the pages still work and simply say ratings are coming soon.
+
+1. DirectAdmin → **Account Manager → MySQL Management → Create new Database**. Name it e.g. `food`, let DirectAdmin create a user and password, and note all three (they appear as `USERNAME_food`).
+2. DirectAdmin → **File Manager**, go to `domains/nellaihelpline.com/` (the folder that contains `public_html`, not inside it).
+3. Create a file named `nellai-config.php` there. Copy the contents of `nellai-config.sample.php` from this repo into it and fill in the database name, user, password, a long random `secret` and an `admin_password`.
+4. Open https://nellaihelpline.com/food/. The tables are created automatically on the first visit.
+
+Moderation: open https://nellaihelpline.com/food/admin/, sign in with user `admin` and your `admin_password`. Approve or reject suggested shops (approved ones appear under "Suggested by visitors") and hide bad reviews.
+
+Spam protection: a hidden trap field, a signed form timestamp (posts faster than 3 seconds or older than a day are refused), one rating per shop per day per connection, at most 5 ratings an hour and 3 suggestions a day per connection, and no links in text. IP addresses are stored only as a scrambled hash.
 
 ## Folder layout
 
