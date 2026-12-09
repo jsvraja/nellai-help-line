@@ -117,6 +117,46 @@
     });
   }
 
+  /* Food Zone filters (dish + area + time) */
+  var ff = document.querySelector('[data-food-filters]');
+  if (ff) {
+    var fstate = { dish: ff.dataset.initialDish || 'all', area: 'all', time: 'all' };
+    var empty = document.querySelector('[data-food-empty]');
+    var fapply = function () {
+      var shown = 0;
+      $all('[data-food-list] .food-card').forEach(function (c) {
+        var ok = (fstate.dish === 'all' || (' ' + c.dataset.dishes + ' ').indexOf(' ' + fstate.dish + ' ') !== -1)
+          && (fstate.area === 'all' || c.dataset.area === fstate.area)
+          && (fstate.time === 'all'
+            || (fstate.time === 'open' && c.dataset.open === '1')
+            || (fstate.time === 'early' && c.dataset.early === '1')
+            || (fstate.time === 'late' && c.dataset.late === '1')
+            || (fstate.time === 'veg' && c.dataset.veg === 'veg'));
+        c.classList.toggle('hidden', !ok);
+        if (ok) { shown++; c.classList.add('in'); }
+      });
+      if (empty) empty.hidden = shown > 0;
+      $all('[data-row]', ff).forEach(function (row) {
+        $all('.chip', row).forEach(function (x) { x.classList.toggle('active', x.dataset.v === fstate[row.dataset.row]); });
+      });
+    };
+    ff.addEventListener('click', function (ev) {
+      var b = ev.target.closest('.chip');
+      if (!b) return;
+      fstate[b.closest('[data-row]').dataset.row] = b.dataset.v;
+      fapply();
+    });
+    $all('[data-pick-dish]').forEach(function (a) {
+      a.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        fstate.dish = a.dataset.pickDish;
+        fapply();
+        document.getElementById('shops').scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+    if (fstate.dish !== 'all') fapply();
+  }
+
   /* Did-you-know facts */
   var facts = document.querySelector('[data-facts]');
   if (facts) {

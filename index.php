@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 require __DIR__ . '/inc/bootstrap.php';
 require __DIR__ . '/inc/layout.php';
+require __DIR__ . '/inc/food.php';
 
 $path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
 $path = trim(rawurldecode($path), '/');
@@ -32,6 +33,7 @@ switch (count($parts)) {
             'emergency' => 'emergency',
             'directory' => 'directory',
             'visit' => 'visit',
+            'food' => 'food',
             'search' => 'search',
             'contact' => 'contact',
             'about' => 'about',
@@ -47,6 +49,13 @@ switch (count($parts)) {
         } elseif ($parts[0] === 'visit' && ($p = find_by_slug(load_json('places')['places'], $parts[1]))) {
             $page = 'place';
             $params['place'] = $p;
+        } elseif ($parts[0] === 'food' && $parts[1] === 'suggest') {
+            $page = 'food-suggest';
+        } elseif ($parts[0] === 'food' && $parts[1] === 'admin') {
+            $page = 'food-admin';
+        } elseif ($parts[0] === 'food' && ($s = find_by_slug(food_shops(), $parts[1]))) {
+            $page = 'food-shop';
+            $params['shop'] = $s;
         }
         break;
 }

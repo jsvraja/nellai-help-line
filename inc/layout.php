@@ -21,6 +21,7 @@ function page_start(array $p): void
         'emergency/' => t('nav_emergency'),
         'directory/' => t('nav_directory'),
         'visit/' => t('nav_visit'),
+        'food/' => t('nav_food'),
         'contact/' => t('nav_contact'),
     ];
     $jsonld = $p['jsonld'] ?? [];
@@ -70,13 +71,13 @@ function page_start(array $p): void
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=3">
+<link rel="stylesheet" href="/assets/css/site.css?v=4">
 <script>
   // Apply the saved light/dark choice before the page paints.
   try { var th = localStorage.getItem('theme'); if (th) document.documentElement.dataset.theme = th; } catch (e) {}
   document.documentElement.classList.add('js');
 </script>
-<script src="/assets/js/site.js?v=3" defer></script>
+<script src="/assets/js/site.js?v=4" defer></script>
 <?php foreach ($jsonld as $ld): ?>
 <script type="application/ld+json"><?= json_encode($ld, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) ?></script>
 <?php endforeach; ?>
@@ -149,6 +150,7 @@ function page_end(): void
         <li><a href="<?= e(url('emergency/')) ?>"><?= e(t('nav_emergency')) ?></a></li>
         <li><a href="<?= e(url('directory/')) ?>"><?= e(t('nav_directory')) ?></a></li>
         <li><a href="<?= e(url('visit/')) ?>"><?= e(t('nav_visit')) ?></a></li>
+        <li><a href="<?= e(url('food/')) ?>"><?= e(t('nav_food')) ?></a></li>
         <li><a href="<?= e(url('about/')) ?>"><?= e(t('nav_about')) ?></a></li>
         <li><a href="<?= e(url('privacy/')) ?>"><?= e(t('privacy')) ?></a></li>
         <li><a href="<?= e(url('terms/')) ?>"><?= e(t('terms')) ?></a></li>

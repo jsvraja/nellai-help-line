@@ -4,15 +4,17 @@ $email = site()['email'];
 ?>
 <div class="wrap section prose narrow">
   <h1><?= e(t('privacy')) ?></h1>
-  <p><em>Last updated: 8 December 2026</em></p>
+  <p><em>Last updated: 9 December 2026</em></p>
 <?php if (lang() === 'ta'): ?>
   <p>இந்தத் தளத்தைப் பயன்படுத்த உங்கள் பெயரோ கணக்கோ தேவையில்லை. நாங்கள் குக்கீகள் அல்லது விளம்பரக் கண்காணிப்பைப் பயன்படுத்துவதில்லை.</p>
   <p>நீங்கள் வாட்ஸ்அப், தொலைபேசி அல்லது மின்னஞ்சலில் தொடர்புகொண்டால், உங்கள் எண்ணையும் செய்தியையும் உங்களுக்குப் பதில் அளிக்க மட்டுமே பயன்படுத்துவோம். அவற்றை விற்கவோ பகிரவோ மாட்டோம்.</p>
+  <p>உணவு மண்டலத்தில் நீங்கள் மதிப்பீடு அல்லது கடைப் பரிந்துரை அனுப்பினால், நீங்கள் எழுதியதையும் (பெயர் விருப்பம்) உங்கள் IP முகவரியின் மறைக்குறியீட்டையும் (hash, உண்மையான IP அல்ல) ஸ்பேம் தடுக்க மட்டும் சேமிப்போம். பெயரும் கருத்தும் தளத்தில் வெளியாகும்; தொடர்பு விவரம் வெளியாகாது.</p>
   <p>எங்கள் சர்வர் வழக்கமான தொழில்நுட்பப் பதிவுகளை (IP முகவரி, பார்த்த பக்கம், நேரம்) பாதுகாப்புக்காகக் குறுகிய காலம் வைத்திருக்கலாம்.</p>
   <p>கேள்விகளுக்கு: <a href="mailto:<?= e($email) ?>"><?= e($email) ?></a></p>
 <?php else: ?>
   <p>You do not need an account or give your name to use this site. We do not use cookies or advertising trackers.</p>
   <p>If you contact us by WhatsApp, phone or email, we use your number and message only to reply to you. We do not sell or share them.</p>
+  <p>If you post a rating or suggest a shop in the Food Zone, we store what you wrote (your name is optional) and a scrambled code made from your IP address (a hash, not the address itself) to stop spam. Your name and review are shown on the site; contact details you give with a suggestion are never shown.</p>
   <p>Our web server may keep standard technical logs (IP address, page visited, time) for a short period for security.</p>
   <p>Google Maps links open Google's site, which has its own privacy policy.</p>
   <p>Questions: <a href="mailto:<?= e($email) ?>"><?= e($email) ?></a></p>

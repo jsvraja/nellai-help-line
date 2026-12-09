@@ -13,9 +13,12 @@ RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
 # Old pages from the previous site.
 RewriteRule ^login\.php$ / [R=301,L]
 
+# Pass sign-in details to PHP (Food Zone admin) on PHP-FPM hosts.
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
 # Keep code, data and the local preview script private.
 RewriteRule ^(inc|pages|data)(/|$) - [F,L]
-RewriteRule ^(router-dev\.php|README\.md)$ - [F,L]
+RewriteRule ^(router-dev\.php|README\.md|nellai-config\.sample\.php|\.gitignore)$ - [F,L]
 
 # Real files (CSS, images, robots.txt) are served as they are; everything else goes to the router.
 RewriteCond %{REQUEST_FILENAME} !-f

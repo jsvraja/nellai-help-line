@@ -1,0 +1,664 @@
+{
+  "_note": "Food Zone listings. 'verified': false means the details come from public listings and have not been checked by us yet. 'sources' are where each detail came from.",
+  "dishes": [
+    {
+      "key": "halwa",
+      "icon": "halwa",
+      "name": "Tirunelveli halwa",
+      "name_ta": "திருநெல்வேலி அல்வா",
+      "blurb": "Glossy wheat halwa in ghee, best eaten hot in a banana leaf.",
+      "blurb_ta": "நெய்யில் மினுமினுக்கும் கோதுமை அல்வா, சூடாக இலையில் சாப்பிட்டால் தனி ருசி."
+    },
+    {
+      "key": "meals",
+      "icon": "meals",
+      "name": "Sodhi & leaf meals",
+      "name_ta": "சொதி & இலைச் சாப்பாடு",
+      "blurb": "Nellai's coconut-milk sodhi with ginger pachadi, and full meals on a banana leaf.",
+      "blurb_ta": "தேங்காய்ப்பால் சொதி, இஞ்சிப் பச்சடி, வாழை இலையில் முழுச் சாப்பாடு."
+    },
+    {
+      "key": "tiffin",
+      "icon": "tiffin",
+      "name": "Idli, dosa & tiffin",
+      "name_ta": "இட்லி, தோசை டிபன்",
+      "blurb": "Ghee podi idli, roast dosa and filter coffee for breakfast.",
+      "blurb_ta": "நெய் பொடி இட்லி, ரோஸ்ட் தோசை, காலை டிபன்."
+    },
+    {
+      "key": "parotta",
+      "icon": "parotta",
+      "name": "Border parotta",
+      "name_ta": "பார்டர் பரோட்டா",
+      "blurb": "Flaky parotta with country chicken curry, the Sengottai and Tenkasi way.",
+      "blurb_ta": "செங்கோட்டை, தென்காசி ஸ்டைல் பரோட்டா, நாட்டுக்கோழி குழம்புடன்."
+    },
+    {
+      "key": "biryani",
+      "icon": "biryani",
+      "name": "Biryani & non-veg",
+      "name_ta": "பிரியாணி & அசைவம்",
+      "blurb": "Seeraga samba biryani, mutton chukka and fish fry.",
+      "blurb_ta": "சீரக சம்பா பிரியாணி, மட்டன் சுக்கா, மீன் வறுவல்."
+    },
+    {
+      "key": "tea",
+      "icon": "tea",
+      "name": "Tea & coffee",
+      "name_ta": "டீ & காபி",
+      "blurb": "A hot glass of tea or strong filter coffee on the road.",
+      "blurb_ta": "வழியில் ஒரு சூடான கிளாஸ் டீ அல்லது ஸ்ட்ராங் காபி."
+    },
+    {
+      "key": "sweets",
+      "icon": "sweets",
+      "name": "Sweets & bakery",
+      "name_ta": "ஸ்வீட்ஸ் & பேக்கரி",
+      "blurb": "Sweet shops and bakeries for snacks, lassi and gift boxes.",
+      "blurb_ta": "ஸ்நாக்ஸ், லஸ்ஸி, பரிசுப் பெட்டிகளுக்கு ஸ்வீட் கடை, பேக்கரி."
+    }
+  ],
+  "areas": [
+    {
+      "key": "town",
+      "district": "tirunelveli",
+      "name": "Tirunelveli Town",
+      "name_ta": "திருநெல்வேலி டவுன்"
+    },
+    {
+      "key": "junction",
+      "district": "tirunelveli",
+      "name": "Tirunelveli Junction",
+      "name_ta": "திருநெல்வேலி ஜங்ஷன்"
+    },
+    {
+      "key": "vannarpettai",
+      "district": "tirunelveli",
+      "name": "Vannarpettai",
+      "name_ta": "வண்ணார்பேட்டை"
+    },
+    {
+      "key": "palayamkottai",
+      "district": "tirunelveli",
+      "name": "Palayamkottai",
+      "name_ta": "பாளையங்கோட்டை"
+    },
+    {
+      "key": "pavoorchatram",
+      "district": "tenkasi",
+      "name": "Pavoorchatram",
+      "name_ta": "பாவூர்சத்திரம்"
+    },
+    {
+      "key": "tenkasi",
+      "district": "tenkasi",
+      "name": "Tenkasi",
+      "name_ta": "தென்காசி"
+    },
+    {
+      "key": "courtallam",
+      "district": "tenkasi",
+      "name": "Courtallam",
+      "name_ta": "குற்றாலம்"
+    },
+    {
+      "key": "sengottai",
+      "district": "tenkasi",
+      "name": "Sengottai border",
+      "name_ta": "செங்கோட்டை பார்டர்"
+    }
+  ],
+  "shops": [
+    {
+      "slug": "namma-tea-kadai",
+      "featured": true,
+      "place": "namma-tea-kadai-pavoorchatram",
+      "area": "pavoorchatram",
+      "dishes": [
+        "tea"
+      ],
+      "veg": "veg",
+      "type": "CafeOrCoffeeShop",
+      "name": "Namma Tea Kadai",
+      "name_ta": "நம்ம டீ கடை",
+      "known_for": "Tea and coffee",
+      "known_for_ta": "டீ, காபி",
+      "about": "Famous on Kadayam Road for its hot glass of tea and strong coffee, an easy stop on the Tirunelveli to Tenkasi road before Courtallam. Their motto: 'Oru tea... niraya ninaivugal' (one tea, many memories).",
+      "about_ta": "கடையம் சாலையில் சூடான டீ, ஸ்ட்ராங் காபிக்குப் பேர் போன கடை. குற்றாலம் போகும் வழியில் திருநெல்வேலி – தென்காசி சாலையில் நிறுத்த எளிது. 'ஒரு டீ... நிறைய நினைவுகள்' என்பதே அவர்களின் வாசகம்.",
+      "address": "Kadayam Road, Pavoorchatram, Tenkasi district",
+      "address_ta": "கடையம் சாலை, பாவூர்சத்திரம், தென்காசி மாவட்டம்",
+      "map_url": "https://maps.app.goo.gl/M4NdTJbwDXP5ta427",
+      "lat": 8.9153877,
+      "lng": 77.3801969,
+      "opening_hours": "Mo-Su 05:30-20:00",
+      "timings": "Open every day, 5:30 AM to 8 PM.",
+      "timings_ta": "தினமும் காலை 5:30 முதல் இரவு 8 மணி வரை.",
+      "logo": "/assets/img/places/namma-tea-kadai-logo.webp",
+      "images": [
+        {
+          "src": "/assets/img/places/namma-tea-kadai.jpg",
+          "alt": "Namma Tea Kadai shop front on Kadayam Road, Pavoorchatram",
+          "alt_ta": "பாவூர்சத்திரம் கடையம் சாலையில் நம்ம டீ கடை",
+          "width": 1200,
+          "height": 888
+        }
+      ],
+      "verified": true,
+      "district": "tenkasi"
+    },
+    {
+      "slug": "iruttu-kadai-halwa",
+      "area": "town",
+      "dishes": [
+        "halwa"
+      ],
+      "veg": "veg",
+      "type": "Bakery",
+      "since": 1900,
+      "name": "Iruttu Kadai Halwa",
+      "name_ta": "இருட்டுக்கடை அல்வா",
+      "known_for": "Tirunelveli halwa",
+      "known_for_ta": "திருநெல்வேலி அல்வா",
+      "about": "The most famous halwa shop in Tirunelveli, running for over a century beside Nellaiappar Temple. There is no name board and the shop is kept dim, hence 'iruttu kadai' (dark shop). A queue forms before opening and the day's halwa usually sells out in a couple of hours.",
+      "about_ta": "நெல்லையப்பர் கோயில் அருகே நூறு ஆண்டுகளுக்கும் மேலாக இயங்கும், திருநெல்வேலியின் மிகப் பிரபலமான அல்வா கடை. பெயர்ப்பலகை கிடையாது, கடை மங்கலான வெளிச்சத்தில் இருக்கும், அதனால் 'இருட்டுக்கடை'. திறக்கும் முன்பே வரிசை நிற்கும்; அன்றைய அல்வா ஓரிரு மணி நேரத்தில் தீர்ந்துவிடும்.",
+      "address": "Car Street, opposite Nellaiappar Temple, Tirunelveli Town",
+      "address_ta": "நெல்லையப்பர் கோயில் எதிரே, ரத வீதி, திருநெல்வேலி டவுன்",
+      "map": "Iruttu Kadai Halwa, Nellaiappar Temple, Tirunelveli Town",
+      "opening_hours": "Mo-Sa 17:00-21:00",
+      "timings": "From about 5 PM, Monday to Saturday, until the halwa sells out. Closed Sunday.",
+      "timings_ta": "திங்கள் – சனி மாலை சுமார் 5 மணி முதல் அல்வா தீரும் வரை. ஞாயிறு விடுமுறை.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Iruttu_Kadai",
+        "https://casualwalker.com/iruttukadai-halwa-shop-tirunelveli-best-famous-halwa-shop-in-the-world"
+      ],
+      "verified": false,
+      "district": "tirunelveli"
+    },
+    {
+      "slug": "santhi-sweets",
+      "area": "junction",
+      "dishes": [
+        "halwa",
+        "sweets"
+      ],
+      "veg": "veg",
+      "type": "Bakery",
+      "since": 1976,
+      "name": "Santhi Sweets (original shop)",
+      "name_ta": "சாந்தி ஸ்வீட்ஸ் (அசல் கடை)",
+      "known_for": "Hot halwa",
+      "known_for_ta": "சூடான அல்வா",
+      "about": "The other big halwa name in Nellai, known for halwa served hot. Many shops near the New Bus Stand use the same name; the original is on Madurai Road, a short walk from the Junction railway station.",
+      "about_ta": "நெல்லையின் இன்னொரு பெரிய அல்வா பெயர், சூடாகக் கொடுக்கும் அல்வாவுக்குப் பிரபலம். புதிய பேருந்து நிலையம் அருகே இதே பெயரில் பல கடைகள் உண்டு; அசல் கடை ஜங்ஷன் ரயில் நிலையத்திலிருந்து நடந்து போகும் தூரத்தில் மதுரை சாலையில் உள்ளது.",
+      "address": "Madurai Road, near Tirunelveli Junction railway station",
+      "address_ta": "மதுரை சாலை, திருநெல்வேலி ஜங்ஷன் ரயில் நிலையம் அருகே",
+      "map": "Santhi Sweets, Madurai Road, Tirunelveli Junction",
+      "timings": "Reported to be open round the clock. Please confirm before a late-night trip.",
+      "timings_ta": "இரவு பகல் திறந்திருக்கும் என்று சொல்லப்படுகிறது. இரவு நேரம் போகும் முன் உறுதி செய்யவும்.",
+      "sources": [
+        "https://www.indiancolumbusheritage.com/2023/04/SanthiSweets.html"
+      ],
+      "verified": false,
+      "district": "tirunelveli"
+    },
+    {
+      "slug": "muthu-mess",
+      "area": "junction",
+      "dishes": [
+        "meals"
+      ],
+      "veg": "veg",
+      "type": "Restaurant",
+      "name": "Muthu Mess",
+      "name_ta": "முத்து மெஸ்",
+      "known_for": "Sodhi and banana-leaf meals",
+      "known_for_ta": "சொதி, இலைச் சாப்பாடு",
+      "about": "Home-style vegetarian meals on a banana leaf, cooked without onion or garlic, with sodhi and ghee on the dal. A long-time favourite near the Junction.",
+      "about_ta": "வெங்காயம், பூண்டு இல்லாத வீட்டுச் சுவை சைவச் சாப்பாடு, வாழை இலையில், சொதியும் பருப்புக்கு நெய்யும். ஜங்ஷன் அருகே நீண்ட நாள் பிடித்த இடம்.",
+      "address": "Thirunagar, near Rettai Palam (twin bridge), Tirunelveli Junction",
+      "address_ta": "திருநகர், இரட்டைப் பாலம் அருகே, திருநெல்வேலி ஜங்ஷன்",
+      "map": "Muthu Mess, Thirunagar, Tirunelveli Junction",
+      "opening_hours": "Mo-Sa 12:00-15:00,17:00-22:00; Su 12:00-15:30",
+      "timings": "Lunch 12 to 3 PM and dinner 5 to 10 PM, Monday to Saturday. Sunday lunch only.",
+      "timings_ta": "திங்கள் – சனி மதியம் 12 – 3, இரவு 5 – 10. ஞாயிறு மதியம் மட்டும்.",
+      "phone": "+91 99448 93223",
+      "sources": [
+        "https://wanderlog.com/place/details/2677874/muthu-mess"
+      ],
+      "verified": false,
+      "district": "tirunelveli"
+    },
+    {
+      "slug": "sri-madhuram",
+      "area": "palayamkottai",
+      "dishes": [
+        "tiffin",
+        "meals"
+      ],
+      "veg": "veg",
+      "type": "Restaurant",
+      "name": "Sri Madhuram",
+      "name_ta": "ஸ்ரீ மதுரம்",
+      "known_for": "Ghee podi roast and sodhi",
+      "known_for_ta": "நெய் பொடி ரோஸ்ட், சொதி",
+      "about": "Pure vegetarian South Indian restaurant known for ghee podi roast, kesari and Nellai-style sodhi.",
+      "about_ta": "நெய் பொடி ரோஸ்ட், கேசரி, நெல்லை ஸ்டைல் சொதிக்குப் பெயர் பெற்ற சுத்த சைவ உணவகம்.",
+      "address": "Anbu Nagar Extension, Thiyagaraja Nagar, Tirunelveli",
+      "address_ta": "அன்பு நகர் விரிவாக்கம், தியாகராஜ நகர், திருநெல்வேலி",
+      "map": "Sri Madhuram, Thiyagaraja Nagar, Tirunelveli",
+      "sources": [
+        "https://wanderlog.com/list/geoCategory/198094"
+      ],
+      "verified": false,
+      "district": "tirunelveli"
+    },
+    {
+      "slug": "nellai-saravana-bhava",
+      "area": "junction",
+      "dishes": [
+        "tiffin",
+        "meals"
+      ],
+      "veg": "veg",
+      "type": "Restaurant",
+      "name": "Hotel Nellai Saravana Bhava",
+      "name_ta": "ஹோட்டல் நெல்லை சரவண பவா",
+      "known_for": "Ghee podi idli and mini meals",
+      "known_for_ta": "நெய் பொடி இட்லி, மினி மீல்ஸ்",
+      "about": "Busy local vegetarian chain with branches across the city. The Madurai Road branch near the Junction is handy for travellers; try the ghee podi idli.",
+      "about_ta": "நகரம் முழுவதும் கிளைகள் உள்ள பிரபல சைவ உணவகம். ஜங்ஷன் அருகே மதுரை சாலைக் கிளை பயணிகளுக்கு வசதி; நெய் பொடி இட்லி சாப்பிட்டுப் பாருங்கள்.",
+      "address": "Madurai Road, Tirunelveli Junction (one of several branches)",
+      "address_ta": "மதுரை சாலை, திருநெல்வேலி ஜங்ஷன் (பல கிளைகளில் ஒன்று)",
+      "map": "Hotel Nellai Saravana Bhava, Madurai Road, Tirunelveli Junction",
+      "sources": [
+        "https://wanderlog.com/list/geoCategory/198094"
+      ],
+      "verified": false,
+      "district": "tirunelveli"
+    },
+    {
+      "slug": "sri-janakiram-hotels",
+      "area": "junction",
+      "dishes": [
+        "tiffin",
+        "meals"
+      ],
+      "veg": "veg",
+      "type": "Restaurant",
+      "name": "Sri Janakiram Hotels",
+      "name_ta": "ஸ்ரீ ஜானகிராம் ஹோட்டல்",
+      "known_for": "Vegetarian family meals",
+      "known_for_ta": "சைவக் குடும்ப உணவு",
+      "about": "Well-known vegetarian hotel on Madurai Road at the Junction. Its Maruthi Restaurant serves South Indian tiffin and meals through the day.",
+      "about_ta": "ஜங்ஷன் மதுரை சாலையில் உள்ள பிரபல சைவ ஹோட்டல். இதன் மாருதி ரெஸ்டாரண்டில் நாள் முழுவதும் டிபன், சாப்பாடு கிடைக்கும்.",
+      "address": "Madurai Road, Tirunelveli Junction",
+      "address_ta": "மதுரை சாலை, திருநெல்வேலி ஜங்ஷன்",
+      "map": "Sri Janakiram Hotels, Madurai Road, Tirunelveli Junction",
+      "opening_hours": "Mo-Su 08:30-21:30",
+      "timings": "Maruthi Restaurant: about 8:30 AM to 9:30 PM.",
+      "timings_ta": "மாருதி ரெஸ்டாரண்ட்: காலை சுமார் 8:30 முதல் இரவு 9:30 வரை.",
+      "sources": [
+        "https://www.holidify.com/places/tirunelveli/restaurants-places-to-eat-local-cuisine.html"
+      ],
+      "verified": false,
+      "district": "tirunelveli"
+    },
+    {
+      "slug": "central-cafe",
+      "area": "junction",
+      "dishes": [
+        "tea",
+        "tiffin"
+      ],
+      "veg": "veg",
+      "type": "CafeOrCoffeeShop",
+      "name": "Central Cafe",
+      "name_ta": "சென்ட்ரல் கஃபே",
+      "known_for": "Coffee varieties and breakfast",
+      "known_for_ta": "பல வகை காபி, காலை டிபன்",
+      "about": "Old vegetarian cafe on Railway Station Road, known for around 16 kinds of coffee and a quick breakfast before a train.",
+      "about_ta": "ரயில் நிலைய சாலையில் உள்ள பழைய சைவ கஃபே. சுமார் 16 வகை காபிக்கும், ரயிலுக்கு முன் ஒரு வேகமான டிபனுக்கும் பெயர் பெற்றது.",
+      "address": "T.M. Building, Railway Station Road, Tirunelveli Junction",
+      "address_ta": "டி.எம். கட்டடம், ரயில் நிலைய சாலை, திருநெல்வேலி ஜங்ஷன்",
+      "map": "Central Cafe, Railway Station Road, Tirunelveli Junction",
+      "sources": [
+        "https://wanderlog.com/list/geoCategory/192640",
+        "https://makemytrip.com/tripideas/foodie-hotspots-tirunelveli"
+      ],
+      "verified": false,
+      "district": "tirunelveli"
+    },
+    {
+      "slug": "kasi-vilas",
+      "area": "junction",
+      "dishes": [
+        "biryani"
+      ],
+      "veg": "nonveg",
+      "type": "Restaurant",
+      "name": "Kasi Vilas Non Veg Restaurant",
+      "name_ta": "காசி விலாஸ் அசைவ உணவகம்",
+      "known_for": "Seeraga samba mutton biryani",
+      "known_for_ta": "சீரக சம்பா மட்டன் பிரியாணி",
+      "about": "Non-veg meals on banana leaves near the Junction, known for seeraga samba mutton biryani and mutton sukka varuval.",
+      "about_ta": "ஜங்ஷன் அருகே வாழை இலையில் அசைவச் சாப்பாடு. சீரக சம்பா மட்டன் பிரியாணி, மட்டன் சுக்கா வறுவலுக்குப் பெயர் பெற்றது.",
+      "address": "22, Sathiyamoorthy Street, Thirunagar, Tirunelveli Junction",
+      "address_ta": "22, சத்தியமூர்த்தி தெரு, திருநகர், திருநெல்வேலி ஜங்ஷன்",
+      "map": "Kasi Vilas Non Veg Restaurant, Sathiyamoorthy Street, Tirunelveli",
+      "opening_hours": "Mo-Su 12:00-22:00",
+      "timings": "Every day, 12 noon to 10 PM.",
+      "timings_ta": "தினமும் மதியம் 12 முதல் இரவு 10 வரை.",
+      "phone": "+91 462 495 3732",
+      "sources": [
+        "https://wanderlog.com/place/details/2677876/kasi-vilas-non-veg-restaurant"
+      ],
+      "verified": false,
+      "district": "tirunelveli"
+    },
+    {
+      "slug": "hotel-aachees",
+      "area": "vannarpettai",
+      "dishes": [
+        "biryani"
+      ],
+      "veg": "nonveg",
+      "type": "Restaurant",
+      "name": "Hotel Aachees",
+      "name_ta": "ஹோட்டல் ஆச்சீஸ்",
+      "known_for": "Seeraga samba biryani",
+      "known_for_ta": "சீரக சம்பா பிரியாணி",
+      "about": "Popular non-veg restaurant in Vannarpettai for seeraga samba biryani and mutton gravy, with jigarthanda to finish.",
+      "about_ta": "வண்ணார்பேட்டையில் சீரக சம்பா பிரியாணி, மட்டன் குழம்புக்குப் பிரபலமான அசைவ உணவகம்; கடைசியில் ஜிகர்தண்டா.",
+      "address": "State Highway 40, Vannarpettai, Tirunelveli",
+      "address_ta": "மாநில நெடுஞ்சாலை 40, வண்ணார்பேட்டை, திருநெல்வேலி",
+      "map": "Hotel Aachees, Vannarpettai, Tirunelveli",
+      "sources": [
+        "https://wanderlog.com/list/geoCategory/192640"
+      ],
+      "verified": false,
+      "district": "tirunelveli"
+    },
+    {
+      "slug": "shahi-mess",
+      "area": "vannarpettai",
+      "dishes": [
+        "biryani"
+      ],
+      "veg": "nonveg",
+      "type": "Restaurant",
+      "name": "Shahi Mess",
+      "name_ta": "ஷாஹி மெஸ்",
+      "known_for": "Ghee rice combo and seela meen fry",
+      "known_for_ta": "நெய் சோறு காம்போ, சீலா மீன் வறுவல்",
+      "about": "Non-veg mess on Circuit House Road known for its ghee rice combo and seela fish fry.",
+      "about_ta": "சர்க்யூட் ஹவுஸ் சாலையில் உள்ள அசைவ மெஸ்; நெய் சோறு காம்போ, சீலா மீன் வறுவலுக்குப் பெயர் பெற்றது.",
+      "address": "Circuit House Road, Vannarpettai, Tirunelveli",
+      "address_ta": "சர்க்யூட் ஹவுஸ் சாலை, வண்ணார்பேட்டை, திருநெல்வேலி",
+      "map": "Shahi Mess, Circuit House Road, Vannarpettai, Tirunelveli",
+      "sources": [
+        "https://wanderlog.com/list/geoCategory/198094"
+      ],
+      "verified": false,
+      "district": "tirunelveli"
+    },
+    {
+      "slug": "vaira-maaligai",
+      "area": "palayamkottai",
+      "dishes": [
+        "biryani"
+      ],
+      "veg": "nonveg",
+      "type": "Restaurant",
+      "name": "Vaira Maaligai Restaurant",
+      "name_ta": "வைர மாளிகை ரெஸ்டாரண்ட்",
+      "known_for": "Mutton biryani and chukka",
+      "known_for_ta": "மட்டன் பிரியாணி, சுக்கா",
+      "about": "One of the most reviewed non-veg restaurants in the city, known for mutton biryani, coconut-oil fried chicken and mutton onion chukka.",
+      "about_ta": "நகரில் அதிகம் பேர் விமர்சனம் எழுதிய அசைவ உணவகங்களில் ஒன்று. மட்டன் பிரியாணி, தேங்காய் எண்ணெய் சிக்கன் வறுவல், மட்டன் வெங்காய சுக்காவுக்குப் பிரபலம்.",
+      "address": "State Highway 40, Murugankurichi, Palayamkottai",
+      "address_ta": "மாநில நெடுஞ்சாலை 40, முருகன்குறிச்சி, பாளையங்கோட்டை",
+      "map": "Vaira Maaligai Restaurant, Murugankurichi, Tirunelveli",
+      "opening_hours": "Mo-Su 12:00-22:30",
+      "timings": "Every day, 12 noon to 10:30 PM.",
+      "timings_ta": "தினமும் மதியம் 12 முதல் இரவு 10:30 வரை.",
+      "phone": "+91 462 420 0345",
+      "sources": [
+        "https://wanderlog.com/place/details/2677864/vaira-maaligai-restaurant"
+      ],
+      "verified": false,
+      "district": "tirunelveli"
+    },
+    {
+      "slug": "annapoorna-palayamkottai",
+      "area": "palayamkottai",
+      "dishes": [
+        "tiffin",
+        "sweets"
+      ],
+      "veg": "veg",
+      "type": "Restaurant",
+      "name": "Annapoorna Hotel & Sweets",
+      "name_ta": "அன்னபூர்ணா ஹோட்டல் & ஸ்வீட்ஸ்",
+      "known_for": "South Indian tiffin with chutneys",
+      "known_for_ta": "சட்னியுடன் டிபன்",
+      "about": "Long-running vegetarian hotel and sweet stall near the Palayamkottai bus stand, open from early morning to late night.",
+      "about_ta": "பாளையங்கோட்டை பேருந்து நிலையம் அருகே அதிகாலை முதல் இரவு வரை திறந்திருக்கும் பழைய சைவ ஹோட்டல், ஸ்வீட் கடை.",
+      "address": "Near Palayamkottai bus stand, Trivandrum Road, Palayamkottai",
+      "address_ta": "பாளையங்கோட்டை பேருந்து நிலையம் அருகே, திருவனந்தபுரம் சாலை",
+      "map": "Annapoorna Hotel, Trivandrum Road, Palayamkottai",
+      "opening_hours": "Mo-Su 06:30-23:00",
+      "timings": "About 6:30 AM to 11 PM.",
+      "timings_ta": "காலை சுமார் 6:30 முதல் இரவு 11 வரை.",
+      "sources": [
+        "https://www.holidify.com/places/tirunelveli/restaurants-places-to-eat-local-cuisine.html"
+      ],
+      "verified": false,
+      "district": "tirunelveli"
+    },
+    {
+      "slug": "arasan-sweets",
+      "area": "palayamkottai",
+      "dishes": [
+        "sweets"
+      ],
+      "veg": "veg",
+      "type": "Bakery",
+      "name": "Arasan Sweets & Bakery",
+      "name_ta": "அரசன் ஸ்வீட்ஸ் & பேக்கரி",
+      "known_for": "Sweets, lassi and juices",
+      "known_for_ta": "ஸ்வீட்ஸ், லஸ்ஸி, ஜூஸ்",
+      "about": "Big sweet shop and bakery in Palayamkottai with sweets from across India, savouries, lassi and fresh juices.",
+      "about_ta": "பாளையங்கோட்டையில் இந்தியா முழுவதிலுமான இனிப்புகள், காரவகைகள், லஸ்ஸி, ஜூஸ் கிடைக்கும் பெரிய ஸ்வீட் கடை, பேக்கரி.",
+      "address": "State Highway 40, Palayamkottai",
+      "address_ta": "மாநில நெடுஞ்சாலை 40, பாளையங்கோட்டை",
+      "map": "Arasan Sweets and Bakery, Palayamkottai",
+      "sources": [
+        "https://wanderlog.com/list/geoCategory/192640"
+      ],
+      "verified": false,
+      "district": "tirunelveli"
+    },
+    {
+      "slug": "aryaas-sweets",
+      "area": "palayamkottai",
+      "dishes": [
+        "sweets"
+      ],
+      "veg": "veg",
+      "type": "Bakery",
+      "name": "Aryaas Sweets & Bakery",
+      "name_ta": "ஆர்யாஸ் ஸ்வீட்ஸ் & பேக்கரி",
+      "known_for": "Cakes, pastries and sweets",
+      "known_for_ta": "கேக், பேஸ்ட்ரி, ஸ்வீட்ஸ்",
+      "about": "Well-known bakery on Trivandrum Road for cakes, pastries, bread and sweet boxes.",
+      "about_ta": "திருவனந்தபுரம் சாலையில் கேக், பேஸ்ட்ரி, ரொட்டி, ஸ்வீட் பெட்டிகளுக்குப் பெயர் பெற்ற பேக்கரி.",
+      "address": "Trivandrum Road, Palayamkottai",
+      "address_ta": "திருவனந்தபுரம் சாலை, பாளையங்கோட்டை",
+      "map": "Aryaas Sweets and Bakery, Trivandrum Road, Palayamkottai",
+      "sources": [
+        "https://yappe.in/tamil-nadu/tirunelveli/ammachies/2490",
+        "https://makemytrip.com/tripideas/foodie-hotspots-tirunelveli"
+      ],
+      "verified": false,
+      "district": "tirunelveli"
+    },
+    {
+      "slug": "ammachies",
+      "area": "palayamkottai",
+      "dishes": [
+        "biryani"
+      ],
+      "veg": "nonveg",
+      "type": "Restaurant",
+      "name": "Ammachies",
+      "name_ta": "அம்மாச்சீஸ்",
+      "known_for": "Mutton chukka and nattu kozhi pepper fry",
+      "known_for_ta": "மட்டன் சுக்கா, நாட்டுக்கோழி மிளகு வறுவல்",
+      "about": "Traditional non-veg cooking in Palayamkottai: biryani, mutton chukka, country chicken pepper fry and fish poriyal.",
+      "about_ta": "பாளையங்கோட்டையில் பாரம்பரிய அசைவச் சமையல்: பிரியாணி, மட்டன் சுக்கா, நாட்டுக்கோழி மிளகு வறுவல், மீன் பொரியல்.",
+      "address": "124-A Trivandrum Road (basement of Aryaas Sweets & Bakery), Palayamkottai",
+      "address_ta": "124-A, திருவனந்தபுரம் சாலை (ஆர்யாஸ் பேக்கரி கீழ்த்தளம்), பாளையங்கோட்டை",
+      "map": "Ammachies, Trivandrum Road, Palayamkottai",
+      "phone": "+91 94892 67440",
+      "sources": [
+        "https://yappe.in/tamil-nadu/tirunelveli/ammachies/2490"
+      ],
+      "verified": false,
+      "district": "tirunelveli"
+    },
+    {
+      "slug": "border-rahmath-parotta",
+      "area": "sengottai",
+      "dishes": [
+        "parotta",
+        "biryani"
+      ],
+      "veg": "nonveg",
+      "type": "Restaurant",
+      "since": 1974,
+      "name": "Border Rahmath Parotta Stall",
+      "name_ta": "பார்டர் ரஹ்மத் பரோட்டா ஸ்டால்",
+      "known_for": "Border parotta with country chicken",
+      "known_for_ta": "பார்டர் பரோட்டா, நாட்டுக்கோழி",
+      "about": "The famous 'border parotta' on the Tamil Nadu – Kerala border near Sengottai, running since 1974. Small coin parottas with country chicken curry, pepper chicken and quail fry, served on banana leaves. Expect a crowd in Courtallam season.",
+      "about_ta": "செங்கோட்டை அருகே தமிழ்நாடு – கேரள எல்லையில் 1974 முதல் இயங்கும் புகழ்பெற்ற 'பார்டர் பரோட்டா'. சின்ன காயின் பரோட்டா, நாட்டுக்கோழி குழம்பு, மிளகு சிக்கன், காடை வறுவல், வாழை இலையில். குற்றாலம் சீசனில் கூட்டம் அதிகம்.",
+      "address": "NH 744 (Sengottai – Punalur road), Piranoor, Tenkasi district",
+      "address_ta": "தேசிய நெடுஞ்சாலை 744 (செங்கோட்டை – புனலூர் சாலை), பிரானூர், தென்காசி மாவட்டம்",
+      "map": "Border Rahmath Parotta Stall, Piranoor, Sengottai",
+      "opening_hours": "Mo-Su 12:00-23:30",
+      "timings": "Every day, 12 noon to about 11:30 PM.",
+      "timings_ta": "தினமும் மதியம் 12 முதல் இரவு சுமார் 11:30 வரை.",
+      "phone": "+91 73051 10455",
+      "sources": [
+        "https://www.thebetterindia.com/295300/iconic-border-porotta-stall-in-tamil-nadu-kerala-serves-celebrities-president-apj-abdul-kalam",
+        "https://wanderlog.com/place/details/2677855"
+      ],
+      "verified": false,
+      "district": "tenkasi"
+    },
+    {
+      "slug": "rahamad-parotta-tenkasi",
+      "area": "tenkasi",
+      "dishes": [
+        "parotta"
+      ],
+      "veg": "nonveg",
+      "type": "Restaurant",
+      "name": "Rahamad Parotta Stall, Tenkasi",
+      "name_ta": "ரஹமத் பரோட்டா ஸ்டால், தென்காசி",
+      "known_for": "Parotta and salna",
+      "known_for_ta": "பரோட்டா, சால்னா",
+      "about": "Parotta stall in Tenkasi town, open from noon to midnight for parotta with salna and chicken.",
+      "about_ta": "தென்காசி நகரில் மதியம் முதல் நள்ளிரவு வரை பரோட்டா, சால்னா, சிக்கன் கிடைக்கும் கடை.",
+      "address": "49, Mela Avani Moola Street, Tenkasi",
+      "address_ta": "49, மேல ஆவணி மூல வீதி, தென்காசி",
+      "map": "Rahamad Parotta Stall, Mela Avani Moola Street, Tenkasi",
+      "opening_hours": "Mo-Su 12:00-24:00",
+      "timings": "Every day, 12 noon to midnight.",
+      "timings_ta": "தினமும் மதியம் 12 முதல் நள்ளிரவு 12 வரை.",
+      "phone": "+91 84383 03488",
+      "sources": [
+        "https://yappe.in/tamil-nadu/tenkasi/rahamad-parotta-stall/760438"
+      ],
+      "verified": false,
+      "district": "tenkasi"
+    },
+    {
+      "slug": "raj-mess-tenkasi",
+      "area": "tenkasi",
+      "dishes": [
+        "tiffin",
+        "meals"
+      ],
+      "veg": "veg",
+      "type": "Restaurant",
+      "name": "Raj Mess, Tenkasi",
+      "name_ta": "ராஜ் மெஸ், தென்காசி",
+      "known_for": "Dosa varieties and homely veg food",
+      "known_for_ta": "பல வகை தோசை, வீட்டுச் சுவை சைவம்",
+      "about": "Old, homely vegetarian mess near the Tenkasi old bus stand, on the way to Courtallam. Known for its dosa varieties at fair prices.",
+      "about_ta": "குற்றாலம் போகும் வழியில், தென்காசி பழைய பேருந்து நிலையம் அருகே உள்ள பழைய வீட்டுச் சுவை சைவ மெஸ். நியாயமான விலையில் பல வகை தோசைக்குப் பெயர் பெற்றது.",
+      "address": "67, Mela Masi Street, near Old Bus Stand, Tenkasi",
+      "address_ta": "67, மேல மாசி வீதி, பழைய பேருந்து நிலையம் அருகே, தென்காசி",
+      "map": "Raj Mess, Mela Masi Street, Tenkasi",
+      "opening_hours": "Mo-Su 07:00-10:30,12:00-15:00,17:30-22:30",
+      "timings": "Breakfast from 7 AM, lunch and dinner. Hours listed online vary, so call ahead.",
+      "timings_ta": "காலை 7 மணி முதல் டிபன், மதியம், இரவு சாப்பாடு. இணையத்தில் நேரம் மாறுபடுகிறது, போகும் முன் அழைக்கவும்.",
+      "phone": "+91 98421 26276",
+      "sources": [
+        "https://yappe.in/tamil-nadu/tenkasi/raj-mess/760426"
+      ],
+      "verified": false,
+      "district": "tenkasi"
+    },
+    {
+      "slug": "nila-family-restaurant",
+      "area": "tenkasi",
+      "dishes": [
+        "sweets",
+        "tiffin"
+      ],
+      "veg": "veg",
+      "type": "Restaurant",
+      "name": "Nila Family Restaurant",
+      "name_ta": "நிலா ஃபேமிலி ரெஸ்டாரண்ட்",
+      "known_for": "Bakery, sweets and snacks",
+      "known_for_ta": "பேக்கரி, ஸ்வீட்ஸ், ஸ்நாக்ஸ்",
+      "about": "Family restaurant and bakery in Tenkasi town with sweets, street-food snacks and South Indian dishes.",
+      "about_ta": "தென்காசி நகரில் ஸ்வீட்ஸ், ஸ்நாக்ஸ், தென்னிந்திய உணவு கிடைக்கும் குடும்ப உணவகம், பேக்கரி.",
+      "address": "Tenkasi town (exact spot to be confirmed)",
+      "address_ta": "தென்காசி நகரம் (சரியான இடம் உறுதி செய்யப்பட வேண்டும்)",
+      "map": "Nila Family Restaurant, Tenkasi",
+      "sources": [
+        "https://www.district.in/dining/tenkasi/restaurants"
+      ],
+      "verified": false,
+      "district": "tenkasi"
+    },
+    {
+      "slug": "hotel-tamil-nadu-courtallam",
+      "area": "courtallam",
+      "dishes": [
+        "meals",
+        "tiffin"
+      ],
+      "veg": "veg",
+      "type": "Restaurant",
+      "name": "Hotel Tamil Nadu (TTDC), Courtallam",
+      "name_ta": "ஹோட்டல் தமிழ்நாடு (TTDC), குற்றாலம்",
+      "known_for": "Simple veg meals near the falls",
+      "known_for_ta": "அருவி அருகே எளிய சைவச் சாப்பாடு",
+      "about": "The state tourism hotel on Courtallam Main Road. Its restaurant serves vegetarian meals and tiffin, a dependable choice after a bath at the falls.",
+      "about_ta": "குற்றாலம் பிரதான சாலையில் உள்ள அரசு சுற்றுலா ஹோட்டல். இதன் உணவகத்தில் சைவச் சாப்பாடு, டிபன் கிடைக்கும்; அருவிக் குளியலுக்குப் பிறகு நம்பிப் போகலாம்.",
+      "address": "Courtallam Main Road, Courtallam",
+      "address_ta": "குற்றாலம் பிரதான சாலை, குற்றாலம்",
+      "map": "Hotel Tamil Nadu TTDC, Courtallam",
+      "sources": [
+        "https://yatradham.org/courtallam-hotel-tamil-nadu-unit-1.html",
+        "https://www.outlookindia.com/traveller/ot-getaway-guides/courtallam-get-splashed/"
+      ],
+      "verified": false,
+      "district": "tenkasi"
+    }
+  ]
+}

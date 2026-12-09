@@ -1,0 +1,95 @@
+<?php
+// Food Zone moderation: approve shop suggestions, hide bad reviews.
+// Sign in with user "admin" and the admin_password from nellai-config.php.
+$cfg = food_config();
+$pass = (string) ($cfg['admin_password'] ?? '');
+$db = food_db();
+header('X-Robots-Tag: noindex, nofollow');
+header('Cache-Control: no-store');
+if ($pass === '' || $db === null) {
+    http_response_code(503);
+    echo 'Food Zone admin is not set up yet. See README: Food Zone ratings.';
+    exit;
+}
+$user = (string) ($_SERVER['PHP_AUTH_USER'] ?? '');
+$given = (string) ($_SERVER['PHP_AUTH_PW'] ?? '');
+// PHP-FPM / CGI hosts pass the header through .htaccess instead.
+$hdr = (string) ($_SERVER['HTTP_AUTHORIZATION'] ?? $_SERVER['REDIRECT_HTTP_AUTHORIZATION'] ?? '');
+if ($user === '' && stripos($hdr, 'basic ') === 0) {
+    [$user, $given] = array_pad(explode(':', (string) base64_decode(substr($hdr, 6)), 2), 2, '');
+}
+if (!hash_equals('admin', $user) || !hash_equals($pass, $given)) {
+    usleep(400000);
+    header('WWW-Authenticate: Basic realm="Food Zone admin", charset="UTF-8"');
+    http_response_code(401);
+    echo 'Sign in required.';
+    exit;
+}
+$token = hash_hmac('sha256', 'food-admin', food_secret() . $pass);
+if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
+    if (!hash_equals($token, (string) ($_POST['token'] ?? ''))) {
+        http_response_code(400);
+        exit('Bad form token. Go back and reload.');
+    }
+    $id = (int) ($_POST['id'] ?? 0);
+    $act = (string) ($_POST['act'] ?? '');
+    $map = [
+        'approve' => ['food_suggestions', 'approved'],
+        'reject' => ['food_suggestions', 'rejected'],
+        'pending' => ['food_suggestions', 'pending'],
+        'hide' => ['food_reviews', 'hidden'],
+        'show' => ['food_reviews', 'live'],
+    ];
+    if (isset($map[$act]) && $id > 0) {
+        [$table, $status] = $map[$act];
+        $db->prepare("UPDATE $table SET status = ? WHERE id = ?")->execute([$status, $id]);
+    }
+    header('Location: ' . url('food/admin/'), true, 303);
+    exit;
+}
+$suggestions = $db->query("SELECT * FROM food_suggestions ORDER BY (status = 'pending') DESC, id DESC LIMIT 100")->fetchAll();
+$reviews = $db->query('SELECT * FROM food_reviews ORDER BY id DESC LIMIT 100')->fetchAll();
+$names = [];
+foreach (food_shops() as $s) {
+    $names[$s['slug']] = $s['name'];
+}
+$btn = function (int $id, string $act, string $label) use ($token): string {
+    return '<form method="post" class="inline"><input type="hidden" name="token" value="' . e($token) . '"><input type="hidden" name="id" value="' . $id . '"><input type="hidden" name="act" value="' . e($act) . '"><button class="btn small ghost" type="submit">' . e($label) . '</button></form>';
+};
+page_start(['title' => 'Food Zone admin', 'description' => 'Moderation', 'path' => 'food/admin/', 'noindex' => true]);
+?>
+<div class="wrap section admin">
+  <h1>Food Zone admin</h1>
+  <h2>Shop suggestions</h2>
+  <p class="note">Approved suggestions appear on the Food Zone page under "Suggested by visitors", marked as not yet checked. To make one a full listing, add it to data/food.json.</p>
+  <table class="admin-table">
+    <tr><th>When</th><th>Shop</th><th>Area</th><th>Famous for</th><th>Map / note / contact</th><th>Status</th><th></th></tr>
+<?php foreach ($suggestions as $s): ?>
+    <tr class="st-<?= e($s['status']) ?>">
+      <td><?= e($s['created_at']) ?></td>
+      <td><strong><?= e($s['name']) ?></strong></td>
+      <td><?= e($s['area']) ?></td>
+      <td><?= e($s['dish']) ?></td>
+      <td><?php if ($s['map_link'] !== ''): ?><a href="<?= e($s['map_link']) ?>" rel="noopener nofollow" target="_blank">Map</a><br><?php endif; ?><?= e($s['note']) ?><?php if ($s['contact'] !== ''): ?><br><em><?= e($s['contact']) ?></em><?php endif; ?></td>
+      <td><?= e($s['status']) ?></td>
+      <td><?= $s['status'] !== 'approved' ? $btn((int) $s['id'], 'approve', 'Approve') : '' ?><?= $s['status'] !== 'rejected' ? $btn((int) $s['id'], 'reject', 'Reject') : '' ?></td>
+    </tr>
+<?php endforeach; ?>
+  </table>
+  <h2>Latest reviews</h2>
+  <table class="admin-table">
+    <tr><th>When</th><th>Shop</th><th>Stars</th><th>Name</th><th>Review</th><th>Status</th><th></th></tr>
+<?php foreach ($reviews as $r): ?>
+    <tr class="st-<?= e($r['status']) ?>">
+      <td><?= e($r['created_at']) ?></td>
+      <td><?= e($names[$r['shop']] ?? $r['shop']) ?></td>
+      <td><?= (int) $r['rating'] ?></td>
+      <td><?= e($r['name']) ?></td>
+      <td><?= e($r['comment']) ?></td>
+      <td><?= e($r['status']) ?></td>
+      <td><?= $r['status'] === 'live' ? $btn((int) $r['id'], 'hide', 'Hide') : $btn((int) $r['id'], 'show', 'Show') ?></td>
+    </tr>
+<?php endforeach; ?>
+  </table>
+</div>
+<?php page_end();
