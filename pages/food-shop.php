@@ -4,14 +4,15 @@ $path = 'food/' . $shop['slug'] . '/';
 $error = null;
 $form = ['rating' => 0, 'name' => '', 'comment' => ''];
 if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
-    $error = food_save_review($shop['slug'], $_POST);
+    [$error, $status] = food_save_review($shop['slug'], $_POST);
     if ($error === null) {
-        header('Location: ' . url($path) . '?thanks=1#reviews', true, 303);
+        header('Location: ' . url($path) . '?thanks=' . ($status === 'pending' ? 'check' : '1') . '#reviews', true, 303);
         exit;
     }
     $form = ['rating' => (int) ($_POST['rating'] ?? 0), 'name' => (string) ($_POST['name'] ?? ''), 'comment' => (string) ($_POST['comment'] ?? '')];
 }
 $thanks = isset($_GET['thanks']);
+$thanksPending = ($_GET['thanks'] ?? '') === 'check';
 $name = tr($shop, 'name');
 $area = food_area($shop['area']);
 $areaName = $area ? tr($area, 'name') : '';
@@ -121,7 +122,7 @@ $same = array_slice($same, 0, 3);
       <section id="reviews" class="reviews">
         <h2><?= icon('star') ?> <?= e(t('food_reviews_title')) ?></h2>
 <?php if ($thanks): ?>
-        <p class="flash ok" role="status"><?= icon('check') ?> <?= e(t('food_thanks_review')) ?></p>
+        <p class="flash ok" role="status"><?= icon('check') ?> <?= e(t($thanksPending ? 'food_thanks_pending' : 'food_thanks_review')) ?></p>
 <?php endif; ?>
 <?php if (!$ratingsOn): ?>
         <p class="note"><?= e(t('food_ratings_soon')) ?></p>
@@ -158,7 +159,7 @@ $same = array_slice($same, 0, 3);
             <input type="text" name="name" maxlength="40" value="<?= e($form['name']) ?>" autocomplete="nickname"></label>
           <label class="field"><span><?= e(t('food_your_review')) ?></span>
             <textarea name="comment" maxlength="400" rows="3" placeholder="<?= e(t('food_review_ph')) ?>"><?= e($form['comment']) ?></textarea></label>
-          <?= food_form_guard() ?>
+          <?= food_form_guard('review:' . $shop['slug']) ?>
           <button class="btn" type="submit"><?= icon('star') ?> <?= e(t('food_submit_rating')) ?></button>
           <p class="note"><?= e(t('food_review_rules')) ?></p>
         </form>

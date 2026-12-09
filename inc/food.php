@@ -295,39 +295,124 @@ function food_rating_html(string $slug): string
 
 /* ---------- Spam protection ---------- */
 
-/** Hidden fields for a form: a signed timestamp (bots post too fast or replay old forms) and a honeypot. */
-function food_form_guard(): string
+/** A limit from the config file, or its default. */
+function food_limit(string $key, int $default): int
 {
-    $ts = (string) time();
-    $sig = hash_hmac('sha256', $ts, food_secret());
-    return '<input type="hidden" name="ts" value="' . e($ts) . '"><input type="hidden" name="sig" value="' . e($sig) . '">'
-        . '<div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>';
+    return (int) (food_config()[$key] ?? $default);
 }
 
-/** Error string key, or null when the post looks human. */
-function food_guard_error(array $post): ?string
+/** Cloudflare Turnstile (free captcha) is on when both keys are in the config file. */
+function food_turnstile_on(): bool
+{
+    $c = food_config();
+    return !empty($c['turnstile_site_key']) && !empty($c['turnstile_secret']);
+}
+
+/**
+ * Hidden fields for a form: a timestamp signed together with what the form is for and the
+ * visitor's IP hash (so a token cannot be copied to another shop or another machine),
+ * a honeypot field, and the Turnstile widget when it is on.
+ */
+function food_form_guard(string $purpose): string
+{
+    $ts = (string) time();
+    $sig = hash_hmac('sha256', $ts . '|' . $purpose . '|' . food_ip_hash(), food_secret());
+    $html = '<input type="hidden" name="ts" value="' . e($ts) . '"><input type="hidden" name="sig" value="' . e($sig) . '">'
+        . '<div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>';
+    if (food_turnstile_on()) {
+        $html .= '<div class="cf-turnstile" data-sitekey="' . e((string) food_config()['turnstile_site_key']) . '" data-language="' . (lang() === 'ta' ? 'ta' : 'en') . '"></div>'
+            . '<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>';
+    }
+    return $html;
+}
+
+/** Ask Cloudflare whether the Turnstile answer is real. Fails closed if Cloudflare cannot be reached. */
+function food_turnstile_ok(string $token): bool
+{
+    if ($token === '' || strlen($token) > 2048) {
+        return false;
+    }
+    $fields = http_build_query([
+        'secret' => (string) food_config()['turnstile_secret'],
+        'response' => $token,
+        'remoteip' => (string) ($_SERVER['REMOTE_ADDR'] ?? ''),
+    ]);
+    $url = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
+    $body = false;
+    if (function_exists('curl_init')) {
+        $ch = curl_init($url);
+        curl_setopt_array($ch, [CURLOPT_POST => true, CURLOPT_POSTFIELDS => $fields, CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 8]);
+        $body = curl_exec($ch);
+        curl_close($ch);
+    } else {
+        $body = @file_get_contents($url, false, stream_context_create(['http' => [
+            'method' => 'POST', 'header' => 'Content-Type: application/x-www-form-urlencoded', 'content' => $fields, 'timeout' => 8,
+        ]]));
+    }
+    if (!is_string($body)) {
+        error_log('Food Zone: Turnstile check could not reach Cloudflare');
+        return false;
+    }
+    $res = json_decode($body, true);
+    return is_array($res) && !empty($res['success']);
+}
+
+/** Error string key, or null when the post looks human. Nothing is written to the database before this passes. */
+function food_guard_error(array $post, string $purpose): ?string
 {
     if (trim((string) ($post['website'] ?? '')) !== '') {
         return 'food_err_spam';
     }
     $ts = (string) ($post['ts'] ?? '');
     $sig = (string) ($post['sig'] ?? '');
-    if (!ctype_digit($ts) || !hash_equals(hash_hmac('sha256', $ts, food_secret()), $sig)) {
+    $want = hash_hmac('sha256', $ts . '|' . $purpose . '|' . food_ip_hash(), food_secret());
+    if (!ctype_digit($ts) || !hash_equals($want, $sig)) {
         return 'food_err_expired';
     }
     $age = time() - (int) $ts;
-    if ($age < 3) {
+    if ($age < 4) {
         return 'food_err_spam';
     }
-    if ($age > 86400) {
+    if ($age > 6 * 3600) {
         return 'food_err_expired';
+    }
+    if (food_turnstile_on() && !food_turnstile_ok((string) ($post['cf-turnstile-response'] ?? ''))) {
+        return 'food_err_captcha';
     }
     return null;
 }
 
+/* Device cookie: remembers which shops this browser rated in the last day (signed, no personal data). */
+
+function food_rated_cookie(): array
+{
+    $raw = (string) ($_COOKIE['fz_rated'] ?? '');
+    $parts = explode('.', $raw, 2);
+    if (count($parts) !== 2 || !hash_equals(hash_hmac('sha256', $parts[0], food_secret()), $parts[1])) {
+        return [];
+    }
+    $list = json_decode((string) base64_decode($parts[0]), true);
+    if (!is_array($list)) {
+        return [];
+    }
+    $cut = time() - 86400;
+    return array_filter($list, fn($t) => is_int($t) && $t > $cut);
+}
+
+function food_remember_rated(string $slug): void
+{
+    $list = food_rated_cookie();
+    $list[$slug] = time();
+    $list = array_slice($list, -40, null, true);
+    $val = base64_encode((string) json_encode($list));
+    setcookie('fz_rated', $val . '.' . hash_hmac('sha256', $val, food_secret()), [
+        'expires' => time() + 86400, 'path' => '/', 'secure' => !empty($_SERVER['HTTPS']), 'httponly' => true, 'samesite' => 'Lax',
+    ]);
+}
+
 function food_has_link(string $s): bool
 {
-    return (bool) preg_match('~(https?://|www\.|\.com\b|\.in\b|<a\s)~i', $s);
+    return (bool) preg_match('~(https?://|www\.|\.com\b|\.in\b|<a\s|\d[\d\s-]{8,}\d)~i', $s);
 }
 
 function food_clean(string $s, int $max): string
@@ -337,41 +422,74 @@ function food_clean(string $s, int $max): string
     return mb_substr($s, 0, $max);
 }
 
-/** Save a review. Returns null on success or an error string key. */
-function food_save_review(string $slug, array $post): ?string
+/** How many rows of $table match $where since $since. */
+function food_count(PDO $db, string $table, string $where, array $args): int
+{
+    $st = $db->prepare("SELECT COUNT(*) FROM $table WHERE $where");
+    $st->execute($args);
+    return (int) $st->fetchColumn();
+}
+
+function food_since(string $modify): string
+{
+    return food_now()->modify($modify)->format('Y-m-d H:i:s');
+}
+
+/** Whether a new review goes live at once or waits for the admin: config 'moderate_reviews' is none, text (default) or all. */
+function food_review_status(string $comment): string
+{
+    $mode = (string) (food_config()['moderate_reviews'] ?? 'text');
+    if ($mode === 'all' || ($mode === 'text' && $comment !== '')) {
+        return 'pending';
+    }
+    return 'live';
+}
+
+/**
+ * Save a review. Returns [error string key or null, status 'live' or 'pending'].
+ * Limits: one rating per shop per IP and per browser a day; per IP 5 an hour and 15 a day;
+ * per shop 20 an hour from everyone; 300 a day site-wide; 50,000 rows in all.
+ */
+function food_save_review(string $slug, array $post): array
 {
     $db = food_db();
     if ($db === null) {
-        return 'food_err_off';
+        return ['food_err_off', ''];
     }
-    if ($err = food_guard_error($post)) {
-        return $err;
+    if ($err = food_guard_error($post, 'review:' . $slug)) {
+        return [$err, ''];
     }
     $rating = (int) ($post['rating'] ?? 0);
     if ($rating < 1 || $rating > 5) {
-        return 'food_err_rating';
+        return ['food_err_rating', ''];
     }
     $name = food_clean((string) ($post['name'] ?? ''), 40);
     $comment = food_clean((string) ($post['comment'] ?? ''), 400);
     if (food_has_link($name . ' ' . $comment)) {
-        return 'food_err_link';
+        return ['food_err_link', ''];
+    }
+    if (isset(food_rated_cookie()[$slug])) {
+        return ['food_err_once', ''];
     }
     $ip = food_ip_hash();
-    $since = food_now()->modify('-1 day')->format('Y-m-d H:i:s');
-    $st = $db->prepare('SELECT COUNT(*) FROM food_reviews WHERE ip_hash = ? AND shop = ? AND created_at > ?');
-    $st->execute([$ip, $slug, $since]);
-    if ((int) $st->fetchColumn() > 0) {
-        return 'food_err_once';
+    if (food_count($db, 'food_reviews', 'ip_hash = ? AND shop = ? AND created_at > ?', [$ip, $slug, food_since('-1 day')]) > 0) {
+        return ['food_err_once', ''];
     }
-    $hour = food_now()->modify('-1 hour')->format('Y-m-d H:i:s');
-    $st = $db->prepare('SELECT COUNT(*) FROM food_reviews WHERE ip_hash = ? AND created_at > ?');
-    $st->execute([$ip, $hour]);
-    if ((int) $st->fetchColumn() >= 5) {
-        return 'food_err_many';
+    if (food_count($db, 'food_reviews', 'ip_hash = ? AND created_at > ?', [$ip, food_since('-1 hour')]) >= food_limit('max_reviews_per_ip_hour', 5)
+        || food_count($db, 'food_reviews', 'ip_hash = ? AND created_at > ?', [$ip, food_since('-1 day')]) >= food_limit('max_reviews_per_ip_day', 15)) {
+        return ['food_err_many', ''];
     }
+    if (food_count($db, 'food_reviews', 'shop = ? AND created_at > ?', [$slug, food_since('-1 hour')]) >= food_limit('max_reviews_per_shop_hour', 20)
+        || food_count($db, 'food_reviews', 'created_at > ?', [food_since('-1 day')]) >= food_limit('max_reviews_per_day', 300)
+        || food_count($db, 'food_reviews', '1 = 1', []) >= food_limit('max_reviews_total', 50000)) {
+        error_log('Food Zone: review limit reached, possible spam run');
+        return ['food_err_busy', ''];
+    }
+    $status = food_review_status($comment);
     $db->prepare('INSERT INTO food_reviews (shop, rating, name, comment, lang, ip_hash, status, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')
-        ->execute([$slug, $rating, $name, $comment, lang(), $ip, 'live', food_now_sql()]);
-    return null;
+        ->execute([$slug, $rating, $name, $comment, lang(), $ip, $status, food_now_sql()]);
+    food_remember_rated($slug);
+    return [null, $status];
 }
 
 /** Save a shop suggestion for review. Returns null on success or an error string key. */
@@ -381,7 +499,7 @@ function food_save_suggestion(array $post): ?string
     if ($db === null) {
         return 'food_err_off';
     }
-    if ($err = food_guard_error($post)) {
+    if ($err = food_guard_error($post, 'suggest')) {
         return $err;
     }
     $name = food_clean((string) ($post['shop_name'] ?? ''), 100);
@@ -400,11 +518,13 @@ function food_save_suggestion(array $post): ?string
         return 'food_err_map';
     }
     $ip = food_ip_hash();
-    $since = food_now()->modify('-1 day')->format('Y-m-d H:i:s');
-    $st = $db->prepare('SELECT COUNT(*) FROM food_suggestions WHERE ip_hash = ? AND created_at > ?');
-    $st->execute([$ip, $since]);
-    if ((int) $st->fetchColumn() >= 3) {
+    if (food_count($db, 'food_suggestions', 'ip_hash = ? AND created_at > ?', [$ip, food_since('-1 day')]) >= food_limit('max_suggestions_per_ip_day', 3)) {
         return 'food_err_many';
+    }
+    if (food_count($db, 'food_suggestions', "status = 'pending'", []) >= food_limit('max_pending_suggestions', 100)
+        || food_count($db, 'food_suggestions', 'created_at > ?', [food_since('-1 day')]) >= food_limit('max_suggestions_per_day', 50)) {
+        error_log('Food Zone: suggestion limit reached, possible spam run');
+        return 'food_err_busy';
     }
     $db->prepare('INSERT INTO food_suggestions (name, area, dish, map_link, note, contact, ip_hash, status, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)')
         ->execute([$name, $area, $dish, $map, $note, $contact, $ip, 'pending', food_now_sql()]);

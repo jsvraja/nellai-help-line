@@ -51,7 +51,7 @@ page_start([
       <textarea name="note" maxlength="500" rows="3"><?= e($f['note']) ?></textarea></label>
     <label class="field"><span><?= e(t('food_s_contact')) ?></span>
       <input type="text" name="contact" maxlength="100" value="<?= e($f['contact']) ?>"></label>
-    <?= food_form_guard() ?>
+    <?= food_form_guard('suggest') ?>
     <button class="btn" type="submit"><?= icon('plus') ?> <?= e(t('food_s_send')) ?></button>
     <p class="note"><?= e(t('food_s_rules')) ?></p>
   </form>
