@@ -62,7 +62,17 @@ Ratings, reviews and "Suggest a kadai" need a MySQL database. Until it is set up
 
 Moderation: open https://nellaihelpline.com/food/admin/, sign in with user `admin` and your `admin_password`. Approve or reject suggested shops (approved ones appear under "Suggested by visitors") and hide bad reviews.
 
-Spam protection: a hidden trap field, a signed form timestamp (posts faster than 3 seconds or older than a day are refused), one rating per shop per day per connection, at most 5 ratings an hour and 3 suggestions a day per connection, and no links in text. IP addresses are stored only as a scrambled hash.
+Spam protection (nothing is written to the database until every check passes):
+
+- Hidden trap field, and a form token signed with the time, the shop and the visitor's IP hash. A token cannot be reused for another shop or from another machine, and posts faster than 4 seconds or older than 6 hours are refused.
+- One rating per shop per day, checked both by IP hash and by a signed browser cookie.
+- Per connection: 5 ratings an hour, 15 a day, 3 suggestions a day.
+- Site-wide caps, so even many IP addresses cannot flood the database: 20 ratings per shop an hour, 300 ratings a day, 50,000 ratings in total, 50 suggestions a day and 100 waiting suggestions. When a cap is hit, new posts are refused and a line is written to the PHP error log.
+- No links or phone numbers in text; name 40 and review 400 characters at most.
+- Written reviews wait for approval in `/food/admin/` (`moderate_reviews`). The admin page can hide everything from one sender in one click.
+- Optional free captcha: add Cloudflare Turnstile keys to the config file to turn it on.
+
+All limits can be changed in `nellai-config.php` (see `nellai-config.sample.php`).
 
 ## Folder layout
 

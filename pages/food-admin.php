@@ -43,12 +43,26 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     if (isset($map[$act]) && $id > 0) {
         [$table, $status] = $map[$act];
         $db->prepare("UPDATE $table SET status = ? WHERE id = ?")->execute([$status, $id]);
+    } elseif (in_array($act, ['hide_sender', 'reject_sender'], true) && $id > 0) {
+        // Everything from the same sender (same IP hash): hide all their reviews and reject all their suggestions.
+        $table = $act === 'hide_sender' ? 'food_reviews' : 'food_suggestions';
+        $st = $db->prepare("SELECT ip_hash FROM $table WHERE id = ?");
+        $st->execute([$id]);
+        if ($ip = $st->fetchColumn()) {
+            $db->prepare("UPDATE food_reviews SET status = 'hidden' WHERE ip_hash = ?")->execute([$ip]);
+            $db->prepare("UPDATE food_suggestions SET status = 'rejected' WHERE ip_hash = ?")->execute([$ip]);
+        }
     }
     header('Location: ' . url('food/admin/'), true, 303);
     exit;
 }
 $suggestions = $db->query("SELECT * FROM food_suggestions ORDER BY (status = 'pending') DESC, id DESC LIMIT 100")->fetchAll();
-$reviews = $db->query('SELECT * FROM food_reviews ORDER BY id DESC LIMIT 100')->fetchAll();
+$reviews = $db->query("SELECT * FROM food_reviews ORDER BY (status = 'pending') DESC, id DESC LIMIT 150")->fetchAll();
+$pendingReviews = (int) $db->query("SELECT COUNT(*) FROM food_reviews WHERE status = 'pending'")->fetchColumn();
+$today = food_since('-1 day');
+$st = $db->prepare('SELECT COUNT(*) FROM food_reviews WHERE created_at > ?');
+$st->execute([$today]);
+$reviewsToday = (int) $st->fetchColumn();
 $names = [];
 foreach (food_shops() as $s) {
     $names[$s['slug']] = $s['name'];
@@ -72,13 +86,14 @@ page_start(['title' => 'Food Zone admin', 'description' => 'Moderation', 'path' 
       <td><?= e($s['dish']) ?></td>
       <td><?php if ($s['map_link'] !== ''): ?><a href="<?= e($s['map_link']) ?>" rel="noopener nofollow" target="_blank">Map</a><br><?php endif; ?><?= e($s['note']) ?><?php if ($s['contact'] !== ''): ?><br><em><?= e($s['contact']) ?></em><?php endif; ?></td>
       <td><?= e($s['status']) ?></td>
-      <td><?= $s['status'] !== 'approved' ? $btn((int) $s['id'], 'approve', 'Approve') : '' ?><?= $s['status'] !== 'rejected' ? $btn((int) $s['id'], 'reject', 'Reject') : '' ?></td>
+      <td><?= $s['status'] !== 'approved' ? $btn((int) $s['id'], 'approve', 'Approve') : '' ?><?= $s['status'] !== 'rejected' ? $btn((int) $s['id'], 'reject', 'Reject') : '' ?><?= $btn((int) $s['id'], 'reject_sender', 'Block all from sender') ?></td>
     </tr>
 <?php endforeach; ?>
   </table>
-  <h2>Latest reviews</h2>
+  <h2>Reviews</h2>
+  <p class="note"><?= $pendingReviews ?> waiting for approval · <?= $reviewsToday ?> posted in the last 24 hours. Reviews with text wait here until you approve them (config: moderate_reviews). "Hide all from sender" hides every review and rejects every suggestion from the same connection.</p>
   <table class="admin-table">
-    <tr><th>When</th><th>Shop</th><th>Stars</th><th>Name</th><th>Review</th><th>Status</th><th></th></tr>
+    <tr><th>When</th><th>Shop</th><th>Stars</th><th>Name</th><th>Review</th><th>Sender</th><th>Status</th><th></th></tr>
 <?php foreach ($reviews as $r): ?>
     <tr class="st-<?= e($r['status']) ?>">
       <td><?= e($r['created_at']) ?></td>
@@ -86,8 +101,9 @@ page_start(['title' => 'Food Zone admin', 'description' => 'Moderation', 'path' 
       <td><?= (int) $r['rating'] ?></td>
       <td><?= e($r['name']) ?></td>
       <td><?= e($r['comment']) ?></td>
+      <td><code><?= e(substr($r['ip_hash'], 0, 6)) ?></code></td>
       <td><?= e($r['status']) ?></td>
-      <td><?= $r['status'] === 'live' ? $btn((int) $r['id'], 'hide', 'Hide') : $btn((int) $r['id'], 'show', 'Show') ?></td>
+      <td><?= $r['status'] !== 'live' ? $btn((int) $r['id'], 'show', $r['status'] === 'pending' ? 'Approve' : 'Show') : '' ?><?= $r['status'] !== 'hidden' ? $btn((int) $r['id'], 'hide', 'Hide') : '' ?><?= $btn((int) $r['id'], 'hide_sender', 'Hide all from sender') ?></td>
     </tr>
 <?php endforeach; ?>
   </table>
