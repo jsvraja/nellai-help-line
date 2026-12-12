@@ -149,6 +149,19 @@
           "map": "RTO Tirunelveli",
           "note": "Driving licence and vehicle registration",
           "note_ta": "ஓட்டுநர் உரிமம், வாகனப் பதிவு"
+        },
+        {
+          "name": "Kayal E-Sevai Maiyam",
+          "name_ta": "கயல் இ-சேவை மையம்",
+          "area": "KRT Building, 119/3, Sendamaram",
+          "area_ta": "கே.ஆர்.டி கட்டடம், 119/3, சேர்ந்தமரம்",
+          "district": "tenkasi",
+          "phone": "+91 94886 14010",
+          "verified": true,
+          "map": "Kayal E Sevai Maiyam, Sendamaram 627857",
+          "map_url": "https://share.google/xOcdAhGtVhlq7aEC4",
+          "note": "E-Sevai centre and internet cafe. Mon to Sat 9 AM to 8:30 PM, Sunday closed. WhatsApp on the same number.",
+          "note_ta": "இ-சேவை மையம், இன்டர்நெட் கஃபே. திங்கள் முதல் சனி காலை 9 முதல் இரவு 8:30 வரை, ஞாயிறு விடுமுறை. இதே எண்ணில் வாட்ஸ்அப்."
         }
       ]
     },

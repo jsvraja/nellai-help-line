@@ -20,7 +20,7 @@ foreach ($category['items'] as $i => $item) {
             'addressRegion' => 'Tamil Nadu',
             'addressCountry' => 'IN',
         ],
-        'hasMap' => maps_link($item['map'] ?? $item['name']),
+        'hasMap' => $item['map_url'] ?? maps_link($item['map'] ?? $item['name']),
     ];
     // Only publish numbers that have been checked.
     if (!empty($item['verified']) && real_phone($item['phone'] ?? '')) {
