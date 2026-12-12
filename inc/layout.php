@@ -201,8 +201,8 @@ function listing_card(array $item): void
       <p class="phone"><?= phone_html($item) ?></p>
       <div class="actions">
         <?= number_actions($item) ?>
-<?php if (!empty($item['map'])): ?>
-        <a class="mini-btn" href="<?= e(maps_link($item['map'])) ?>" rel="noopener" target="_blank" aria-label="<?= e(t('open_map')) ?>"><?= icon('route') ?></a>
+<?php if (!empty($item['map_url']) || !empty($item['map'])): ?>
+        <a class="mini-btn" href="<?= e($item['map_url'] ?? maps_link($item['map'])) ?>" rel="noopener" target="_blank" aria-label="<?= e(t('open_map')) ?>"><?= icon('route') ?></a>
 <?php endif; ?>
       </div>
     </div>
