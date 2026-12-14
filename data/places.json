@@ -649,6 +649,43 @@
       "hours": 3
     },
     {
+      "slug": "ramanathi-dam",
+      "district": "tenkasi",
+      "kind": "dam",
+      "name": "Ramanathi Dam",
+      "name_ta": "ராமநதி அணை",
+      "summary": "A quiet dam at the foot of the Western Ghats near Kadayam, with still water that mirrors the hills.",
+      "summary_ta": "கடையம் அருகே மேற்குத் தொடர்ச்சி மலையடிவாரத்தில், மலைகளைப் பிரதிபலிக்கும் அமைதியான நீர்த்தேக்கம் கொண்ட அணை.",
+      "about": "Ramanathi Dam holds back the Ramanathi river where it leaves the Ghats, a few kilometres west of Kadayam. The reservoir sits right under the hills, and on a calm morning the water reflects the slopes and clouds. A road runs along the bund, and the farms and coconut groves of Kadayam spread out below. It is far less crowded than Courtallam, so it pairs well with Thoranamalai on the same day. There are no shops at the dam: carry water and snacks, and stay out of the water.",
+      "about_ta": "மேற்குத் தொடர்ச்சி மலையிலிருந்து இறங்கும் ராமநதியின் குறுக்கே, கடையத்திலிருந்து சில கிலோமீட்டர் மேற்கே இந்த அணை உள்ளது. மலையடிவாரத்திலேயே நீர்த்தேக்கம்; அமைதியான காலை நேரத்தில் மலைச்சரிவுகளும் மேகங்களும் நீரில் பிரதிபலிக்கும். கரை மீது சாலை செல்கிறது; கீழே கடையத்தின் வயல்களும் தென்னந்தோப்புகளும் பரந்து கிடக்கின்றன. குற்றாலத்தை விடக் கூட்டம் மிகக் குறைவு; அதே நாளில் தோரணமலையுடன் சேர்த்துப் பார்க்கலாம். அணை அருகே கடைகள் இல்லை: தண்ணீரும் தின்பண்டங்களும் எடுத்துச் செல்லுங்கள்; நீரில் இறங்க வேண்டாம்.",
+      "best_time": "June to December, when the reservoir is full. Early morning for the reflections.",
+      "best_time_ta": "நீர்த்தேக்கம் நிரம்பியிருக்கும் ஜூன் முதல் டிசம்பர் வரை. பிரதிபலிப்புக் காட்சிக்கு அதிகாலை நேரம்.",
+      "nearest_town": "Kadayam",
+      "nearest_town_ta": "கடையம்",
+      "map": "Ramanathi Dam Kadayam",
+      "map_url": "https://share.google/9tZcAqomgO5Ve04ni",
+      "season": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "cluster": "courtallam",
+      "hours": 2,
+      "images": [
+        {
+          "src": "/assets/img/places/ramanathi-dam.jpg",
+          "alt": "Ramanathi Dam reservoir reflecting the Western Ghats, with the intake tower and bund road",
+          "alt_ta": "மேற்குத் தொடர்ச்சி மலையைப் பிரதிபலிக்கும் ராமநதி அணை நீர்த்தேக்கம், நீர் உள்வாங்கும் கோபுரம் மற்றும் கரைச் சாலை",
+          "width": 640,
+          "height": 480
+        }
+      ]
+    },
+    {
       "slug": "sundarapandiapuram",
       "district": "tenkasi",
       "kind": "scenic",
