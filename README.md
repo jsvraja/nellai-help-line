@@ -41,7 +41,7 @@ Rules for a listing:
 
 `/visit/suggest/` (linked from the Visit Nellai page) lets visitors send a tourist place that is missing: name, district, nearest town, type, why visit, best time, timings and a Google Maps link. It uses the same database, config file and spam protection as the Food Zone (see below), so it turns on once that is set up; until then the page points people to WhatsApp or the contact page.
 
-Nothing a visitor sends appears on the site by itself. Open `/food/admin/` (same sign-in): new places are at the top under "Missing places". Check the place, press **Verified**, open **places.json entry** to copy a ready-made starting entry into `data/places.json`, fill in the rest (Tamil text, `season`, `cluster`, `hours`, photos) and press **Added** once it is live. **Reject** and **Block all from sender** remove spam. The limits for shop suggestions (3 a day per connection, 50 a day, 100 waiting) apply separately to place suggestions.
+Nothing a visitor sends appears on the site by itself. Open `/admin/` (same sign-in): new places are at the top under "Missing places". Check the place, press **Verified**, open **places.json entry** to copy a ready-made starting entry into `data/places.json`, fill in the rest (Tamil text, `season`, `cluster`, `hours`, photos) and press **Added** once it is live. **Reject** and **Block all from sender** remove spam. The limits for shop suggestions (3 a day per connection, 50 a day, 100 waiting) apply separately to place suggestions.
 
 ## Food Zone
 
@@ -66,7 +66,7 @@ Ratings, reviews and "Suggest a kadai" need a MySQL database. Until it is set up
 3. Create a file named `nellai-config.php` there. Copy the contents of `nellai-config.sample.php` from this repo into it and fill in the database name, user, password, a long random `secret` and an `admin_password`.
 4. Open https://nellaihelpline.com/food/. The tables are created automatically on the first visit.
 
-Moderation: open https://nellaihelpline.com/food/admin/, sign in with user `admin` and your `admin_password`. Approve or reject suggested shops (approved ones appear under "Suggested by visitors") and hide bad reviews.
+Moderation: open https://nellaihelpline.com/admin/, sign in with user `admin` and your `admin_password`. Approve or reject suggested shops (approved ones appear under "Suggested by visitors") and hide bad reviews.
 
 Spam protection (nothing is written to the database until every check passes):
 
@@ -75,7 +75,7 @@ Spam protection (nothing is written to the database until every check passes):
 - Per connection: 5 ratings an hour, 15 a day, 3 suggestions a day.
 - Site-wide caps, so even many IP addresses cannot flood the database: 20 ratings per shop an hour, 300 ratings a day, 50,000 ratings in total, 50 suggestions a day and 100 waiting suggestions. When a cap is hit, new posts are refused and a line is written to the PHP error log.
 - No links or phone numbers in text; name 40 and review 400 characters at most.
-- Written reviews wait for approval in `/food/admin/` (`moderate_reviews`). The admin page can hide everything from one sender in one click.
+- Written reviews wait for approval in `/admin/` (`moderate_reviews`). The admin page can hide everything from one sender in one click.
 - Optional free captcha: add Cloudflare Turnstile keys to the config file to turn it on.
 
 All limits can be changed in `nellai-config.php` (see `nellai-config.sample.php`).

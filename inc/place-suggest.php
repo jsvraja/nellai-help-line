@@ -1,5 +1,5 @@
 <?php
-// Visit Nellai: "Suggest a missing place". Visitors send a place; it waits in /food/admin/ until you check it
+// Visit Nellai: "Suggest a missing place". Visitors send a place; it waits in /admin/ until you check it
 // and add it to data/places.json. Uses the same database, config and spam checks as the Food Zone (inc/food.php).
 declare(strict_types=1);
 

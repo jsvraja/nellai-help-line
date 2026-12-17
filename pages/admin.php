@@ -1,4 +1,5 @@
 <?php
+// Site admin at /admin/ (the old /food/admin/ redirects here).
 // Moderation: missing-place suggestions for Visit Nellai, Food Zone shop suggestions and reviews.
 // Sign in with user "admin" and the admin_password from nellai-config.php.
 $cfg = food_config();
@@ -8,7 +9,7 @@ header('X-Robots-Tag: noindex, nofollow');
 header('Cache-Control: no-store');
 if ($pass === '' || $db === null) {
     http_response_code(503);
-    echo 'Food Zone admin is not set up yet. See README: Food Zone ratings.';
+    echo 'Admin is not set up yet. See README: Food Zone ratings.';
     exit;
 }
 $user = (string) ($_SERVER['PHP_AUTH_USER'] ?? '');
@@ -20,7 +21,7 @@ if ($user === '' && stripos($hdr, 'basic ') === 0) {
 }
 if (!hash_equals('admin', $user) || !hash_equals($pass, $given)) {
     usleep(400000);
-    header('WWW-Authenticate: Basic realm="Food Zone admin", charset="UTF-8"');
+    header('WWW-Authenticate: Basic realm="Nellai Help Line admin", charset="UTF-8"');
     http_response_code(401);
     echo 'Sign in required.';
     exit;
@@ -65,7 +66,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
             $db->prepare("UPDATE food_reviews SET status = 'hidden' WHERE ip_hash = ?")->execute([$ip]);
         }
     }
-    header('Location: ' . url('food/admin/'), true, 303);
+    header('Location: ' . url('admin/'), true, 303);
     exit;
 }
 place_suggest_db();
@@ -84,7 +85,7 @@ foreach (food_shops() as $s) {
 $btn = function (int $id, string $act, string $label) use ($token): string {
     return '<form method="post" class="inline"><input type="hidden" name="token" value="' . e($token) . '"><input type="hidden" name="id" value="' . $id . '"><input type="hidden" name="act" value="' . e($act) . '"><button class="btn small ghost" type="submit">' . e($label) . '</button></form>';
 };
-page_start(['title' => 'Nellai Help Line admin', 'description' => 'Moderation', 'path' => 'food/admin/', 'noindex' => true]);
+page_start(['title' => 'Nellai Help Line admin', 'description' => 'Moderation', 'path' => 'admin/', 'noindex' => true]);
 ?>
 <div class="wrap section admin">
   <h1>Nellai Help Line admin</h1>
