@@ -40,6 +40,7 @@ switch (count($parts)) {
             'about' => 'about',
             'privacy' => 'privacy',
             'terms' => 'terms',
+            'admin' => 'admin',
         ];
         $page = $map[$parts[0]] ?? null;
         break;
@@ -55,7 +56,9 @@ switch (count($parts)) {
         } elseif ($parts[0] === 'food' && $parts[1] === 'suggest') {
             $page = 'food-suggest';
         } elseif ($parts[0] === 'food' && $parts[1] === 'admin') {
-            $page = 'food-admin';
+            // Old address of the admin page, now at /admin/ for the whole site.
+            header('Location: /admin/', true, 301);
+            exit;
         } elseif ($parts[0] === 'food' && ($s = find_by_slug(food_shops(), $parts[1]))) {
             $page = 'food-shop';
             $params['shop'] = $s;

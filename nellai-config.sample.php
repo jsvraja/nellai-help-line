@@ -9,10 +9,10 @@ return [
     'db_pass' => 'DATABASE-PASSWORD',
     // Any long random text. Used to sign forms and scramble IP addresses.
     'secret' => 'CHANGE-ME-to-a-long-random-string',
-    // Password for https://nellaihelpline.com/food/admin/ (user name: admin).
+    // Password for https://nellaihelpline.com/admin/ (user name: admin).
     'admin_password' => 'CHANGE-ME',
 
-    // Reviews: 'text' = star-only ratings go live at once, written reviews wait for your approval in /food/admin/ (default).
+    // Reviews: 'text' = star-only ratings go live at once, written reviews wait for your approval in /admin/ (default).
     // 'all' = everything waits for approval. 'none' = everything goes live at once.
     'moderate_reviews' => 'text',
 
