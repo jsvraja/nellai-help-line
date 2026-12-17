@@ -67,7 +67,7 @@ page_start([
 <?php endforeach; ?>
       </ul>
       <div class="now">
-        <div><span class="now-label"><?= icon('clock') ?> <?= e(t('now_in_nellai')) ?></span><strong data-clock>--:--</strong></div>
+        <div><span class="now-label"><?= icon('clock') ?> <?= e(t('now_in_nellai')) ?></span><strong data-clock><?= e((new DateTime('now', new DateTimeZone('Asia/Kolkata')))->format('g:i A')) ?></strong></div>
         <div><span class="now-label"><?= icon('waterfall') ?> <?= e(t('courtallam_status')) ?></span><strong class="<?= $courtallamOn ? 'ok' : 'off' ?>"><?= e($courtallamOn ? t('season_on') : t('season_off')) ?></strong></div>
       </div>
     </aside>
