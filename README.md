@@ -37,6 +37,12 @@ Rules for a listing:
 
 "Did you know?" facts are in `data/places.json` under `facts`. Interface text (menu, headings, buttons) in both languages is in `inc/strings.php`.
 
+## Suggest a missing place (Visit Nellai)
+
+`/visit/suggest/` (linked from the Visit Nellai page) lets visitors send a tourist place that is missing: name, district, nearest town, type, why visit, best time, timings and a Google Maps link. It uses the same database, config file and spam protection as the Food Zone (see below), so it turns on once that is set up; until then the page points people to WhatsApp or the contact page.
+
+Nothing a visitor sends appears on the site by itself. Open `/food/admin/` (same sign-in): new places are at the top under "Missing places". Check the place, press **Verified**, open **places.json entry** to copy a ready-made starting entry into `data/places.json`, fill in the rest (Tamil text, `season`, `cluster`, `hours`, photos) and press **Added** once it is live. **Reject** and **Block all from sender** remove spam. The limits for shop suggestions (3 a day per connection, 50 a day, 100 waiting) apply separately to place suggestions.
+
 ## Food Zone
 
 `/food/` lists famous dishes and food shops, with filters by dish, area and time (open now, early morning, late night, pure veg). Each shop has its own page (`/food/<slug>/`) with ratings and short reviews.

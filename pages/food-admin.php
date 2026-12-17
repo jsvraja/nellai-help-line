@@ -1,5 +1,5 @@
 <?php
-// Food Zone moderation: approve shop suggestions, hide bad reviews.
+// Moderation: missing-place suggestions for Visit Nellai, Food Zone shop suggestions and reviews.
 // Sign in with user "admin" and the admin_password from nellai-config.php.
 $cfg = food_config();
 $pass = (string) ($cfg['admin_password'] ?? '');
@@ -39,6 +39,9 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         'pending' => ['food_suggestions', 'pending'],
         'hide' => ['food_reviews', 'hidden'],
         'show' => ['food_reviews', 'live'],
+        'place_approve' => ['place_suggestions', 'approved'],
+        'place_added' => ['place_suggestions', 'added'],
+        'place_reject' => ['place_suggestions', 'rejected'],
     ];
     if (isset($map[$act]) && $id > 0) {
         [$table, $status] = $map[$act];
@@ -51,11 +54,22 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         if ($ip = $st->fetchColumn()) {
             $db->prepare("UPDATE food_reviews SET status = 'hidden' WHERE ip_hash = ?")->execute([$ip]);
             $db->prepare("UPDATE food_suggestions SET status = 'rejected' WHERE ip_hash = ?")->execute([$ip]);
+            $db->prepare("UPDATE place_suggestions SET status = 'rejected' WHERE ip_hash = ?")->execute([$ip]);
+        }
+    } elseif ($act === 'place_reject_sender' && $id > 0) {
+        $st = $db->prepare('SELECT ip_hash FROM place_suggestions WHERE id = ?');
+        $st->execute([$id]);
+        if ($ip = $st->fetchColumn()) {
+            $db->prepare("UPDATE place_suggestions SET status = 'rejected' WHERE ip_hash = ?")->execute([$ip]);
+            $db->prepare("UPDATE food_suggestions SET status = 'rejected' WHERE ip_hash = ?")->execute([$ip]);
+            $db->prepare("UPDATE food_reviews SET status = 'hidden' WHERE ip_hash = ?")->execute([$ip]);
         }
     }
     header('Location: ' . url('food/admin/'), true, 303);
     exit;
 }
+place_suggest_db();
+$places = $db->query("SELECT * FROM place_suggestions ORDER BY (status = 'pending') DESC, (status = 'approved') DESC, id DESC LIMIT 100")->fetchAll();
 $suggestions = $db->query("SELECT * FROM food_suggestions ORDER BY (status = 'pending') DESC, id DESC LIMIT 100")->fetchAll();
 $reviews = $db->query("SELECT * FROM food_reviews ORDER BY (status = 'pending') DESC, id DESC LIMIT 150")->fetchAll();
 $pendingReviews = (int) $db->query("SELECT COUNT(*) FROM food_reviews WHERE status = 'pending'")->fetchColumn();
@@ -70,11 +84,30 @@ foreach (food_shops() as $s) {
 $btn = function (int $id, string $act, string $label) use ($token): string {
     return '<form method="post" class="inline"><input type="hidden" name="token" value="' . e($token) . '"><input type="hidden" name="id" value="' . $id . '"><input type="hidden" name="act" value="' . e($act) . '"><button class="btn small ghost" type="submit">' . e($label) . '</button></form>';
 };
-page_start(['title' => 'Food Zone admin', 'description' => 'Moderation', 'path' => 'food/admin/', 'noindex' => true]);
+page_start(['title' => 'Nellai Help Line admin', 'description' => 'Moderation', 'path' => 'food/admin/', 'noindex' => true]);
 ?>
 <div class="wrap section admin">
-  <h1>Food Zone admin</h1>
-  <h2>Shop suggestions</h2>
+  <h1>Nellai Help Line admin</h1>
+  <h2>Missing places (Visit Nellai)</h2>
+  <p class="note">Visitors' suggestions from <a href="<?= e(url('visit/suggest/')) ?>">/visit/suggest/</a>. Nothing here is shown on the site. Check the place (visit, call, or ask the sender), then press "Verified". Open "places.json entry", copy it into data/places.json, fill in the missing parts (Tamil text, season, cluster, hours, photos) and press "Added" once it is live.</p>
+  <table class="admin-table">
+    <tr><th>When</th><th>Place</th><th>Where</th><th>About</th><th>Map / contact</th><th>Status</th><th></th></tr>
+<?php foreach ($places as $p): ?>
+    <tr class="st-<?= e($p['status']) ?>">
+      <td><?= e($p['created_at']) ?><br><small><?= e($p['lang']) ?></small></td>
+      <td><strong><?= e($p['name']) ?></strong><br><small><?= e($p['kind']) ?></small></td>
+      <td><?= e($p['town']) ?><br><small><?= e($p['district']) ?></small></td>
+      <td><?= e($p['about']) ?><?php if ($p['best_time'] !== ''): ?><br><em>Best time:</em> <?= e($p['best_time']) ?><?php endif; ?><?php if ($p['timings'] !== ''): ?><br><em>Timings / fee / reach:</em> <?= e($p['timings']) ?><?php endif; ?>
+<?php if (in_array($p['status'], ['pending', 'approved'], true)): ?>
+        <details><summary>places.json entry</summary><pre><?= e(place_suggestion_json($p)) ?></pre></details>
+<?php endif; ?></td>
+      <td><a href="<?= e($p['map_link'] !== '' ? $p['map_link'] : maps_link($p['name'] . ', ' . $p['town'])) ?>" rel="noopener nofollow" target="_blank">Map</a><?php if ($p['contact'] !== ''): ?><br><em><?= e($p['contact']) ?></em><?php endif; ?></td>
+      <td><?= e($p['status']) ?></td>
+      <td><?= $p['status'] === 'pending' ? $btn((int) $p['id'], 'place_approve', 'Verified') : '' ?><?= $p['status'] !== 'added' ? $btn((int) $p['id'], 'place_added', 'Added') : '' ?><?= $p['status'] !== 'rejected' ? $btn((int) $p['id'], 'place_reject', 'Reject') : '' ?><?= $btn((int) $p['id'], 'place_reject_sender', 'Block all from sender') ?></td>
+    </tr>
+<?php endforeach; ?>
+  </table>
+  <h2>Food Zone shop suggestions</h2>
   <p class="note">Approved suggestions appear on the Food Zone page under "Suggested by visitors", marked as not yet checked. To make one a full listing, add it to data/food.json.</p>
   <table class="admin-table">
     <tr><th>When</th><th>Shop</th><th>Area</th><th>Famous for</th><th>Map / note / contact</th><th>Status</th><th></th></tr>

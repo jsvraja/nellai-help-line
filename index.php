@@ -5,6 +5,7 @@ declare(strict_types=1);
 require __DIR__ . '/inc/bootstrap.php';
 require __DIR__ . '/inc/layout.php';
 require __DIR__ . '/inc/food.php';
+require __DIR__ . '/inc/place-suggest.php';
 
 $path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
 $path = trim(rawurldecode($path), '/');
@@ -46,6 +47,8 @@ switch (count($parts)) {
         if ($parts[0] === 'directory' && ($c = find_by_slug(load_json('directory')['categories'], $parts[1]))) {
             $page = 'category';
             $params['category'] = $c;
+        } elseif ($parts[0] === 'visit' && $parts[1] === 'suggest') {
+            $page = 'place-suggest';
         } elseif ($parts[0] === 'visit' && ($p = find_by_slug(load_json('places')['places'], $parts[1]))) {
             $page = 'place';
             $params['place'] = $p;

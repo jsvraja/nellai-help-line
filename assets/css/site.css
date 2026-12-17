@@ -550,8 +550,8 @@ html[lang="ta"] .tea-mini small { text-transform: none; letter-spacing: 0; }
 .rate-form .note { margin: 0; font-size: .85rem; }
 .rate-form .btn { justify-self: start; }
 .field { display: grid; gap: 4px; font-weight: 600; font-size: .92rem; }
-.field input, .field textarea { font: inherit; font-weight: 400; padding: 10px 12px; border-radius: var(--radius-sm); border: 1.5px solid var(--line); background: var(--bg); color: var(--ink); }
-.field input:focus, .field textarea:focus { border-color: var(--green-500); outline: none; }
+.field input, .field textarea, .field select { font: inherit; font-weight: 400; padding: 10px 12px; border-radius: var(--radius-sm); border: 1.5px solid var(--line); background: var(--bg); color: var(--ink); }
+.field input:focus, .field textarea:focus, .field select:focus { border-color: var(--green-500); outline: none; }
 .star-input { border: 0; margin: 0; padding: 0; }
 .star-input legend { font-weight: 600; font-size: .92rem; margin-bottom: 2px; padding: 0; }
 .star-row { display: inline-flex; flex-direction: row-reverse; gap: 2px; }
@@ -575,6 +575,8 @@ html[lang="ta"] .tea-mini small { text-transform: none; letter-spacing: 0; }
 .admin-table th, .admin-table td { border-bottom: 1px solid var(--line); padding: 8px; text-align: left; vertical-align: top; }
 .admin-table tr.st-pending { background: var(--saffron-soft); }
 .admin-table tr.st-hidden, .admin-table tr.st-rejected { opacity: .55; }
+.admin-table pre { white-space: pre-wrap; font-size: .8rem; background: var(--bg); padding: 8px; border-radius: var(--radius-sm); max-width: 420px; }
+.admin-table tr.st-added { opacity: .7; }
 .admin form.inline { display: inline; }
 @media (max-width: 760px) {
   .food-teaser { grid-template-columns: 1fr; }

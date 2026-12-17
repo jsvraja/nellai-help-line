@@ -19,7 +19,10 @@ page_start(['title' => t('visit_title'), 'description' => t('visit_desc'), 'path
     <span class="eyebrow on-dark"><?= icon('map') ?> <?= e(t('nav_visit')) ?></span>
     <h1><?= e(t('visit_title')) ?></h1>
     <p class="lead"><?= e(t('visit_lead')) ?></p>
-    <a class="btn" href="#planner"><?= icon('route') ?> <?= e(t('planner_title')) ?></a>
+    <div class="hero-actions">
+      <a class="btn" href="#planner"><?= icon('route') ?> <?= e(t('planner_title')) ?></a>
+      <a class="btn ghost on-dark" href="<?= e(url('visit/suggest/')) ?>"><?= icon('plus') ?> <?= e(t('ps_cta')) ?></a>
+    </div>
   </div>
 </section>
 <div class="wrap section">
@@ -49,4 +52,7 @@ page_start(['title' => t('visit_title'), 'description' => t('visit_desc'), 'path
 <div class="wrap section">
 <?php trip_planner(); ?>
 </div>
+<section class="wrap section">
+<?php place_suggest_card(); ?>
+</section>
 <?php page_end();
