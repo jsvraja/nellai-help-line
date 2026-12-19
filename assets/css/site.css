@@ -591,16 +591,37 @@ html[lang="ta"] .tea-mini small { text-transform: none; letter-spacing: 0; }
 [data-theme="dark"] .kind.new { background: #ff5a52; color: #1b0503; }
 .listing h3 .kind.new { vertical-align: middle; margin-left: 4px; }
 .listing:target { outline: 3px solid var(--saffron); outline-offset: 2px; }
-.new-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
-.new-col { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); }
-.new-col h3 { margin: 0 0 10px; font-size: 1.05rem; }
-.new-col h3 a { display: inline-flex; align-items: center; gap: 8px; color: var(--green-700); text-decoration: none; }
-[data-theme="dark"] .new-col h3 a { color: #9ff0cf; }
-.new-col ul { list-style: none; margin: 0; padding: 0; }
-.new-col li + li { border-top: 1px solid var(--line); }
-.new-col li a { display: grid; grid-template-columns: auto 1fr auto; grid-template-areas: "badge name date" "badge sub sub"; column-gap: 10px; align-items: center; padding: 10px 0; color: inherit; text-decoration: none; }
-.new-col li a:hover strong { text-decoration: underline; }
-.new-col .kind.new { grid-area: badge; align-self: start; margin-top: 2px; }
-.new-col strong { grid-area: name; }
-.new-col .sub { grid-area: sub; color: var(--muted); font-size: .88rem; }
-.new-col time { grid-area: date; color: var(--muted); font-size: .8rem; white-space: nowrap; }
+.new-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+.new-tile a { position: relative; display: flex; flex-direction: column; height: 100%; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); color: inherit; text-decoration: none; transition: transform .25s var(--ease), box-shadow .25s; }
+.new-tile a:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+.new-art { position: relative; display: grid; place-items: center; height: 96px; color: #fff; overflow: hidden; }
+.new-art .ic { filter: drop-shadow(0 6px 12px rgba(0,0,0,.25)); }
+.new-art.na-dir { background: linear-gradient(135deg, var(--green-500), var(--green-800)); }
+.new-art.t-water { background: linear-gradient(135deg, #1aa6b7, #0b5d73); }
+.new-art.t-saffron { background: linear-gradient(135deg, #f59e0b, #c2410c); }
+.new-art.t-forest { background: linear-gradient(135deg, #4caf50, #1b5e20); }
+.new-art.t-sweet { background: linear-gradient(135deg, #f97362, #b4231a); }
+.new-art.t-chai { background: linear-gradient(135deg, #d98a3d, #6b3410); }
+.new-art.food-art { height: 96px; }
+.new-art.has-photo { background: var(--surface-2); }
+.new-art.has-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.new-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.new-tile { min-width: 0; }
+.new-body strong, .new-body .sub { overflow-wrap: anywhere; }
+.new-body { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px 14px; flex: 1; }
+.new-type { font-size: .72rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--green-700); }
+[data-theme="dark"] .new-type { color: #9ff0cf; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .new-type { color: #9ff0cf; } }
+html[lang="ta"] .new-type { text-transform: none; letter-spacing: 0; }
+.new-body strong { font-size: 1rem; line-height: 1.3; }
+.new-body .sub { color: var(--muted); font-size: .86rem; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.new-body time { margin-top: auto; padding-top: 6px; display: inline-flex; align-items: center; gap: 4px; color: var(--muted); font-size: .78rem; }
+.new-body time .ic { width: 14px; height: 14px; }
+@media (max-width: 560px) {
+  .new-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .new-art { height: 76px; }
+  .new-art.food-art { height: 76px; }
+  .new-body { padding: 10px 12px 12px; }
+  .new-body strong { font-size: .92rem; }
+  .new-body .sub { font-size: .8rem; }
+}

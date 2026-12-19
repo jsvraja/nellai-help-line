@@ -263,3 +263,10 @@ function recent_additions(int $limit = 4): array
         'food' => $newest(load_json('food')['shops'], fn($x) => $x),
     ];
 }
+
+/** Cache-busting version for a file under assets/: changes whenever the file changes, so browsers fetch the new copy. */
+function asset_version(string $file): string
+{
+    $path = ROOT . '/assets/' . $file;
+    return is_file($path) ? substr(md5_file($path), 0, 8) : '1';
+}
