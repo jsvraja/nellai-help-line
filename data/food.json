@@ -662,6 +662,7 @@
     },
     {
       "slug": "varnams-vannarpettai",
+      "added": "2026-12-19",
       "area": "vannarpettai",
       "dishes": [
         "tiffin",
@@ -687,6 +688,7 @@
     },
     {
       "slug": "sri-lakshmi-gayathri",
+      "added": "2026-12-19",
       "area": "vannarpettai",
       "dishes": [
         "tiffin"
@@ -711,6 +713,7 @@
     },
     {
       "slug": "naadody-restaurant",
+      "added": "2026-12-19",
       "area": "vannarpettai",
       "dishes": [
         "biryani"
@@ -734,6 +737,7 @@
     },
     {
       "slug": "buhari-hotel-tirunelveli",
+      "added": "2026-12-19",
       "area": "vannarpettai",
       "dishes": [
         "biryani"

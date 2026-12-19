@@ -14,6 +14,7 @@ $quickLabels = lang() === 'ta'
     ? ['மருத்துவமனை', 'இரத்த வங்கி', 'பேருந்து', 'ஆட்சியர்', 'குற்றாலம்', 'அல்வா']
     : ['Hospital', 'Blood bank', 'Bus stand', 'Collector', 'Courtallam', 'Halwa'];
 $quick = array_combine($quickLabels, $quickLinks);
+$recent = recent_additions();
 $org = [
     '@context' => 'https://schema.org',
     '@type' => 'Organization',
@@ -80,6 +81,56 @@ page_start([
   <div><strong data-count="2">2</strong><span><?= e(t('stat_districts')) ?></span></div>
   <div><strong data-count="2">2</strong><span><?= e(t('stat_langs')) ?></span></div>
 </section>
+
+<?php if (array_filter($recent)): ?>
+<section class="wrap section whats-new">
+  <div class="section-head reveal">
+    <span class="eyebrow"><?= icon('sparkle') ?> <?= e(t('whatsnew_eyebrow')) ?></span>
+    <h2><?= e(t('whatsnew_title')) ?></h2>
+    <p><?= e(sprintf(t('whatsnew_lead'), new_days())) ?></p>
+  </div>
+  <div class="new-cols">
+<?php
+$cols = [
+    'directory' => ['hospitals', 'nav_directory', 'directory/', array_map(fn($x) => [
+        'name' => tr($x[0], 'name'),
+        'sub' => tr($x[1], 'name') . (tr($x[0], 'area') !== '' ? ' · ' . tr($x[0], 'area') : ''),
+        'href' => url('directory/' . $x[1]['slug'] . '/') . '#' . listing_anchor($x[0]),
+        'added' => $x[0]['added'],
+    ], $recent['directory'])],
+    'visit' => ['map', 'nav_visit', 'visit/', array_map(fn($p) => [
+        'name' => tr($p, 'name'),
+        'sub' => t('kind_' . $p['kind']) . ' · ' . tr($p, 'nearest_town'),
+        'href' => url('visit/' . $p['slug'] . '/'),
+        'added' => $p['added'],
+    ], $recent['visit'])],
+    'food' => ['food', 'nav_food', 'food/', array_map(fn($s) => [
+        'name' => tr($s, 'name'),
+        'sub' => tr($s, 'known_for'),
+        'href' => url('food/' . $s['slug'] . '/'),
+        'added' => $s['added'],
+    ], $recent['food'])],
+];
+foreach ($cols as $key => [$ic, $label, $all, $rows]):
+    if (!$rows) { continue; }
+?>
+    <div class="new-col reveal">
+      <h3><a href="<?= e(url($all)) ?>"><?= icon($ic) ?> <?= e(t($label)) ?></a></h3>
+      <ul>
+<?php foreach ($rows as $r): $d = added_date($r); ?>
+        <li><a href="<?= e($r['href']) ?>">
+          <span class="kind new"><?= e(t('new_badge')) ?></span>
+          <strong><?= e($r['name']) ?></strong>
+          <span class="sub"><?= e($r['sub']) ?></span>
+          <time datetime="<?= e($r['added']) ?>"><?= (int) $d->format('j') ?> <?= e(month_names()[(int) $d->format('n')]) ?></time>
+        </a></li>
+<?php endforeach; ?>
+      </ul>
+    </div>
+<?php endforeach; ?>
+  </div>
+</section>
+<?php endif; ?>
 
 <section class="wrap section">
   <div class="section-head reveal">

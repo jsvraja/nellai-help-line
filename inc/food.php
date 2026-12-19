@@ -563,6 +563,7 @@ function food_card(array $shop): void
 <?php endif; ?>
       <span class="food-body">
         <span class="chips">
+          <?= new_badge($shop) ?>
 <?php if ($featured): ?>
           <span class="kind hot"><?= icon('sparkle') ?> <?= e(t('food_featured')) ?></span>
 <?php endif; ?>

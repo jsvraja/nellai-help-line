@@ -585,3 +585,22 @@ html[lang="ta"] .tea-mini small { text-transform: none; letter-spacing: 0; }
   .dish-card .blurb { display: none; }
   .feature-logo { width: 72px; }
 }
+
+/* "New" badge and the home page "New on Nellai Help Line" section */
+.kind.new { background: var(--red); color: #fff; }
+[data-theme="dark"] .kind.new { background: #ff5a52; color: #1b0503; }
+.listing h3 .kind.new { vertical-align: middle; margin-left: 4px; }
+.listing:target { outline: 3px solid var(--saffron); outline-offset: 2px; }
+.new-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+.new-col { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); }
+.new-col h3 { margin: 0 0 10px; font-size: 1.05rem; }
+.new-col h3 a { display: inline-flex; align-items: center; gap: 8px; color: var(--green-700); text-decoration: none; }
+[data-theme="dark"] .new-col h3 a { color: #9ff0cf; }
+.new-col ul { list-style: none; margin: 0; padding: 0; }
+.new-col li + li { border-top: 1px solid var(--line); }
+.new-col li a { display: grid; grid-template-columns: auto 1fr auto; grid-template-areas: "badge name date" "badge sub sub"; column-gap: 10px; align-items: center; padding: 10px 0; color: inherit; text-decoration: none; }
+.new-col li a:hover strong { text-decoration: underline; }
+.new-col .kind.new { grid-area: badge; align-self: start; margin-top: 2px; }
+.new-col strong { grid-area: name; }
+.new-col .sub { grid-area: sub; color: var(--muted); font-size: .88rem; }
+.new-col time { grid-area: date; color: var(--muted); font-size: .8rem; white-space: nowrap; }
