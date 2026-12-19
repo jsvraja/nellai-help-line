@@ -189,8 +189,8 @@ function listing_card(array $item): void
 {
     $area = tr($item, 'area');
     ?>
-  <li class="listing reveal" data-text="<?= e(mb_strtolower($item['name'] . ' ' . ($item['name_ta'] ?? '') . ' ' . ($item['area'] ?? '') . ' ' . ($item['area_ta'] ?? ''))) ?>">
-    <h3><?= e(tr($item, 'name')) ?></h3>
+  <li class="listing reveal<?= is_new($item) ? ' is-new' : '' ?>" id="<?= e(listing_anchor($item)) ?>" data-text=""<?= e(mb_strtolower($item['name'] . ' ' . ($item['name_ta'] ?? '') . ' ' . ($item['area'] ?? '') . ' ' . ($item['area_ta'] ?? ''))) ?>">
+    <h3><?= e(tr($item, 'name')) ?> <?= new_badge($item) ?></h3>
 <?php if ($area !== ''): ?>
     <p class="area"><?= icon('map') ?> <?= e($area) ?></p>
 <?php endif; ?>
@@ -225,6 +225,7 @@ function place_card(array $place, string $extra = ''): void
 <?php endif; ?>
       <span class="place-body">
         <span class="chips">
+          <?= new_badge($place) ?>
           <span class="kind"><?= e(t('kind_' . $place['kind'])) ?></span>
 <?php if (!empty($place['own'])): ?>
           <span class="kind own"><?= icon('sparkle') ?> <?= e(t('own_badge')) ?></span>

@@ -358,6 +358,7 @@
     },
     {
       "slug": "sorimuthu-ayyanar-temple",
+      "added": "2026-12-19",
       "district": "tirunelveli",
       "kind": "temple",
       "name": "Sorimuthu Ayyanar Temple",
@@ -400,6 +401,7 @@
     },
     {
       "slug": "vanamamalai-perumal-temple",
+      "added": "2026-12-19",
       "district": "tirunelveli",
       "kind": "temple",
       "name": "Vanamamalai Perumal Temple, Nanguneri",
@@ -434,6 +436,7 @@
     },
     {
       "slug": "holy-trinity-cathedral",
+      "added": "2026-12-19",
       "district": "tirunelveli",
       "kind": "heritage",
       "name": "Holy Trinity Cathedral, Palayamkottai",
@@ -731,6 +734,7 @@
     },
     {
       "slug": "thoranamalai",
+      "added": "2026-12-09",
       "district": "tenkasi",
       "kind": "temple",
       "name": "Thoranamalai Murugan Temple",
@@ -763,6 +767,7 @@
     },
     {
       "slug": "ramanathi-dam",
+      "added": "2026-12-14",
       "district": "tenkasi",
       "kind": "dam",
       "name": "Ramanathi Dam",
@@ -800,6 +805,7 @@
     },
     {
       "slug": "sundarapandiapuram",
+      "added": "2026-12-09",
       "district": "tenkasi",
       "kind": "scenic",
       "icon": "sun",
@@ -833,6 +839,7 @@
     },
     {
       "slug": "anniyan-parai",
+      "added": "2026-12-09",
       "district": "tenkasi",
       "kind": "scenic",
       "name": "Anniyan Parai View Point",
@@ -874,6 +881,7 @@
     },
     {
       "slug": "kutralanathar-temple",
+      "added": "2026-12-19",
       "district": "tenkasi",
       "kind": "temple",
       "name": "Kutralanathar Temple and Chitra Sabha",
@@ -919,6 +927,7 @@
     },
     {
       "slug": "adavinainar-dam",
+      "added": "2026-12-19",
       "district": "tenkasi",
       "kind": "dam",
       "name": "Adavinainar Dam",
@@ -948,6 +957,7 @@
     },
     {
       "slug": "gadananathi-dam-sivasailam",
+      "added": "2026-12-19",
       "district": "tenkasi",
       "kind": "dam",
       "name": "Gadananathi Dam and Sivasailam",

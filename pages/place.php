@@ -82,6 +82,7 @@ $faq = $place['faq'] ?? [];
   <div class="wrap">
     <p class="crumbs"><a href="<?= e(url('visit/')) ?>"><?= e(t('nav_visit')) ?></a> / <a href="<?= e(url('visit/#' . $place['district'])) ?>"><?= e(t('district_' . $place['district'])) ?></a></p>
     <span class="chips">
+      <?= new_badge($place) ?>
       <span class="kind on-dark"><?= icon(place_icon($place)) ?> <?= e(t('kind_' . $place['kind'])) ?></span>
 <?php if (!empty($place['own'])): ?>
       <span class="kind hot"><?= icon('sparkle') ?> <?= e(t('own_badge')) ?></span>

@@ -78,6 +78,7 @@ $same = array_slice($same, 0, 3);
   <div class="wrap">
     <p class="crumbs"><a href="<?= e(url('food/')) ?>"><?= e(t('nav_food')) ?></a> / <?= e($areaName) ?></p>
     <span class="chips">
+      <?= new_badge($shop) ?>
 <?php if ($featured): ?>
       <span class="kind hot"><?= icon('sparkle') ?> <?= e(t('food_featured')) ?></span>
 <?php endif; ?>

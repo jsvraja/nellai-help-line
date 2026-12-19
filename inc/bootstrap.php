@@ -201,3 +201,65 @@ function kind_theme(string $kind): string
         default => 'water',
     };
 }
+
+/** Days a listing keeps its "New" badge after its "added" date. Change with "new_days" in data/site.json. */
+function new_days(): int
+{
+    return (int) (site()['new_days'] ?? 30);
+}
+
+/** A listing's "added" date (YYYY-MM-DD), or null when it has none or it is not a valid date. */
+function added_date(array $item): ?DateTimeImmutable
+{
+    $added = (string) ($item['added'] ?? '');
+    $tz = new DateTimeZone('Asia/Kolkata');
+    $date = DateTimeImmutable::createFromFormat('!Y-m-d', $added, $tz);
+    return $date && $date->format('Y-m-d') === $added ? $date : null;
+}
+
+/** True when a listing was added in the last new_days() days (India time). */
+function is_new(array $item): bool
+{
+    $date = added_date($item);
+    if ($date === null) {
+        return false;
+    }
+    $today = new DateTimeImmutable('today', new DateTimeZone('Asia/Kolkata'));
+    return $date <= $today && $date->diff($today)->days < new_days();
+}
+
+/** "New" chip for a recently added listing, or '' for older ones. */
+function new_badge(array $item): string
+{
+    return is_new($item) ? '<span class="kind new">' . e(t('new_badge')) . '</span>' : '';
+}
+
+/** Anchor id for a directory listing, so links can jump to it on its category page. */
+function listing_anchor(array $item): string
+{
+    return 'l-' . substr(md5((string) ($item['name'] ?? '')), 0, 8);
+}
+
+/**
+ * Recently added listings for the home page, newest first, at most $limit of each:
+ * ['directory' => [[item, category], ...], 'visit' => [place, ...], 'food' => [shop, ...]].
+ */
+function recent_additions(int $limit = 4): array
+{
+    $newest = function (array $list, callable $item) use ($limit): array {
+        $list = array_values(array_filter($list, fn($x) => is_new($item($x))));
+        usort($list, fn($a, $b) => strcmp((string) $item($b)['added'], (string) $item($a)['added']));
+        return array_slice($list, 0, $limit);
+    };
+    $dir = [];
+    foreach (load_json('directory')['categories'] as $c) {
+        foreach ($c['items'] as $i) {
+            $dir[] = [$i, $c];
+        }
+    }
+    return [
+        'directory' => $newest($dir, fn($x) => $x[0]),
+        'visit' => $newest(load_json('places')['places'], fn($x) => $x),
+        'food' => $newest(load_json('food')['shops'], fn($x) => $x),
+    ];
+}
