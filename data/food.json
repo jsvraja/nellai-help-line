@@ -659,6 +659,102 @@
       ],
       "verified": false,
       "district": "tenkasi"
+    },
+    {
+      "slug": "varnams-vannarpettai",
+      "area": "vannarpettai",
+      "dishes": [
+        "tiffin",
+        "meals"
+      ],
+      "veg": "veg",
+      "type": "Restaurant",
+      "name": "Varnams",
+      "name_ta": "வர்ணம்ஸ்",
+      "known_for": "Dosa, vada and idli",
+      "known_for_ta": "தோசை, வடை, இட்லி",
+      "about": "A busy pure-veg family restaurant in Vannarpettai, popular for breakfast: dosa, vada and idli, with South Indian meals at lunch.",
+      "about_ta": "வண்ணார்பேட்டையில் கூட்டம் நிறைந்த சைவக் குடும்ப உணவகம். காலை டிபனுக்குப் பிரபலம்: தோசை, வடை, இட்லி; மதியம் சாப்பாடு.",
+      "address": "Anna Salai, behind BSNL office, Vannarpettai, Tirunelveli",
+      "address_ta": "அண்ணா சாலை, பிஎஸ்என்எல் அலுவலகம் பின்புறம், வண்ணார்பேட்டை, திருநெல்வேலி",
+      "map": "Varnams Restaurant, Vannarpettai, Tirunelveli",
+      "phone": "+91 96551 55551",
+      "sources": [
+        "https://wanderlog.com/list/geoCategory/198094/where-to-eat-the-best-restaurants-in-tirunelveli"
+      ],
+      "verified": false,
+      "district": "tirunelveli"
+    },
+    {
+      "slug": "sri-lakshmi-gayathri",
+      "area": "vannarpettai",
+      "dishes": [
+        "tiffin"
+      ],
+      "veg": "veg",
+      "type": "Restaurant",
+      "name": "Sri Lakshmi Gayathri (HLG)",
+      "name_ta": "ஸ்ரீ லட்சுமி காயத்ரி (HLG)",
+      "known_for": "South Indian breakfast",
+      "known_for_ta": "தென்னிந்தியக் காலை டிபன்",
+      "about": "Pure-veg restaurant from HLG Catering in Vannarpettai, with South and North Indian dishes and a good breakfast spread.",
+      "about_ta": "வண்ணார்பேட்டையில் HLG கேட்டரிங்கின் சைவ உணவகம்; தென்னிந்திய, வட இந்திய உணவுகள், நல்ல காலை டிபன்.",
+      "address": "Vannarpettai, Tirunelveli",
+      "address_ta": "வண்ணார்பேட்டை, திருநெல்வேலி",
+      "map": "Sri Lakshmi Gayathri HLG, Vannarpettai, Tirunelveli",
+      "phone": "+91 98421 26428",
+      "sources": [
+        "https://wanderlog.com/list/geoCategory/198094/where-to-eat-the-best-restaurants-in-tirunelveli"
+      ],
+      "verified": false,
+      "district": "tirunelveli"
+    },
+    {
+      "slug": "naadody-restaurant",
+      "area": "vannarpettai",
+      "dishes": [
+        "biryani"
+      ],
+      "veg": "both",
+      "type": "Restaurant",
+      "name": "Naadody Restaurant",
+      "name_ta": "நாடோடி உணவகம்",
+      "known_for": "Biryani and seafood",
+      "known_for_ta": "பிரியாணி, கடல் உணவு",
+      "about": "A sit-down restaurant at the Regency hotel on Trivandrum Road, with South Indian, North Indian and Chinese dishes. Well rated for its biryani and seafood.",
+      "about_ta": "திருவனந்தபுரம் சாலையில் ரீஜென்சி ஹோட்டலில் உள்ள உணவகம்; தென்னிந்திய, வட இந்திய, சைனீஸ் உணவுகள். பிரியாணி, கடல் உணவுக்கு நல்ல பெயர்.",
+      "address": "Regency Tirunelveli, Trivandrum Road, Vannarpettai, Tirunelveli",
+      "address_ta": "ரீஜென்சி திருநெல்வேலி, திருவனந்தபுரம் சாலை, வண்ணார்பேட்டை, திருநெல்வேலி",
+      "map": "Naadody Restaurant, Regency, Vannarpettai, Tirunelveli",
+      "sources": [
+        "https://wanderlog.com/list/geoCategory/198094/where-to-eat-the-best-restaurants-in-tirunelveli"
+      ],
+      "verified": false,
+      "district": "tirunelveli"
+    },
+    {
+      "slug": "buhari-hotel-tirunelveli",
+      "area": "vannarpettai",
+      "dishes": [
+        "biryani"
+      ],
+      "veg": "nonveg",
+      "type": "Restaurant",
+      "name": "Buhari Hotel",
+      "name_ta": "புஹாரி ஹோட்டல்",
+      "known_for": "Chicken biryani and butter naan",
+      "known_for_ta": "சிக்கன் பிரியாணி, பட்டர் நான்",
+      "about": "Family non-veg restaurant on Trivandrum High Road, known for chicken biryani and butter naan.",
+      "about_ta": "திருவனந்தபுரம் சாலையில் உள்ள குடும்ப அசைவ உணவகம்; சிக்கன் பிரியாணி, பட்டர் நானுக்குப் பெயர் பெற்றது.",
+      "address": "8 Trivandrum High Road, Kailash Nagar, Vannarpettai, Tirunelveli",
+      "address_ta": "8, திருவனந்தபுரம் சாலை, கைலாஷ் நகர், வண்ணார்பேட்டை, திருநெல்வேலி",
+      "map": "Buhari Hotel, Trivandrum Road, Vannarpettai, Tirunelveli",
+      "phone": "+91 98421 89366",
+      "sources": [
+        "https://wanderlog.com/list/geoCategory/198094/where-to-eat-the-best-restaurants-in-tirunelveli"
+      ],
+      "verified": false,
+      "district": "tirunelveli"
     }
   ]
 }
