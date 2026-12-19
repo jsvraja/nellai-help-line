@@ -89,46 +89,56 @@ page_start([
     <h2><?= e(t('whatsnew_title')) ?></h2>
     <p><?= e(sprintf(t('whatsnew_lead'), new_days())) ?></p>
   </div>
-  <div class="new-cols">
+  <ul class="new-grid">
 <?php
-$cols = [
-    'directory' => ['hospitals', 'nav_directory', 'directory/', array_map(fn($x) => [
-        'name' => tr($x[0], 'name'),
-        'sub' => tr($x[1], 'name') . (tr($x[0], 'area') !== '' ? ' · ' . tr($x[0], 'area') : ''),
-        'href' => url('directory/' . $x[1]['slug'] . '/') . '#' . listing_anchor($x[0]),
-        'added' => $x[0]['added'],
-    ], $recent['directory'])],
-    'visit' => ['map', 'nav_visit', 'visit/', array_map(fn($p) => [
-        'name' => tr($p, 'name'),
-        'sub' => t('kind_' . $p['kind']) . ' · ' . tr($p, 'nearest_town'),
-        'href' => url('visit/' . $p['slug'] . '/'),
-        'added' => $p['added'],
-    ], $recent['visit'])],
-    'food' => ['food', 'nav_food', 'food/', array_map(fn($s) => [
-        'name' => tr($s, 'name'),
-        'sub' => tr($s, 'known_for'),
-        'href' => url('food/' . $s['slug'] . '/'),
-        'added' => $s['added'],
-    ], $recent['food'])],
-];
-foreach ($cols as $key => [$ic, $label, $all, $rows]):
-    if (!$rows) { continue; }
-?>
-    <div class="new-col reveal">
-      <h3><a href="<?= e(url($all)) ?>"><?= icon($ic) ?> <?= e(t($label)) ?></a></h3>
-      <ul>
-<?php foreach ($rows as $r): $d = added_date($r); ?>
-        <li><a href="<?= e($r['href']) ?>">
-          <span class="kind new"><?= e(t('new_badge')) ?></span>
-          <strong><?= e($r['name']) ?></strong>
-          <span class="sub"><?= e($r['sub']) ?></span>
-          <time datetime="<?= e($r['added']) ?>"><?= (int) $d->format('j') ?> <?= e(month_names()[(int) $d->format('n')]) ?></time>
-        </a></li>
+$tiles = [];
+foreach ($recent['directory'] as [$item, $cat]) {
+    $tiles[] = [
+        'type' => 'nav_directory', 'art' => 'na-dir', 'icon' => $cat['slug'], 'photo' => null,
+        'name' => tr($item, 'name'),
+        'sub' => tr($cat, 'name') . (tr($item, 'area') !== '' ? ' · ' . tr($item, 'area') : ''),
+        'href' => url('directory/' . $cat['slug'] . '/') . '#' . listing_anchor($item),
+        'added' => $item['added'],
+    ];
+}
+foreach ($recent['visit'] as $pl) {
+    $tiles[] = [
+        'type' => 'nav_visit', 'art' => 't-' . place_theme($pl), 'icon' => place_icon($pl), 'photo' => $pl['images'][0] ?? null,
+        'name' => tr($pl, 'name'),
+        'sub' => t('kind_' . $pl['kind']) . ' · ' . tr($pl, 'nearest_town'),
+        'href' => url('visit/' . $pl['slug'] . '/'),
+        'added' => $pl['added'],
+    ];
+}
+foreach ($recent['food'] as $sh) {
+    $dish = food_dish($sh['dishes'][0]);
+    $tiles[] = [
+        'type' => 'nav_food', 'art' => 'food-art d-' . ($dish['key'] ?? 'meals'), 'icon' => $dish['icon'] ?? 'food', 'photo' => $sh['images'][0] ?? null,
+        'name' => tr($sh, 'name'),
+        'sub' => tr($sh, 'known_for'),
+        'href' => url('food/' . $sh['slug'] . '/'),
+        'added' => $sh['added'],
+    ];
+}
+usort($tiles, fn($a, $b) => strcmp($b['added'], $a['added']));
+foreach ($tiles as $tile): $d = added_date($tile); ?>
+    <li class="new-tile reveal">
+      <a href="<?= e($tile['href']) ?>">
+<?php if ($tile['photo']): ?>
+        <span class="new-art has-photo" aria-hidden="true"><img src="<?= e($tile['photo']['src']) ?>" alt="" width="<?= (int) $tile['photo']['width'] ?>" height="<?= (int) $tile['photo']['height'] ?>" loading="lazy" decoding="async"></span>
+<?php else: ?>
+        <span class="new-art <?= e($tile['art']) ?>" aria-hidden="true"><?= icon($tile['icon'], 'ic big') ?></span>
+<?php endif; ?>
+        <span class="new-body">
+          <span class="new-top"><span class="kind new"><?= e(t('new_badge')) ?></span> <span class="new-type"><?= e(t($tile['type'])) ?></span></span>
+          <strong><?= e($tile['name']) ?></strong>
+          <span class="sub"><?= e($tile['sub']) ?></span>
+          <time datetime="<?= e($tile['added']) ?>"><?= icon('clock') ?> <?= (int) $d->format('j') ?> <?= e(month_names()[(int) $d->format('n')]) ?></time>
+        </span>
+      </a>
+    </li>
 <?php endforeach; ?>
-      </ul>
-    </div>
-<?php endforeach; ?>
-  </div>
+  </ul>
 </section>
 <?php endif; ?>
 
