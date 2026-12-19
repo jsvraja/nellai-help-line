@@ -19,6 +19,22 @@
     toastEl._t = setTimeout(function () { toastEl.classList.remove('show'); }, 1800);
   }
 
+  /* Keep links to a spot on the page (#...) from landing under the sticky header, whose height changes on phones and in Tamil */
+  var header = document.querySelector('.site-header');
+  function fitScrollPadding() {
+    if (!header) { return; }
+    doc.style.scrollPaddingTop = (header.offsetHeight + 16) + 'px';
+  }
+  fitScrollPadding();
+  if (header && window.ResizeObserver) { new ResizeObserver(fitScrollPadding).observe(header); }
+  else { window.addEventListener('resize', fitScrollPadding); }
+  /* Fonts can make the header taller after the browser has already jumped, so jump again once the page has loaded */
+  window.addEventListener('load', function () {
+    fitScrollPadding();
+    var hashTarget = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (hashTarget) { hashTarget.scrollIntoView({ block: 'start' }); }
+  });
+
   /* Light / dark toggle */
   $all('.theme-toggle').forEach(function (btn) {
     btn.addEventListener('click', function () {
