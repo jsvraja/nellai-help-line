@@ -390,6 +390,16 @@
       ],
       "cluster": "papanasam-hills",
       "hours": 3,
+      "images": [
+        {
+          "src": "/assets/img/places/sorimuthu-ayyanar-temple.jpg",
+          "alt": "Sorimuthu Ayyanar Temple on the rocks by the Thamirabarani, with forested hills behind",
+          "alt_ta": "காட்டு மலைகளின் அடிவாரத்தில் தாமிரபரணிக் கரைப் பாறைகள் மீது சொரிமுத்து அய்யனார் கோயில்",
+          "width": 495,
+          "height": 620,
+          "credit": "Vasanth_photography_97"
+        }
+      ],
       "faq": [
         {
           "q": "Can I bathe in the river at the temple?",
