@@ -45,7 +45,7 @@
       "title_ta": "மோசடி மற்றும் மின்சாரம்",
       "items": [
         {"name": "Cyber crime and online fraud", "name_ta": "சைபர் குற்றம் மற்றும் ஆன்லைன் மோசடி", "phone": "1930", "verified": true},
-        {"name": "Electricity complaints (Minnagam)", "name_ta": "மின்சாரப் புகார் (மின்னகம்)", "phone": "94987 94987", "verified": false}
+        {"name": "Electricity complaints (Minnagam)", "name_ta": "மின்சாரப் புகார் (மின்னகம்)", "phone": "94987 94987", "verified": true}
       ]
     }
   ]

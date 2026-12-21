@@ -102,8 +102,8 @@
           "area": "Tenkasi",
           "area_ta": "தென்காசி",
           "district": "tenkasi",
-          "phone": "+91 00000 00000",
-          "verified": false,
+          "phone": "+91 4633 290547",
+          "verified": true,
           "map": "Collectorate Tenkasi"
         },
         {
@@ -254,7 +254,7 @@
           "area": "Tirunelveli",
           "area_ta": "திருநெல்வேலி",
           "district": "tirunelveli",
-          "phone": "+91 00000 00000",
+          "phone": "+91 462 2531981",
           "verified": false,
           "map": "TNEB office Tirunelveli",
           "note": "Statewide complaints: Minnagam 94987 94987",
