@@ -26,8 +26,8 @@
       "title_ta": "மருத்துவம்",
       "items": [
         {"name": "Health advice helpline (Tamil Nadu)", "name_ta": "மருத்துவ ஆலோசனை உதவி எண் (தமிழ்நாடு)", "phone": "104", "verified": true},
-        {"name": "Tirunelveli Medical College Hospital casualty", "name_ta": "திருநெல்வேலி மருத்துவக் கல்லூரி மருத்துவமனை அவசர சிகிச்சை", "phone": "+91 00000 00000", "verified": false},
-        {"name": "Tenkasi Government Hospital casualty", "name_ta": "தென்காசி அரசு மருத்துவமனை அவசர சிகிச்சை", "phone": "+91 00000 00000", "verified": false}
+        {"name": "Tirunelveli Medical College Hospital (main line)", "name_ta": "திருநெல்வேலி மருத்துவக் கல்லூரி மருத்துவமனை (பொது எண்)", "phone": "0462 2572944", "verified": true},
+        {"name": "Tenkasi Government Hospital (main line)", "name_ta": "தென்காசி அரசு மருத்துவமனை (பொது எண்)", "phone": "04633 281161", "verified": true}
       ]
     },
     {
