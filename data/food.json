@@ -697,10 +697,10 @@
       "images": [
         {
           "src": "/assets/img/food/varnams-vannarpettai.jpg",
-          "alt": "Hotel Varnams building with its name in Tamil and English",
-          "alt_ta": "தமிழிலும் ஆங்கிலத்திலும் பெயர் கொண்ட ஹோட்டல் வர்ணம்ஸ் கட்டடம்",
-          "width": 225,
-          "height": 224,
+          "alt": "Hotel Varnams in Vannarpettai, lit up in the evening",
+          "alt_ta": "மாலை விளக்கொளியில் வண்ணார்பேட்டை ஹோட்டல் வர்ணம்ஸ்",
+          "width": 800,
+          "height": 540,
           "focus": "top"
         }
       ]
