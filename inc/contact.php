@@ -90,14 +90,15 @@ function contact_send(array $post): ?string
     if (mb_strlen($name) < 2 || mb_strlen($message) < 5) {
         return 'ct_err_required';
     }
-    if ($phone !== '' && !preg_match('/^\+?[0-9][0-9 ()-]{5,}$/', $phone)) {
+    // 10 to 13 digits (a mobile, or a landline with its STD code), and not one digit repeated.
+    $digits = (string) preg_replace('/\D/', '', $phone);
+    if ($phone !== '' && (!preg_match('/^\+?[0-9 ()-]+$/', $phone) || !preg_match('/^(?!(\d)\1+$)\d{10,13}$/', $digits))) {
         return 'ct_err_phone';
     }
     if ($email !== '' && filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
         return 'ct_err_email';
     }
-    // A wrong-number report needs no reply; everything else does.
-    if ($topic !== 'wrong' && $phone === '' && $email === '') {
+    if ($phone === '' && $email === '') {
         return 'ct_err_reply';
     }
     if (preg_match_all('~https?://|www\.~i', $name . ' ' . $message) > 2) {
