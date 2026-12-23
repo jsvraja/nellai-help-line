@@ -7,7 +7,7 @@ Nellai Help Line aims to be the first place anyone checks for a phone number, pu
 ## Pages
 
 - [Emergency numbers](https://nellaihelpline.com/emergency/): police, ambulance, fire, women, child and elder helplines, disaster control room
-- [Directory](https://nellaihelpline.com/directory/): hospitals, government offices, transport, power and water
+- [Directory](https://nellaihelpline.com/directory/): hospitals, police stations, government offices, transport, power and water
 - [Visit Nellai](https://nellaihelpline.com/visit/): temples, waterfalls (Courtallam, Papanasam, Agasthiyar Falls), dams, wildlife and food in both districts
 - [Ask us](https://nellaihelpline.com/contact/): WhatsApp, phone and email
 - [Tamil version](https://nellaihelpline.com/ta/)

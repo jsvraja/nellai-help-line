@@ -806,6 +806,82 @@
           "focus": "top"
         }
       ]
+    },
+    {
+      "slug": "nellai-saravana-bhava-ktc-nagar",
+      "added": "2026-12-23",
+      "area": "palayamkottai",
+      "dishes": [
+        "tiffin",
+        "meals"
+      ],
+      "veg": "veg",
+      "type": "Restaurant",
+      "name": "Hotel Nellai Saravana Bhava, KTC Nagar",
+      "name_ta": "ஹோட்டல் நெல்லை சரவண பவா, கேடிசி நகர்",
+      "known_for": "Vegetarian food on the highway",
+      "known_for_ta": "நெடுஞ்சாலையில் சைவ உணவு",
+      "about": "Vegetarian restaurant at the KTC Nagar roundabout on NH 44, with South Indian, North Indian, tandoor and Chinese dishes. Handy if you are driving past the city.",
+      "about_ta": "NH 44-ல் கேடிசி நகர் ரவுண்டானா அருகே உள்ள சைவ உணவகம்; தென்னிந்திய, வட இந்திய, தந்தூர், சைனீஸ் உணவுகள். நகருக்குள் வராமல் காரில் செல்பவர்களுக்கு வசதி.",
+      "address": "NH 44, KTC Nagar Roundabout, Tirunelveli 627011",
+      "address_ta": "NH 44, கேடிசி நகர் ரவுண்டானா, திருநெல்வேலி 627011",
+      "map": "Hotel Nellai Saravana Bhava KTC Nagar Tirunelveli",
+      "phone": "+91 99432 81110",
+      "sources": [
+        "https://wanderlog.com/list/geoCategory/198094"
+      ],
+      "verified": false,
+      "district": "tirunelveli"
+    },
+    {
+      "slug": "hotel-raja-vannarpettai",
+      "added": "2026-12-23",
+      "area": "vannarpettai",
+      "dishes": [
+        "biryani"
+      ],
+      "veg": "nonveg",
+      "type": "Restaurant",
+      "name": "Hotel Raja",
+      "name_ta": "ஹோட்டல் ராஜா",
+      "known_for": "Biryani",
+      "known_for_ta": "பிரியாணி",
+      "about": "Simple, no-frills restaurant on Trivandrum Road, known for its biryani.",
+      "about_ta": "திருவனந்தபுரம் சாலையில் உள்ள எளிமையான உணவகம்; பிரியாணிக்குப் பெயர் பெற்றது.",
+      "address": "10 Trivandrum Road, Vannarpettai, Tirunelveli 627003",
+      "address_ta": "10, திருவனந்தபுரம் சாலை, வண்ணார்பேட்டை, திருநெல்வேலி 627003",
+      "map": "Hotel Raja, Trivandrum Road, Vannarpettai, Tirunelveli",
+      "phone": "+91 94432 06955",
+      "sources": [
+        "https://wanderlog.com/list/geoCategory/198094"
+      ],
+      "verified": false,
+      "district": "tirunelveli"
+    },
+    {
+      "slug": "chennai-buhari-vannarpettai",
+      "added": "2026-12-23",
+      "area": "vannarpettai",
+      "dishes": [
+        "biryani"
+      ],
+      "veg": "nonveg",
+      "type": "Restaurant",
+      "name": "Chennai Buhari Hotel",
+      "name_ta": "சென்னை புஹாரி ஹோட்டல்",
+      "known_for": "Kebabs and biryani",
+      "known_for_ta": "கபாப், பிரியாணி",
+      "about": "Family restaurant in Kailash Nagar, known for kebabs and biryani.",
+      "about_ta": "கைலாஷ் நகரில் உள்ள குடும்ப உணவகம்; கபாப், பிரியாணிக்குப் பெயர் பெற்றது.",
+      "address": "1 Puthumaipithan Veethi, Kailash Nagar, Vannarpettai, Tirunelveli 627003",
+      "address_ta": "1, புதுமைப்பித்தன் வீதி, கைலாஷ் நகர், வண்ணார்பேட்டை, திருநெல்வேலி 627003",
+      "map": "Chennai Buhari Hotel, Kailash Nagar, Tirunelveli",
+      "phone": "+91 98655 19964",
+      "sources": [
+        "https://wanderlog.com/list/geoCategory/198094"
+      ],
+      "verified": false,
+      "district": "tirunelveli"
     }
   ]
 }

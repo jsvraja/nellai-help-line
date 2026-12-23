@@ -4,8 +4,8 @@
       "slug": "hospitals",
       "name": "Hospitals and blood banks",
       "name_ta": "மருத்துவமனைகள் மற்றும் இரத்த வங்கிகள்",
-      "intro": "Government hospitals and blood banks in Tirunelveli and Tenkasi districts. For a life-threatening emergency, call 108 first.",
-      "intro_ta": "திருநெல்வேலி மற்றும் தென்காசி மாவட்ட அரசு மருத்துவமனைகள், இரத்த வங்கிகள். உயிர் ஆபத்து என்றால் முதலில் 108 அழைக்கவும்.",
+      "intro": "Government hospitals, blood banks and eye care in Tirunelveli and Tenkasi districts. For a life-threatening emergency, call 108 first.",
+      "intro_ta": "திருநெல்வேலி மற்றும் தென்காசி மாவட்ட அரசு மருத்துவமனைகள், இரத்த வங்கிகள், கண் மருத்துவம். உயிர் ஆபத்து என்றால் முதலில் 108 அழைக்கவும்.",
       "items": [
         {
           "name": "Tirunelveli Medical College Hospital",
@@ -76,6 +76,347 @@
           "phone": "+91 00000 00000",
           "verified": false,
           "map": "Government Hospital Sankarankovil"
+        },
+        {
+          "name": "Aravind Eye Hospital, Tirunelveli",
+          "name_ta": "அரவிந்த் கண் மருத்துவமனை, திருநெல்வேலி",
+          "area": "S.N. High Road, Tirunelveli Junction",
+          "area_ta": "எஸ்.என். ஹைரோடு, திருநெல்வேலி ஜங்ஷன்",
+          "district": "tirunelveli",
+          "phone": "+91 462 4356100",
+          "verified": true,
+          "map": "Aravind Eye Hospital Tirunelveli",
+          "note": "7:30 AM to 5 PM except Sunday. Eye emergencies 24 hours.",
+          "note_ta": "ஞாயிறு தவிர காலை 7:30 – மாலை 5. கண் அவசர சிகிச்சை 24 மணி நேரமும்.",
+          "added": "2026-12-23"
+        }
+      ]
+    },
+    {
+      "slug": "police-stations",
+      "name": "Police stations",
+      "name_ta": "காவல் நிலையங்கள்",
+      "intro": "Direct landline numbers of police stations in Tirunelveli and Tenkasi districts. In an emergency, call 100 or 112 first.",
+      "intro_ta": "திருநெல்வேலி, தென்காசி மாவட்ட காவல் நிலையங்களின் நேரடி எண்கள். அவசரம் என்றால் முதலில் 100 அல்லது 112 அழைக்கவும்.",
+      "items": [
+        {
+          "name": "Tirunelveli Junction Police Station",
+          "name_ta": "திருநெல்வேலி ஜங்ஷன் காவல் நிலையம்",
+          "area": "Tirunelveli Junction",
+          "area_ta": "திருநெல்வேலி ஜங்ஷன்",
+          "district": "tirunelveli",
+          "phone": "+91 462 2329046",
+          "verified": true,
+          "map": "Tirunelveli Junction Police Station",
+          "added": "2026-12-23"
+        },
+        {
+          "name": "Tirunelveli Town Police Station",
+          "name_ta": "திருநெல்வேலி டவுன் காவல் நிலையம்",
+          "area": "Tirunelveli Town",
+          "area_ta": "திருநெல்வேலி டவுன்",
+          "district": "tirunelveli",
+          "phone": "+91 462 2329044",
+          "verified": true,
+          "map": "Tirunelveli Town Police Station",
+          "added": "2026-12-23"
+        },
+        {
+          "name": "Palayamkottai Police Station",
+          "name_ta": "பாளையங்கோட்டை காவல் நிலையம்",
+          "area": "Palayamkottai",
+          "area_ta": "பாளையங்கோட்டை",
+          "district": "tirunelveli",
+          "phone": "+91 462 2568037",
+          "verified": true,
+          "map": "Palayamkottai Police Station, Tirunelveli district",
+          "added": "2026-12-23"
+        },
+        {
+          "name": "Medical College Police Station",
+          "name_ta": "மருத்துவக் கல்லூரி காவல் நிலையம்",
+          "area": "Medical College (High Ground)",
+          "area_ta": "மருத்துவக் கல்லூரி (ஹைகிரவுண்ட்)",
+          "district": "tirunelveli",
+          "phone": "+91 462 2562662",
+          "verified": true,
+          "map": "Medical College Police Station, Tirunelveli district",
+          "added": "2026-12-23"
+        },
+        {
+          "name": "Perumalpuram Police Station",
+          "name_ta": "பெருமாள்புரம் காவல் நிலையம்",
+          "area": "Perumalpuram",
+          "area_ta": "பெருமாள்புரம்",
+          "district": "tirunelveli",
+          "phone": "+91 462 2530175",
+          "verified": true,
+          "map": "Perumalpuram Police Station, Tirunelveli district",
+          "added": "2026-12-23"
+        },
+        {
+          "name": "Melapalayam Police Station",
+          "name_ta": "மேலப்பாளையம் காவல் நிலையம்",
+          "area": "Melapalayam",
+          "area_ta": "மேலப்பாளையம்",
+          "district": "tirunelveli",
+          "phone": "+91 462 2352530",
+          "verified": true,
+          "map": "Melapalayam Police Station, Tirunelveli district",
+          "added": "2026-12-23"
+        },
+        {
+          "name": "Thatchanallur Police Station",
+          "name_ta": "தச்சநல்லூர் காவல் நிலையம்",
+          "area": "Thatchanallur",
+          "area_ta": "தச்சநல்லூர்",
+          "district": "tirunelveli",
+          "phone": "+91 462 2329045",
+          "verified": true,
+          "map": "Thatchanallur Police Station, Tirunelveli district",
+          "added": "2026-12-23"
+        },
+        {
+          "name": "Pettai Police Station",
+          "name_ta": "பேட்டை காவல் நிலையம்",
+          "area": "Pettai",
+          "area_ta": "பேட்டை",
+          "district": "tirunelveli",
+          "phone": "+91 462 2324263",
+          "verified": true,
+          "map": "Pettai Police Station, Tirunelveli district",
+          "added": "2026-12-23"
+        },
+        {
+          "name": "All Women Police Station, Palayamkottai",
+          "name_ta": "அனைத்து மகளிர் காவல் நிலையம், பாளையங்கோட்டை",
+          "area": "Palayamkottai",
+          "area_ta": "பாளையங்கோட்டை",
+          "district": "tirunelveli",
+          "phone": "+91 462 2562659",
+          "verified": true,
+          "map": "All Women Police Station Palayamkottai",
+          "added": "2026-12-23"
+        },
+        {
+          "name": "All Women Police Station, Ambasamudram",
+          "name_ta": "அனைத்து மகளிர் காவல் நிலையம், அம்பாசமுத்திரம்",
+          "area": "Ambasamudram",
+          "area_ta": "அம்பாசமுத்திரம்",
+          "district": "tirunelveli",
+          "phone": "+91 4634 255380",
+          "verified": true,
+          "map": "All Women Police Station Ambasamudram",
+          "added": "2026-12-23"
+        },
+        {
+          "name": "Ambasamudram Police Station",
+          "name_ta": "அம்பாசமுத்திரம் காவல் நிலையம்",
+          "area": "Ambasamudram",
+          "area_ta": "அம்பாசமுத்திரம்",
+          "district": "tirunelveli",
+          "phone": "+91 4634 250346",
+          "verified": true,
+          "map": "Ambasamudram Police Station, Tirunelveli district",
+          "added": "2026-12-23"
+        },
+        {
+          "name": "Kallidaikurichi Police Station",
+          "name_ta": "கல்லிடைக்குறிச்சி காவல் நிலையம்",
+          "area": "Kallidaikurichi",
+          "area_ta": "கல்லிடைக்குறிச்சி",
+          "district": "tirunelveli",
+          "phone": "+91 4634 250404",
+          "verified": true,
+          "map": "Kallidaikurichi Police Station, Tirunelveli district",
+          "added": "2026-12-23"
+        },
+        {
+          "name": "Veeravanallur Police Station",
+          "name_ta": "வீரவநல்லூர் காவல் நிலையம்",
+          "area": "Veeravanallur",
+          "area_ta": "வீரவநல்லூர்",
+          "district": "tirunelveli",
+          "phone": "+91 4634 287240",
+          "verified": true,
+          "map": "Veeravanallur Police Station, Tirunelveli district",
+          "added": "2026-12-23"
+        },
+        {
+          "name": "Pattamadai Police Station",
+          "name_ta": "பத்தமடை காவல் நிலையம்",
+          "area": "Pattamadai",
+          "area_ta": "பத்தமடை",
+          "district": "tirunelveli",
+          "phone": "+91 4634 260165",
+          "verified": true,
+          "map": "Pattamadai Police Station, Tirunelveli district",
+          "added": "2026-12-23"
+        },
+        {
+          "name": "Mukkudal Police Station",
+          "name_ta": "முக்கூடல் காவல் நிலையம்",
+          "area": "Mukkudal",
+          "area_ta": "முக்கூடல்",
+          "district": "tirunelveli",
+          "phone": "+91 4634 274558",
+          "verified": true,
+          "map": "Mukkudal Police Station, Tirunelveli district",
+          "added": "2026-12-23"
+        },
+        {
+          "name": "Munnirpallam Police Station",
+          "name_ta": "முன்னீர்பள்ளம் காவல் நிலையம்",
+          "area": "Munnirpallam",
+          "area_ta": "முன்னீர்பள்ளம்",
+          "district": "tirunelveli",
+          "phone": "+91 462 2352405",
+          "verified": true,
+          "map": "Munnirpallam Police Station, Tirunelveli district",
+          "added": "2026-12-23"
+        },
+        {
+          "name": "Nanguneri Police Station",
+          "name_ta": "நாங்குநேரி காவல் நிலையம்",
+          "area": "Nanguneri",
+          "area_ta": "நாங்குநேரி",
+          "district": "tirunelveli",
+          "phone": "+91 4635 250112",
+          "verified": false,
+          "map": "Nanguneri Police Station, Tirunelveli district",
+          "added": "2026-12-23"
+        },
+        {
+          "name": "Kalakkad Police Station",
+          "name_ta": "களக்காடு காவல் நிலையம்",
+          "area": "Kalakkad",
+          "area_ta": "களக்காடு",
+          "district": "tirunelveli",
+          "phone": "+91 4635 260530",
+          "verified": false,
+          "map": "Kalakkad Police Station, Tirunelveli district",
+          "added": "2026-12-23"
+        },
+        {
+          "name": "Vallioor Police Station",
+          "name_ta": "வள்ளியூர் காவல் நிலையம்",
+          "area": "Vallioor",
+          "area_ta": "வள்ளியூர்",
+          "district": "tirunelveli",
+          "phone": "+91 4637 220256",
+          "verified": false,
+          "map": "Vallioor Police Station, Tirunelveli district",
+          "added": "2026-12-23"
+        },
+        {
+          "name": "Uvari Police Station",
+          "name_ta": "உவரி காவல் நிலையம்",
+          "area": "Uvari",
+          "area_ta": "உவரி",
+          "district": "tirunelveli",
+          "phone": "+91 4637 277126",
+          "verified": false,
+          "map": "Uvari Police Station, Tirunelveli district",
+          "added": "2026-12-23"
+        },
+        {
+          "name": "Tenkasi Police Station",
+          "name_ta": "தென்காசி காவல் நிலையம்",
+          "area": "Tenkasi",
+          "area_ta": "தென்காசி",
+          "district": "tenkasi",
+          "phone": "+91 4633 222278",
+          "verified": true,
+          "map": "Tenkasi Police Station",
+          "added": "2026-12-23"
+        },
+        {
+          "name": "Sengottai Police Station",
+          "name_ta": "செங்கோட்டை காவல் நிலையம்",
+          "area": "Sengottai",
+          "area_ta": "செங்கோட்டை",
+          "district": "tenkasi",
+          "phone": "+91 4633 233274",
+          "verified": true,
+          "map": "Sengottai Police Station, Tenkasi district",
+          "added": "2026-12-23"
+        },
+        {
+          "name": "Puliyarai Police Station",
+          "name_ta": "புளியரை காவல் நிலையம்",
+          "area": "Puliyarai (Kerala border)",
+          "area_ta": "புளியரை (கேரள எல்லை)",
+          "district": "tenkasi",
+          "phone": "+91 4633 285132",
+          "verified": true,
+          "map": "Puliyarai Police Station, Tenkasi district",
+          "added": "2026-12-23"
+        },
+        {
+          "name": "Surandai Police Station",
+          "name_ta": "சுரண்டை காவல் நிலையம்",
+          "area": "Surandai",
+          "area_ta": "சுரண்டை",
+          "district": "tenkasi",
+          "phone": "+91 4633 261110",
+          "verified": true,
+          "map": "Surandai Police Station, Tenkasi district",
+          "added": "2026-12-23"
+        },
+        {
+          "name": "Uthumalai Police Station",
+          "name_ta": "ஊத்துமலை காவல் நிலையம்",
+          "area": "Uthumalai",
+          "area_ta": "ஊத்துமலை",
+          "district": "tenkasi",
+          "phone": "+91 4633 247140",
+          "verified": true,
+          "map": "Uthumalai Police Station, Tenkasi district",
+          "added": "2026-12-23"
+        },
+        {
+          "name": "V.K. Pudur Police Station",
+          "name_ta": "வீ.கே. புதூர் காவல் நிலையம்",
+          "area": "V.K. Pudur",
+          "area_ta": "வீ.கே. புதூர்",
+          "district": "tenkasi",
+          "phone": "+91 4633 277125",
+          "verified": true,
+          "map": "V.K. Pudur Police Station, Tenkasi district",
+          "added": "2026-12-23"
+        },
+        {
+          "name": "Courtallam Police Station",
+          "name_ta": "குற்றாலம் காவல் நிலையம்",
+          "area": "Courtallam",
+          "area_ta": "குற்றாலம்",
+          "district": "tenkasi",
+          "phone": "+91 4633 283137",
+          "verified": false,
+          "map": "Courtallam Police Station, Tenkasi district",
+          "added": "2026-12-23"
+        },
+        {
+          "name": "Pavoorchatram Police Station",
+          "name_ta": "பாவூர்சத்திரம் காவல் நிலையம்",
+          "area": "Pavoorchatram",
+          "area_ta": "பாவூர்சத்திரம்",
+          "district": "tenkasi",
+          "phone": "+91 4633 250244",
+          "verified": false,
+          "map": "Pavoorchatram Police Station, Tenkasi district",
+          "added": "2026-12-23"
+        },
+        {
+          "name": "Alangulam Police Station",
+          "name_ta": "ஆலங்குளம் காவல் நிலையம்",
+          "area": "Alangulam",
+          "area_ta": "ஆலங்குளம்",
+          "district": "tenkasi",
+          "phone": "+91 4633 270140",
+          "verified": false,
+          "map": "Alangulam Police Station, Tenkasi district",
+          "added": "2026-12-23"
         }
       ]
     },
@@ -92,8 +433,8 @@
           "area": "Tirunelveli",
           "area_ta": "திருநெல்வேலி",
           "district": "tirunelveli",
-          "phone": "+91 00000 00000",
-          "verified": false,
+          "phone": "+91 462 2501032",
+          "verified": true,
           "map": "Collectorate Tirunelveli"
         },
         {
@@ -112,7 +453,7 @@
           "area": "Tirunelveli",
           "area_ta": "திருநெல்வேலி",
           "district": "tirunelveli",
-          "phone": "+91 00000 00000",
+          "phone": "+91 462 2329329",
           "verified": false,
           "map": "Tirunelveli City Municipal Corporation office",
           "note": "Water supply, roads, drainage, birth and death certificates",
@@ -124,7 +465,7 @@
           "area": "Palayamkottai",
           "area_ta": "பாளையங்கோட்டை",
           "district": "tirunelveli",
-          "phone": "+91 00000 00000",
+          "phone": "+91 462 2913160",
           "verified": false,
           "map": "Police Commissioner Office Tirunelveli"
         },
@@ -144,7 +485,7 @@
           "area": "Tirunelveli",
           "area_ta": "திருநெல்வேலி",
           "district": "tirunelveli",
-          "phone": "+91 00000 00000",
+          "phone": "+91 462 2552555",
           "verified": false,
           "map": "RTO Tirunelveli",
           "note": "Driving licence and vehicle registration",
@@ -163,6 +504,17 @@
           "map_url": "https://share.google/xOcdAhGtVhlq7aEC4",
           "note": "E-Sevai centre and internet cafe. Mon to Sat 9 AM to 8:30 PM, Sunday closed. WhatsApp on the same number.",
           "note_ta": "இ-சேவை மையம், இன்டர்நெட் கஃபே. திங்கள் முதல் சனி காலை 9 முதல் இரவு 8:30 வரை, ஞாயிறு விடுமுறை. இதே எண்ணில் வாட்ஸ்அப்."
+        },
+        {
+          "name": "Regional Transport Office (RTO), Tenkasi",
+          "name_ta": "வட்டாரப் போக்குவரத்து அலுவலகம் (RTO), தென்காசி",
+          "area": "Tenkasi",
+          "area_ta": "தென்காசி",
+          "district": "tenkasi",
+          "phone": "+91 4633 280139",
+          "verified": false,
+          "map": "RTO Office Tenkasi",
+          "added": "2026-12-23"
         }
       ]
     },
@@ -223,7 +575,7 @@
           "area": "Vagaikulam, Thoothukudi",
           "area_ta": "வாகைகுளம், தூத்துக்குடி",
           "district": "thoothukudi",
-          "phone": "+91 00000 00000",
+          "phone": "+91 461 2271863",
           "verified": false,
           "map": "Thoothukudi Airport"
         },

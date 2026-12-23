@@ -189,7 +189,7 @@ function listing_card(array $item): void
 {
     $area = tr($item, 'area');
     ?>
-  <li class="listing reveal<?= is_new($item) ? ' is-new' : '' ?>" id="<?= e(listing_anchor($item)) ?>" data-text=""<?= e(mb_strtolower($item['name'] . ' ' . ($item['name_ta'] ?? '') . ' ' . ($item['area'] ?? '') . ' ' . ($item['area_ta'] ?? ''))) ?>">
+  <li class="listing reveal<?= is_new($item) ? ' is-new' : '' ?>" id="<?= e(listing_anchor($item)) ?>" data-text="<?= e(mb_strtolower($item['name'] . ' ' . ($item['name_ta'] ?? '') . ' ' . ($item['area'] ?? '') . ' ' . ($item['area_ta'] ?? ''))) ?>">
     <h3><?= e(tr($item, 'name')) ?> <?= new_badge($item) ?></h3>
 <?php if ($area !== ''): ?>
     <p class="area"><?= icon('map') ?> <?= e($area) ?></p>
