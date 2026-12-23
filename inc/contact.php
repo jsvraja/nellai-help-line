@@ -12,6 +12,12 @@ const CONTACT_TOPICS = [
     'other' => 'Other',
 ];
 
+/** The contact detail a topic must have: 'phone' for trip and taxi help (we call back), 'email' for the rest. */
+function contact_required(string $topic): string
+{
+    return $topic === 'trip' ? 'phone' : 'email';
+}
+
 /** Link to the contact form, with the topic chosen and the message started for the visitor. */
 function ask_href(string $text = '', string $topic = 'question'): string
 {
@@ -90,15 +96,17 @@ function contact_send(array $post): ?string
     if (mb_strlen($name) < 2 || mb_strlen($message) < 5) {
         return 'ct_err_required';
     }
-    if ($phone !== '' && !preg_match('/^\+?[0-9][0-9 ()-]{5,}$/', $phone)) {
+    // 10 to 13 digits (a mobile, or a landline with its STD code), and not one digit repeated.
+    $digits = (string) preg_replace('/\D/', '', $phone);
+    if ($phone !== '' && (!preg_match('/^\+?[0-9 ()-]+$/', $phone) || !preg_match('/^(?!(\d)\1+$)\d{10,13}$/', $digits))) {
         return 'ct_err_phone';
     }
     if ($email !== '' && filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
         return 'ct_err_email';
     }
-    // A wrong-number report needs no reply; everything else does.
-    if ($topic !== 'wrong' && $phone === '' && $email === '') {
-        return 'ct_err_reply';
+    $need = contact_required($topic);
+    if (($need === 'phone' ? $phone : $email) === '') {
+        return 'ct_err_need_' . $need;
     }
     if (preg_match_all('~https?://|www\.~i', $name . ' ' . $message) > 2) {
         return 'ct_err_links';

@@ -216,4 +216,19 @@
     form.addEventListener('submit', function (ev) { ev.preventDefault(); build(); out.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest' }); });
     if (shuffleBtn) shuffleBtn.addEventListener('click', function () { seed++; build(); });
   });
+
+  /* Contact form: the chosen topic decides whether the phone or the email is required (the server checks too). */
+  document.querySelectorAll('form[data-contact]').forEach(function (form) {
+    var topic = form.elements.topic;
+    function update() {
+      var need = topic.options[topic.selectedIndex].dataset.need;
+      ['phone', 'email'].forEach(function (k) {
+        form.elements[k].required = k === need;
+        form.querySelector('[data-star="' + k + '"]').hidden = k !== need;
+      });
+    }
+    topic.addEventListener('change', update);
+    window.addEventListener('pageshow', update);
+    update();
+  });
 })();
