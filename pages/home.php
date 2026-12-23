@@ -27,7 +27,7 @@ $org = [
 if (real_phone(site()['phone'])) {
     $org['contactPoint'] = ['@type' => 'ContactPoint', 'telephone' => tel(site()['phone']), 'contactType' => 'customer support', 'availableLanguage' => ['English', 'Tamil']];
 }
-// Social profiles (Instagram, YouTube, WhatsApp channel): add their URLs to "social" in data/site.json.
+// Social profiles (Instagram, YouTube): add their URLs to "social" in data/site.json.
 if (!empty(site()['social'])) {
     $org['sameAs'] = array_values(site()['social']);
 }

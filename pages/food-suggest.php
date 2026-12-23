@@ -33,7 +33,7 @@ page_start([
   <p><a class="btn ghost" href="<?= e(url('food/')) ?>">← <?= e(t('food_back')) ?></a></p>
 <?php elseif (!$on): ?>
   <p><?= e(t('food_suggest_off')) ?></p>
-  <p><?= ask_button(t('food_suggest_title')) ?></p>
+  <p><?= ask_button(t('food_suggest_title') . ': ', 'other') ?></p>
 <?php else: ?>
   <form class="rate-form suggest-form" method="post" action="<?= e(url('food/suggest/')) ?>">
 <?php if ($error): ?>

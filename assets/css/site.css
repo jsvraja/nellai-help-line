@@ -19,7 +19,6 @@
   --saffron-soft: #fff4dc;
   --red: #e0322b;
   --red-dark: #b3241e;
-  --wa: #1fa855;
 
   --bg: #f6f8f7;
   --surface: #ffffff;
@@ -108,7 +107,6 @@ html[lang="ta"] .kind { text-transform: none; letter-spacing: 0; font-size: .78r
 .btn.ghost:hover { border-color: var(--green-500); color: var(--green-500); }
 .btn.ghost.on-dark { color: #fff; border-color: rgba(255,255,255,.35); }
 .btn.ghost.on-dark:hover { background: rgba(255,255,255,.1); color: #fff; }
-.btn.wa { background: var(--wa); color: #fff; box-shadow: 0 6px 20px -6px rgba(31,168,85,.6); }
 .btn.small { padding: 9px 16px; font-size: .9rem; }
 .btn.full { width: 100%; }
 .btn.sos-big { background: #fff; color: var(--red-dark); font-size: 1.15rem; padding: 15px 28px; box-shadow: 0 10px 30px -8px rgba(0,0,0,.4); margin-top: 8px; }
@@ -233,11 +231,6 @@ nav a[aria-current="page"] { background: var(--ink); color: var(--bg); }
 .bento-sos a::after { content: ""; position: absolute; right: -30px; bottom: -40px; width: 220px; height: 220px; border-radius: 50%; border: 28px solid rgba(255,255,255,.08); box-shadow: 0 0 0 40px rgba(255,255,255,.04); pointer-events: none; }
 .bento-sos strong { margin-top: 18px; }
 .bento-sos .go { color: #fff; }
-.contact-bento > li:first-child { grid-row: span 1; }
-.wa-tile a { background: linear-gradient(150deg, #22b55e, #128443); color: #fff; border: 0; }
-.wa-tile span, .wa-tile .go { color: #e6ffef; }
-.wa-tile .tile-ic { background: rgba(255,255,255,.2); color: #fff; }
-.contact-bento { grid-template-columns: 2fr 1fr 1fr; }
 
 /* Place cards */
 .places, .rail, .listings, .number-grid, .results { list-style: none; margin: 0; padding: 0; }
@@ -448,8 +441,6 @@ html[lang="ta"] .tea-mini small { text-transform: none; letter-spacing: 0; }
   .bento-sos a { min-height: 180px; }
   .split, .place-grid { grid-template-columns: 1fr; }
   .info-card { position: static; }
-  .contact-bento { grid-template-columns: 1fr; }
-  .contact-bento > li:first-child { grid-column: auto; }
 }
 /* Menu moves to its own row before the header runs out of width; Tamil labels are longer, so it moves sooner. */
 @media (max-width: 920px) {

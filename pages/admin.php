@@ -1,6 +1,6 @@
 <?php
 // Site admin at /admin/ (the old /food/admin/ redirects here).
-// Moderation: missing-place suggestions for Visit Nellai, Food Zone shop suggestions and reviews.
+// Messages from the contact form, and moderation: missing-place suggestions for Visit Nellai, Food Zone shop suggestions and reviews.
 // Sign in with user "admin" and the admin_password from nellai-config.php.
 $cfg = food_config();
 $pass = (string) ($cfg['admin_password'] ?? '');
@@ -35,6 +35,9 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     $id = (int) ($_POST['id'] ?? 0);
     $act = (string) ($_POST['act'] ?? '');
     $map = [
+        'msg_done' => ['contact_messages', 'done'],
+        'msg_new' => ['contact_messages', 'new'],
+        'msg_spam' => ['contact_messages', 'spam'],
         'approve' => ['food_suggestions', 'approved'],
         'reject' => ['food_suggestions', 'rejected'],
         'pending' => ['food_suggestions', 'pending'],
@@ -70,6 +73,8 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     exit;
 }
 place_suggest_db();
+contact_db();
+$messages = $db->query("SELECT * FROM contact_messages ORDER BY (status = 'new') DESC, id DESC LIMIT 100")->fetchAll();
 $places = $db->query("SELECT * FROM place_suggestions ORDER BY (status = 'pending') DESC, (status = 'approved') DESC, id DESC LIMIT 100")->fetchAll();
 $suggestions = $db->query("SELECT * FROM food_suggestions ORDER BY (status = 'pending') DESC, id DESC LIMIT 100")->fetchAll();
 $reviews = $db->query("SELECT * FROM food_reviews ORDER BY (status = 'pending') DESC, id DESC LIMIT 150")->fetchAll();
@@ -89,6 +94,22 @@ page_start(['title' => 'Nellai Help Line admin', 'description' => 'Moderation', 
 ?>
 <div class="wrap section admin">
   <h1>Nellai Help Line admin</h1>
+  <h2>Messages</h2>
+  <p class="note">Sent with the <a href="<?= e(url('contact/')) ?>">contact form</a>. Each one is also emailed to <?= e((string) (site()['contact_to'] ?? '')) ?>. "Email not sent" means it is only here.</p>
+  <table class="admin-table">
+    <tr><th>When</th><th>About</th><th>Name</th><th>Phone / email</th><th>Message</th><th>Status</th><th></th></tr>
+<?php foreach ($messages as $m): ?>
+    <tr class="st-<?= e($m['status']) ?>">
+      <td><?= e($m['created_at']) ?><br><small><?= e($m['lang']) ?></small></td>
+      <td><?= e(CONTACT_TOPICS[$m['topic']] ?? $m['topic']) ?></td>
+      <td><strong><?= e($m['name']) ?></strong></td>
+      <td><?php if ($m['phone'] !== ''): ?><a href="tel:<?= e(tel($m['phone'])) ?>"><?= e($m['phone']) ?></a><br><?php endif; ?><?php if ($m['email'] !== ''): ?><a href="mailto:<?= e($m['email']) ?>"><?= e($m['email']) ?></a><?php endif; ?></td>
+      <td><?= nl2br(e($m['message'])) ?></td>
+      <td><?= e($m['status']) ?><?php if (!$m['emailed']): ?><br><strong>Email not sent</strong><?php endif; ?></td>
+      <td><?= $m['status'] !== 'done' ? $btn((int) $m['id'], 'msg_done', 'Done') : $btn((int) $m['id'], 'msg_new', 'Reopen') ?><?= $m['status'] !== 'spam' ? $btn((int) $m['id'], 'msg_spam', 'Spam') : '' ?></td>
+    </tr>
+<?php endforeach; ?>
+  </table>
   <h2>Missing places (Visit Nellai)</h2>
   <p class="note">Visitors' suggestions from <a href="<?= e(url('visit/suggest/')) ?>">/visit/suggest/</a>. Nothing here is shown on the site. Check the place (visit, call, or ask the sender), then press "Verified". Open "places.json entry", copy it into data/places.json, fill in the missing parts (Tamil text, season, cluster, hours, photos) and press "Added" once it is live.</p>
   <table class="admin-table">

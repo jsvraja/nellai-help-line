@@ -10,7 +10,7 @@ All listings are in four files. Edit them on GitHub in the browser (open the fil
 
 | File | What it holds |
 | --- | --- |
-| `data/site.json` | Site phone, WhatsApp number and email |
+| `data/site.json` | Site phone, the address the site sends mail from (`email`) and the inbox that gets contact form messages (`contact_to`) |
 | `data/emergency.json` | Emergency and helpline numbers, in groups |
 | `data/directory.json` | Directory categories (hospitals, police stations, government offices, transport, utilities) and their listings |
 | `data/places.json` | Tourist places for Tirunelveli and Tenkasi |
@@ -31,16 +31,24 @@ Rules for a listing:
   - `images`: list of photos, e.g. `[{"src": "/assets/img/places/papanasam.jpg", "alt": "Papanasam temple by the river", "alt_ta": "…", "width": 1200, "height": 800, "credit": "Name"}]`. The first photo is shown on the page and used as the WhatsApp/Facebook share picture. Use your own photos or ones you have permission to use; keep them under about 200 KB (WebP or JPEG). Add `"focus": "top"` to a photo if cards cut off the top of a gopuram or a shop sign. Food shops take `images` the same way, and the photo then replaces the icon on the shop's card.
   - `faq`: list of questions, e.g. `[{"q": "Is bathing allowed?", "q_ta": "…", "a": "…", "a_ta": "…"}]`.
   - `lat`, `lng`: map coordinates (numbers). `opening_hours`: schema.org format, e.g. `"Mo-Su 05:00-12:00,16:00-21:00"`.
-- `data/site.json` can also hold `"social": ["https://instagram.com/…", "https://youtube.com/@…"]` for the site's social profiles. While `phone` or `whatsapp` is still the `+91 00000 00000` placeholder, the site hides it and WhatsApp buttons go to the contact page instead.
+- `data/site.json` can also hold `"social": ["https://instagram.com/…", "https://youtube.com/@…"]` for the site's social profiles. While `phone` is still the `+91 00000 00000` placeholder, the site hides it.
 - Namma Tea Kadai (the featured store) is the place with `"own": true` in `data/places.json`. It gets the brown featured card on the home page and a small card on Tenkasi place pages. Its `map_url` (exact Google Maps pin), `timings`, `opening_hours`, `lat`/`lng`, `logo` and `images` are set there. Places can also set `theme` (card colour, e.g. `chai`), `icon` and `schema_type`.
 - `added`: the date a listing went on the site, as `"YYYY-MM-DD"` (for example `"added": "2026-12-19"`). Put it on every new directory listing, place and food shop. For 30 days it shows a red **New** badge on the listing and appears in "New on Nellai Help Line" on the home page (newest 4 each for Directory, Visit Nellai and Food Zone). Change the 30 with `"new_days"` in `data/site.json`. Listings without `added` never show as new.
 - A listing whose `phone` is the placeholder shows "Number coming soon". Directory listings can also set `map_url` (an exact Google Maps or share link) to use instead of the `map` search. Directory listings can set `schema_type` (for example `TrainStation`, `BusStation`, `Airport`) for Google; otherwise the category decides it.
 
 "Did you know?" facts are in `data/places.json` under `facts`. Interface text (menu, headings, buttons) in both languages is in `inc/strings.php`.
 
+## Contact form
+
+Every "Ask us", "tell us" and "wrong number" link opens the form at `/contact/`. Each message is saved in the database, listed under "Messages" in `/admin/`, and emailed to `contact_to` in `data/site.json`. Pressing Reply in the mailbox answers the visitor when they gave an email address.
+
+- It uses the same database, config file and spam protection as the Food Zone (see below). Limits: 10 messages a day per connection, 200 a day in all.
+- Mail is sent by the web server from `email` in `data/site.json`. If messages land in Gmail's Spam folder, mark one "Not spam", and check in DirectAdmin that SPF and DKIM are on for the domain.
+- If a message could not be emailed it is still in `/admin/`, marked "Email not sent".
+
 ## Suggest a missing place (Visit Nellai)
 
-`/visit/suggest/` (linked from the Visit Nellai page) lets visitors send a tourist place that is missing: name, district, nearest town, type, why visit, best time, timings and a Google Maps link. It uses the same database, config file and spam protection as the Food Zone (see below), so it turns on once that is set up; until then the page points people to WhatsApp or the contact page.
+`/visit/suggest/` (linked from the Visit Nellai page) lets visitors send a tourist place that is missing: name, district, nearest town, type, why visit, best time, timings and a Google Maps link. It uses the same database, config file and spam protection as the Food Zone (see below), so it turns on once that is set up; until then the page points people to the contact page.
 
 Nothing a visitor sends appears on the site by itself. Open `/admin/` (same sign-in): new places are at the top under "Missing places". Check the place, press **Verified**, open **places.json entry** to copy a ready-made starting entry into `data/places.json`, fill in the rest (Tamil text, `season`, `cluster`, `hours`, photos) and press **Added** once it is live. **Reject** and **Block all from sender** remove spam. The limits for shop suggestions (3 a day per connection, 50 a day, 100 waiting) apply separately to place suggestions.
 

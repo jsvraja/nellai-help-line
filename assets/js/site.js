@@ -208,7 +208,7 @@
       var summary = clusters.map(function (c, d) {
         return cfg.t.day + ' ' + (d + 1) + ': ' + c.items.slice(0, 3).map(function (s) { return s.p.name; }).join(', ');
       }).join('\n');
-      if (cfg.wa) html += '<p class="plan-send"><a class="btn wa" rel="noopener" href="' + esc(cfg.wa + '?text=' + encodeURIComponent('Nellai trip plan\n' + summary)) + '">' + esc(cfg.t.send) + '</a></p>';
+      html += '<p class="plan-send"><a class="btn" rel="nofollow" href="' + esc(cfg.ask + '&msg=' + encodeURIComponent('Nellai trip plan\n' + summary + '\n')) + '">' + esc(cfg.t.send) + '</a></p>';
       out.innerHTML = html;
       if (shuffleBtn) shuffleBtn.hidden = false;
     }
