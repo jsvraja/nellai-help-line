@@ -7,6 +7,7 @@ foreach ($category['items'] as $item) {
 $schemaType = match ($category['slug']) {
     'hospitals' => 'Hospital',
     'government-offices', 'utilities' => 'GovernmentOffice',
+    'police-stations' => 'PoliceStation',
     default => 'Place',
 };
 $listItems = [];

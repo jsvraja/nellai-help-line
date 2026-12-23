@@ -12,7 +12,7 @@ All listings are in four files. Edit them on GitHub in the browser (open the fil
 | --- | --- |
 | `data/site.json` | Site phone, WhatsApp number and email |
 | `data/emergency.json` | Emergency and helpline numbers, in groups |
-| `data/directory.json` | Directory categories (hospitals, government offices, transport, utilities) and their listings |
+| `data/directory.json` | Directory categories (hospitals, police stations, government offices, transport, utilities) and their listings |
 | `data/places.json` | Tourist places for Tirunelveli and Tenkasi |
 | `data/food.json` | Food Zone: famous dishes, areas and food shops |
 
