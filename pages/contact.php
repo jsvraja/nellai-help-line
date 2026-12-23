@@ -36,21 +36,21 @@ page_start(['title' => t('contact_title'), 'description' => t('contact_desc'), '
 <?php elseif (!$on): ?>
   <p><?= e(t('ct_err_off')) ?></p>
 <?php else: ?>
-  <form class="rate-form suggest-form" method="post" action="<?= e(url('contact/')) ?>">
+  <form class="rate-form suggest-form" method="post" action="<?= e(url('contact/')) ?>" data-contact>
 <?php if ($error): ?>
     <p class="flash err" role="alert"><?= e(t($error)) ?></p>
 <?php endif; ?>
     <label class="field"><span><?= e(t('ct_topic')) ?></span>
       <select name="topic">
 <?php foreach (CONTACT_TOPICS as $k => $_): ?>
-        <option value="<?= e($k) ?>"<?= $f['topic'] === $k ? ' selected' : '' ?>><?= e(t('ct_topic_' . $k)) ?></option>
+        <option value="<?= e($k) ?>" data-need="<?= e(contact_required($k)) ?>"<?= $f['topic'] === $k ? ' selected' : '' ?>><?= e(t('ct_topic_' . $k)) ?></option>
 <?php endforeach; ?>
       </select></label>
     <label class="field"><span><?= e(t('ct_name')) ?> *</span>
       <input type="text" name="name" required minlength="2" maxlength="60" autocomplete="name" value="<?= e($f['name']) ?>"></label>
-    <label class="field"><span><?= e(t('phone')) ?></span>
+    <label class="field"><span><?= e(t('phone')) ?> <b data-star="phone" hidden>*</b></span>
       <input type="tel" name="phone" maxlength="25" autocomplete="tel" value="<?= e($f['phone']) ?>"></label>
-    <label class="field"><span><?= e(t('email')) ?></span>
+    <label class="field"><span><?= e(t('email')) ?> <b data-star="email" hidden>*</b></span>
       <input type="email" name="email" maxlength="190" autocomplete="email" value="<?= e($f['email']) ?>"></label>
     <p class="note"><?= e(t('ct_reply_note')) ?></p>
     <label class="field"><span><?= e(t('ct_message')) ?> *</span>

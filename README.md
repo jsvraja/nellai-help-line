@@ -42,7 +42,7 @@ Rules for a listing:
 
 Every "Ask us", "tell us" and "wrong number" link opens the form at `/contact/`. Each message is saved in the database, listed under "Messages" in `/admin/`, and emailed to `contact_to` in `data/site.json`. Pressing Reply in the mailbox answers the visitor when they gave an email address.
 
-- It uses the same database, config file and spam protection as the Food Zone (see below). Limits: 10 messages a day per connection, 200 a day in all. A phone number or an email is required.
+- It uses the same database, config file and spam protection as the Food Zone (see below). Limits: 10 messages a day per connection, 200 a day in all. Trip, taxi or stay help needs a phone number; every other topic needs an email.
 - Mail is sent by the web server from `email` in `data/site.json`. If messages land in Gmail's Spam folder, mark one "Not spam", and check in DirectAdmin that SPF and DKIM are on for the domain.
 - If a message could not be emailed it is still in `/admin/`, marked "Email not sent".
 
