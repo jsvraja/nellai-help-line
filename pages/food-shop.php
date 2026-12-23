@@ -109,7 +109,7 @@ $same = array_slice($same, 0, 3);
     <div class="prose reveal">
 <?php if ($photo = $images[0] ?? null): ?>
       <figure class="place-photo">
-        <img src="<?= e($photo['src']) ?>" alt="<?= e(tr($photo, 'alt') ?: $name) ?>" width="<?= (int) $photo['width'] ?>" height="<?= (int) $photo['height'] ?>" decoding="async">
+        <img<?= photo_class($photo) ?> src="<?= e($photo['src']) ?>" alt="<?= e(tr($photo, 'alt') ?: $name) ?>" width="<?= (int) $photo['width'] ?>" height="<?= (int) $photo['height'] ?>" decoding="async">
       </figure>
 <?php endif; ?>
       <p class="big-text"><?= e(tr($shop, 'about')) ?></p>

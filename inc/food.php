@@ -556,8 +556,8 @@ function food_card(array $shop): void
     ?>
   <li class="food-card reveal<?= $featured ? ' featured' : '' ?>" data-dishes="<?= e(implode(' ', $shop['dishes'])) ?>" data-area="<?= e($shop['area']) ?>" data-district="<?= e($shop['district']) ?>" data-open="<?= $open === null ? '' : ($open ? '1' : '0') ?>" data-early="<?= food_early($shop) ? '1' : '0' ?>" data-late="<?= food_late($shop) ? '1' : '0' ?>" data-veg="<?= e($shop['veg']) ?>">
     <a href="<?= e(url('food/' . $shop['slug'] . '/')) ?>">
-<?php if ($featured && !empty($shop['images'][0])): $img = $shop['images'][0]; ?>
-      <span class="food-photo"><img src="<?= e($img['src']) ?>" alt="<?= e(tr($img, 'alt')) ?>" width="<?= (int) $img['width'] ?>" height="<?= (int) $img['height'] ?>" loading="lazy" decoding="async"></span>
+<?php if (!empty($shop['images'][0])): $img = $shop['images'][0]; ?>
+      <span class="food-photo"><img<?= photo_class($img) ?> src="<?= e($img['src']) ?>" alt="<?= e(tr($img, 'alt')) ?>" width="<?= (int) $img['width'] ?>" height="<?= (int) $img['height'] ?>" loading="lazy" decoding="async"></span>
 <?php else: ?>
       <span class="food-art d-<?= e($primary['key'] ?? 'meals') ?>" aria-hidden="true"><?= icon($primary['icon'] ?? 'food', 'ic big') ?></span>
 <?php endif; ?>

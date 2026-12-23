@@ -30,7 +30,17 @@
         12
       ],
       "cluster": "nellai-town",
-      "hours": 2
+      "hours": 2,
+      "images": [
+        {
+          "src": "/assets/img/places/nellaiyappar-temple.jpg",
+          "alt": "Gopuram and main entrance of Nellaiyappar Temple, Tirunelveli Town",
+          "alt_ta": "திருநெல்வேலி டவுன் நெல்லையப்பர் கோயிலின் கோபுரமும் முகப்பு வாயிலும்",
+          "width": 1200,
+          "height": 810,
+          "focus": "top"
+        }
+      ]
     },
     {
       "slug": "nellai-halwa",
@@ -442,7 +452,17 @@
         12
       ],
       "cluster": "nanguneri",
-      "hours": 1
+      "hours": 1,
+      "images": [
+        {
+          "src": "/assets/img/places/vanamamalai-perumal-temple.jpg",
+          "alt": "Gopuram and entrance of Vanamamalai Perumal Temple, Nanguneri",
+          "alt_ta": "நாங்குநேரி வானமாமலை பெருமாள் கோயிலின் கோபுரமும் நுழைவாயிலும்",
+          "width": 637,
+          "height": 867,
+          "focus": "top"
+        }
+      ]
     },
     {
       "slug": "holy-trinity-cathedral",
@@ -480,7 +500,17 @@
         12
       ],
       "cluster": "nellai-town",
-      "hours": 1
+      "hours": 1,
+      "images": [
+        {
+          "src": "/assets/img/places/holy-trinity-cathedral.jpg",
+          "alt": "White front and tall spire of Holy Trinity Cathedral, Palayamkottai",
+          "alt_ta": "பாளையங்கோட்டை தூய திரித்துவப் பேராலயத்தின் வெண்ணிற முகப்பும் உயர்ந்த கோபுரமும்",
+          "width": 1000,
+          "height": 974,
+          "focus": "top"
+        }
+      ]
     },
     {
       "slug": "courtallam-main-falls",
@@ -932,6 +962,15 @@
           "q_ta": "சித்திர சபை ஓவியங்களைப் பார்க்க முடியுமா?",
           "a": "Yes. The Chitra Sabha is a separate hall on the north side of the temple. Ask at the temple if it is locked.",
           "a_ta": "ஆம். சித்திர சபை கோயிலின் வடக்குப் பக்கம் தனி மண்டபமாக உள்ளது. பூட்டியிருந்தால் கோயில் அலுவலகத்தில் கேளுங்கள்."
+        }
+      ],
+      "images": [
+        {
+          "src": "/assets/img/places/kutralanathar-temple.jpg",
+          "alt": "Carved mandapam in the middle of the temple tank at Chitra Sabha, Courtallam",
+          "alt_ta": "குற்றாலம் சித்திர சபை தெப்பக்குளத்தின் நடுவில் உள்ள சிற்ப மண்டபம்",
+          "width": 1200,
+          "height": 1200
         }
       ]
     },

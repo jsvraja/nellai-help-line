@@ -172,7 +172,16 @@
         "https://casualwalker.com/iruttukadai-halwa-shop-tirunelveli-best-famous-halwa-shop-in-the-world"
       ],
       "verified": false,
-      "district": "tirunelveli"
+      "district": "tirunelveli",
+      "images": [
+        {
+          "src": "/assets/img/food/iruttu-kadai-halwa.jpg",
+          "alt": "Tirunelveli halwa on a banana leaf, and the queue outside Iruttu Kadai",
+          "alt_ta": "வாழை இலையில் திருநெல்வேலி அல்வா, இருட்டுக்கடை முன் நிற்கும் வரிசை",
+          "width": 1080,
+          "height": 600
+        }
+      ]
     },
     {
       "slug": "santhi-sweets",
@@ -684,7 +693,17 @@
         "https://wanderlog.com/list/geoCategory/198094/where-to-eat-the-best-restaurants-in-tirunelveli"
       ],
       "verified": false,
-      "district": "tirunelveli"
+      "district": "tirunelveli",
+      "images": [
+        {
+          "src": "/assets/img/food/varnams-vannarpettai.jpg",
+          "alt": "Hotel Varnams building with its name in Tamil and English",
+          "alt_ta": "தமிழிலும் ஆங்கிலத்திலும் பெயர் கொண்ட ஹோட்டல் வர்ணம்ஸ் கட்டடம்",
+          "width": 225,
+          "height": 224,
+          "focus": "top"
+        }
+      ]
     },
     {
       "slug": "sri-lakshmi-gayathri",
@@ -709,7 +728,16 @@
         "https://wanderlog.com/list/geoCategory/198094/where-to-eat-the-best-restaurants-in-tirunelveli"
       ],
       "verified": false,
-      "district": "tirunelveli"
+      "district": "tirunelveli",
+      "images": [
+        {
+          "src": "/assets/img/food/sri-lakshmi-gayathri.jpg",
+          "alt": "Front of Hotel Sri Lakshmi Gayathri with its HLG sign",
+          "alt_ta": "ஹோட்டல் ஸ்ரீ லட்சுமி காயத்ரி முகப்பும் HLG பெயர்ப்பலகையும்",
+          "width": 516,
+          "height": 387
+        }
+      ]
     },
     {
       "slug": "naadody-restaurant",
@@ -733,7 +761,16 @@
         "https://wanderlog.com/list/geoCategory/198094/where-to-eat-the-best-restaurants-in-tirunelveli"
       ],
       "verified": false,
-      "district": "tirunelveli"
+      "district": "tirunelveli",
+      "images": [
+        {
+          "src": "/assets/img/food/naadody-restaurant.jpg",
+          "alt": "Dining hall at Naadody Restaurant",
+          "alt_ta": "நாடோடி உணவகத்தின் உள்ளே சாப்பிடும் இடம்",
+          "width": 1052,
+          "height": 780
+        }
+      ]
     },
     {
       "slug": "buhari-hotel-tirunelveli",
@@ -758,7 +795,17 @@
         "https://wanderlog.com/list/geoCategory/198094/where-to-eat-the-best-restaurants-in-tirunelveli"
       ],
       "verified": false,
-      "district": "tirunelveli"
+      "district": "tirunelveli",
+      "images": [
+        {
+          "src": "/assets/img/food/buhari-hotel-tirunelveli.jpg",
+          "alt": "Buhari Hotel lit up at night",
+          "alt_ta": "இரவில் ஒளிரும் புஹாரி ஹோட்டல் முகப்பு",
+          "width": 546,
+          "height": 474,
+          "focus": "top"
+        }
+      ]
     }
   ]
 }
