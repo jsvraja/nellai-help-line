@@ -30,4 +30,6 @@ return [
     // 'max_suggestions_per_ip_day' => 3,
     // 'max_suggestions_per_day' => 50,
     // 'max_pending_suggestions' => 100,
+    // 'max_messages_per_ip_day' => 10,
+    // 'max_messages_per_day' => 200,
 ];

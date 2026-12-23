@@ -70,6 +70,6 @@ page_start([
     </ul>
   </section>
 <?php endforeach; ?>
-  <p class="note"><a href="<?= e(ask_href()) ?>"><?= e(t('add_listing')) ?></a></p>
+  <p class="note"><a href="<?= e(ask_href(tr($category, 'name') . ': ', 'wrong')) ?>" rel="nofollow"><?= e(t('add_listing')) ?></a></p>
 </div>
 <?php page_end();

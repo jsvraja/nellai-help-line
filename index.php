@@ -6,6 +6,7 @@ require __DIR__ . '/inc/bootstrap.php';
 require __DIR__ . '/inc/layout.php';
 require __DIR__ . '/inc/food.php';
 require __DIR__ . '/inc/place-suggest.php';
+require __DIR__ . '/inc/contact.php';
 
 $path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
 $path = trim(rawurldecode($path), '/');

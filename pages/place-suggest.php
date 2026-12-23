@@ -31,10 +31,10 @@ page_start([
 <?php if ($thanks): ?>
   <p class="flash ok" role="status"><?= icon('check') ?> <?= e(t('ps_thanks')) ?></p>
   <p><?= e(t('ps_photo_note')) ?></p>
-  <p><?= ask_button(t('ps_title')) ?> <a class="btn ghost" href="<?= e(url('visit/')) ?>">← <?= e(t('back_to_visit')) ?></a></p>
+  <p><?= ask_button(t('ps_title') . ': ', 'other') ?> <a class="btn ghost" href="<?= e(url('visit/')) ?>">← <?= e(t('back_to_visit')) ?></a></p>
 <?php elseif (!$on): ?>
   <p><?= e(t('ps_off')) ?></p>
-  <p><?= ask_button(t('ps_title')) ?></p>
+  <p><?= ask_button(t('ps_title') . ': ', 'other') ?></p>
 <?php else: ?>
   <form class="rate-form suggest-form" method="post" action="<?= e(url('visit/suggest/')) ?>">
 <?php if ($error): ?>

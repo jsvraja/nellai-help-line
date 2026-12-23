@@ -138,10 +138,7 @@ function page_end(): void
 <?php if (real_phone($s['phone'])): ?>
         <?= e(t('phone')) ?>: <?= phone_html(['phone' => $s['phone'], 'verified' => $s['phone_verified']]) ?><br>
 <?php endif; ?>
-<?php if (whatsapp_ready()): ?>
-        WhatsApp: <a href="<?= e(whatsapp_link()) ?>" rel="noopener"><?= e($s['whatsapp']) ?></a><br>
-<?php endif; ?>
-        <?= e(t('email')) ?>: <a href="mailto:<?= e($s['email']) ?>"><?= e($s['email']) ?></a>
+        <a href="<?= e(url('contact/')) ?>"><?= e(t('ct_footer')) ?></a>
       </p>
     </div>
     <div>
@@ -163,11 +160,7 @@ function page_end(): void
   <a class="dock-sos" href="tel:112"><?= icon('phone') ?><span><?= e(t('call')) ?> 112</span></a>
   <a href="<?= e(url('directory/')) ?>"><?= icon('hospitals') ?><span><?= e(t('nav_directory')) ?></span></a>
   <a href="<?= e(url('visit/')) ?>"><?= icon('map') ?><span><?= e(t('explore')) ?></span></a>
-<?php if (whatsapp_ready()): ?>
-  <a href="<?= e(whatsapp_link()) ?>" rel="noopener"><?= icon('whatsapp') ?><span><?= e(t('chat')) ?></span></a>
-<?php else: ?>
   <a href="<?= e(url('contact/')) ?>"><?= icon('chat') ?><span><?= e(t('chat')) ?></span></a>
-<?php endif; ?>
 </nav>
 </body>
 </html>
@@ -283,7 +276,7 @@ function trip_planner(): void
         'places' => $places,
         'clusters' => $clusters,
         'month' => current_month(),
-        'wa' => whatsapp_ready() ? whatsapp_link() : '',
+        'ask' => ask_href('', 'trip'),
         't' => [
             'day' => t('planner_day'),
             'hrs' => t('planner_hours'),
@@ -322,7 +315,7 @@ function trip_planner(): void
       </div>
     </form>
     <div class="plan-out" aria-live="polite"></div>
-    <noscript><p class="note"><a href="<?= e(ask_href()) ?>"><?= e(t('plan_help')) ?></a></p></noscript>
+    <noscript><p class="note"><a href="<?= e(ask_href('', 'trip')) ?>"><?= e(t('plan_help')) ?></a></p></noscript>
   </section>
 <?php
 }

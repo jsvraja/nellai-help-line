@@ -32,6 +32,6 @@ page_start(['title' => t('emergency_seo_title'), 'description' => t('emergency_d
     </ul>
   </section>
 <?php endforeach; ?>
-  <p class="note"><a href="<?= e(ask_href()) ?>"><?= e(t('add_listing')) ?></a></p>
+  <p class="note"><a href="<?= e(ask_href(t('nav_emergency') . ': ', 'wrong')) ?>" rel="nofollow"><?= e(t('add_listing')) ?></a></p>
 </div>
 <?php page_end();

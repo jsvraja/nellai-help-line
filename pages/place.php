@@ -137,7 +137,7 @@ $faq = $place['faq'] ?? [];
 <?php endif; ?>
       <h2><?= icon('map') ?> <?= e(t('nearest_town')) ?></h2>
       <p><?= e(tr($place, 'nearest_town')) ?></p>
-      <?= ask_button($place['name'], 'btn wa full') ?>
+      <?= ask_button(tr($place, 'name') . ': ', 'trip', 'btn full') ?>
       <p class="note"><?= e(t('plan_help')) ?></p>
 <?php if ($place['district'] === 'tenkasi' && empty($place['own'])) { tea_promo(true); } ?>
     </aside>
