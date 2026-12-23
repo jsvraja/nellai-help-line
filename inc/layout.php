@@ -210,6 +210,12 @@ function listing_card(array $item): void
 <?php
 }
 
+/** Class for photos that must keep their top edge when a card crops them ("focus": "top"). */
+function photo_class(array $photo): string
+{
+    return ($photo['focus'] ?? '') === 'top' ? ' class="focus-top"' : '';
+}
+
 /** Card for one tourist place, linking to its page. */
 function place_card(array $place, string $extra = ''): void
 {
@@ -219,7 +225,7 @@ function place_card(array $place, string $extra = ''): void
   <li class="place-card reveal t-<?= e($theme) ?> <?= e($extra) ?>" data-kind="<?= e($place['kind']) ?>" data-district="<?= e($place['district']) ?>" data-season="<?= in_season($place) ? '1' : '0' ?>">
     <a href="<?= e(url('visit/' . $place['slug'] . '/')) ?>">
 <?php if ($photo = $place['images'][0] ?? null): ?>
-      <span class="place-art has-photo" aria-hidden="true"><img src="<?= e($photo['src']) ?>" alt="" width="<?= (int) $photo['width'] ?>" height="<?= (int) $photo['height'] ?>" loading="lazy" decoding="async"></span>
+      <span class="place-art has-photo" aria-hidden="true"><img<?= photo_class($photo) ?> src="<?= e($photo['src']) ?>" alt="" width="<?= (int) $photo['width'] ?>" height="<?= (int) $photo['height'] ?>" loading="lazy" decoding="async"></span>
 <?php else: ?>
       <span class="place-art" aria-hidden="true"><?= icon(place_icon($place), 'ic big') ?></span>
 <?php endif; ?>

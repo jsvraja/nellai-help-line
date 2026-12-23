@@ -104,7 +104,7 @@ $faq = $place['faq'] ?? [];
     <div class="prose reveal">
 <?php if ($photo = $images[0] ?? null): ?>
       <figure class="place-photo">
-        <img src="<?= e($photo['src']) ?>" alt="<?= e(tr($photo, 'alt') ?: $name) ?>"<?= isset($photo['width'], $photo['height']) ? ' width="' . (int) $photo['width'] . '" height="' . (int) $photo['height'] . '"' : '' ?> decoding="async">
+        <img<?= photo_class($photo) ?> src="<?= e($photo['src']) ?>" alt="<?= e(tr($photo, 'alt') ?: $name) ?>"<?= isset($photo['width'], $photo['height']) ? ' width="' . (int) $photo['width'] . '" height="' . (int) $photo['height'] . '"' : '' ?> decoding="async">
 <?php if (!empty($photo['credit'])): ?>
         <figcaption><?= e(t('photo_by')) ?>: <?= e($photo['credit']) ?></figcaption>
 <?php endif; ?>

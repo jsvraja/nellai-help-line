@@ -520,6 +520,7 @@ html[lang="ta"] .tea-mini small { text-transform: none; letter-spacing: 0; }
 .food-card a:hover .food-art .ic { transform: scale(1.12) rotate(-4deg); }
 .food-photo { display: block; height: 150px; overflow: hidden; }
 .food-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+img.focus-top { object-position: top; }
 .food-body { display: flex; flex-direction: column; gap: 4px; padding: 14px 18px 16px; flex: 1; }
 .food-body h3 { margin: 0; }
 .food-body .known { font-size: .9rem; color: var(--muted); }

@@ -125,7 +125,7 @@ foreach ($tiles as $tile): $d = added_date($tile); ?>
     <li class="new-tile reveal">
       <a href="<?= e($tile['href']) ?>">
 <?php if ($tile['photo']): ?>
-        <span class="new-art has-photo" aria-hidden="true"><img src="<?= e($tile['photo']['src']) ?>" alt="" width="<?= (int) $tile['photo']['width'] ?>" height="<?= (int) $tile['photo']['height'] ?>" loading="lazy" decoding="async"></span>
+        <span class="new-art has-photo" aria-hidden="true"><img<?= photo_class($tile['photo']) ?> src="<?= e($tile['photo']['src']) ?>" alt="" width="<?= (int) $tile['photo']['width'] ?>" height="<?= (int) $tile['photo']['height'] ?>" loading="lazy" decoding="async"></span>
 <?php else: ?>
         <span class="new-art <?= e($tile['art']) ?>" aria-hidden="true"><?= icon($tile['icon'], 'ic big') ?></span>
 <?php endif; ?>
