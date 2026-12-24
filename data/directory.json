@@ -560,6 +560,19 @@
           "note_ta": "வெளியூர் மற்றும் நகரப் பேருந்துகள்"
         },
         {
+          "name": "Palayamkottai Bus Stand",
+          "name_ta": "பாளையங்கோட்டை பேருந்து நிலையம்",
+          "area": "Palayamkottai",
+          "area_ta": "பாளையங்கோட்டை",
+          "district": "tirunelveli",
+          "phone": "+91 00000 00000",
+          "verified": false,
+          "map": "Palayamkottai Bus Stand",
+          "note": "Town and nearby-town buses",
+          "note_ta": "நகர மற்றும் அருகிலுள்ள ஊர்ப் பேருந்துகள்",
+          "added": "2026-12-24"
+        },
+        {
           "name": "Tenkasi Bus Stand",
           "name_ta": "தென்காசி பேருந்து நிலையம்",
           "area": "Tenkasi",

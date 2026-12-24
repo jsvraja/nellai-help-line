@@ -214,6 +214,55 @@
       ]
     },
     {
+      "slug": "karaiyar-dam",
+      "district": "tirunelveli",
+      "kind": "dam",
+      "name": "Karaiyar Dam",
+      "name_ta": "காரையார் அணை",
+      "summary": "A forest dam on the hill road above Papanasam, with boating and hill views.",
+      "summary_ta": "பாபநாசத்துக்கு மேலே மலைப்பாதையில், படகு சவாரியும் மலைக் காட்சியும் உள்ள வன அணை.",
+      "about": "Karaiyar Dam sits in the Western Ghats about 25 km from Ambasamudram, past Papanasam. It is the starting point for the boat to Banatheertham Falls when the service runs. A forest entry fee is collected at the check post. Carry food and water: shops on the way are few.",
+      "about_ta": "காரையார் அணை அம்பாசமுத்திரத்திலிருந்து சுமார் 25 கி.மீ., பாபநாசத்தைத் தாண்டி மேற்குத் தொடர்ச்சி மலையில் உள்ளது. படகுச் சேவை இயங்கும் போது பாணதீர்த்தம் அருவிக்குச் செல்லும் படகு இங்கிருந்து புறப்படும். சோதனைச் சாவடியில் வன நுழைவுக் கட்டணம் வசூலிக்கப்படும். வழியில் கடைகள் குறைவு, உணவும் தண்ணீரும் எடுத்துச் செல்லவும்.",
+      "best_time": "December to March.",
+      "best_time_ta": "டிசம்பர் முதல் மார்ச் வரை.",
+      "nearest_town": "Papanasam",
+      "nearest_town_ta": "பாபநாசம்",
+      "map": "Karaiyar Dam",
+      "season": [
+        1,
+        2,
+        3,
+        12
+      ],
+      "cluster": "papanasam-hills",
+      "hours": 2,
+      "added": "2026-12-24"
+    },
+    {
+      "slug": "banatheertham-falls",
+      "district": "tirunelveli",
+      "kind": "waterfall",
+      "name": "Banatheertham Falls",
+      "name_ta": "பாணதீர்த்தம் அருவி",
+      "summary": "A year-round waterfall above Karaiyar Dam, reached by boat and a short walk.",
+      "summary_ta": "காரையார் அணைக்கு மேலே, படகிலும் சிறு நடையிலும் சென்றடையும் ஆண்டு முழுவதும் நீர் வரும் அருவி.",
+      "about": "The falls are on the Thamirabarani above Karaiyar Dam, inside the tiger reserve. Visitors usually take a boat across the dam and walk a short way up to the falls. Boat service and entry have been stopped for long periods in the past, so check with the forest check post at Papanasam before you go. The pool in the middle is deep and dangerous: bathe only where it is allowed.",
+      "about_ta": "காரையார் அணைக்கு மேலே, புலிகள் காப்பகப் பகுதிக்குள் தாமிரபரணியில் இந்த அருவி உள்ளது. அணையைப் படகில் கடந்து சிறிது தூரம் நடந்து அருவியை அடையலாம். கடந்த காலங்களில் படகுச் சேவையும் அனுமதியும் நீண்ட காலம் நிறுத்தப்பட்டிருந்ததால், செல்லும் முன் பாபநாசம் வனச் சோதனைச் சாவடியில் விசாரிக்கவும். நடுவில் உள்ள குழி ஆழமானது, ஆபத்தானது: அனுமதிக்கப்பட்ட இடத்தில் மட்டுமே குளிக்கவும்.",
+      "best_time": "December to February.",
+      "best_time_ta": "டிசம்பர் முதல் பிப்ரவரி வரை.",
+      "nearest_town": "Papanasam",
+      "nearest_town_ta": "பாபநாசம்",
+      "map": "Banatheertham Falls",
+      "season": [
+        1,
+        2,
+        12
+      ],
+      "cluster": "papanasam-hills",
+      "hours": 3,
+      "added": "2026-12-24"
+    },
+    {
       "slug": "kalakkad-mundanthurai",
       "district": "tirunelveli",
       "kind": "wildlife",
