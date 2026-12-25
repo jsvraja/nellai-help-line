@@ -1245,6 +1245,31 @@
       "hours": 2
     },
     {
+      "slug": "karuppanadhi-dam",
+      "district": "tenkasi",
+      "kind": "dam",
+      "added": "2026-12-25",
+      "name": "Karuppanadhi Dam",
+      "name_ta": "கருப்பாநதி அணை",
+      "summary": "A quiet dam at the foot of the Western Ghats near Chokkampatti, about 13 km from Kadayanallur.",
+      "summary_ta": "கடையநல்லூரிலிருந்து சுமார் 13 கி.மீ., சொக்கம்பட்டி அருகே மேற்குத் தொடர்ச்சி மலையடிவாரத்தில் உள்ள அமைதியான அணை.",
+      "about": "Built on the Karuppanadhi river and opened in 1977, the dam waters the fields of Kadayanallur taluk. It has open hill views and few crowds, so it suits a short evening trip. There are few shops near the dam, so carry water and snacks.",
+      "about_ta": "கருப்பாநதி ஆற்றின் மீது கட்டப்பட்டு 1977-இல் திறக்கப்பட்ட இந்த அணை, கடையநல்லூர் வட்டத்து வயல்களுக்கு நீர் தருகிறது. மலைக் காட்சியும் குறைந்த கூட்டமும் இருப்பதால் மாலை நேரச் சிறு பயணத்துக்கு ஏற்றது. அணை அருகே கடைகள் குறைவு, தண்ணீரும் தின்பண்டமும் எடுத்துச் செல்லவும்.",
+      "best_time": "October to January, after the monsoon fills it.",
+      "best_time_ta": "அக்டோபர் முதல் ஜனவரி வரை, மழைக்குப் பின் அணை நிரம்பும் போது.",
+      "nearest_town": "Kadayanallur",
+      "nearest_town_ta": "கடையநல்லூர்",
+      "map": "Karuppanadhi Dam",
+      "season": [
+        10,
+        11,
+        12,
+        1
+      ],
+      "cluster": "courtallam",
+      "hours": 2
+    },
+    {
       "slug": "gadananathi-dam-sivasailam",
       "added": "2026-12-19",
       "district": "tenkasi",
@@ -1400,6 +1425,31 @@
         }
       ],
       "locality": "Pavoorchatram"
+    },
+    {
+      "slug": "shenbagadevi-falls",
+      "district": "tenkasi",
+      "kind": "waterfall",
+      "added": "2026-12-25",
+      "name": "Shenbagadevi Falls",
+      "name_ta": "செண்பகாதேவி அருவி",
+      "summary": "A forest falls about 2 km above Courtallam Main Falls, with a Shenbagadevi Amman temple nearby. Closed to the public for now.",
+      "summary_ta": "குற்றாலம் பேரருவிக்கு மேலே சுமார் 2 கி.மீ. தொலைவில், அருகில் செண்பகாதேவி அம்மன் கோயிலுடன் உள்ள வன அருவி. தற்போது பொதுமக்களுக்கு அனுமதி இல்லை.",
+      "about": "The falls are about 600 feet up in the hills, reached by a trek on a rough forest path from the Main Falls. The area is now inside the Kalakkad Mundanthurai Tiger Reserve, and the district administration says the public is not allowed in, for safety and forest reasons. Do not try to go on your own. Ask the forest department at Courtallam whether any guided visit is open.",
+      "about_ta": "இந்த அருவி மலையில் சுமார் 600 அடி உயரத்தில் உள்ளது; பேரருவியிலிருந்து கரடுமுரடான வனப் பாதையில் நடந்து செல்ல வேண்டும். இப்பகுதி தற்போது களக்காடு முண்டந்துறை புலிகள் காப்பகத்துக்குள் உள்ளதால், பாதுகாப்பு மற்றும் வனக் காரணங்களுக்காகப் பொதுமக்களுக்கு அனுமதி இல்லை என்று மாவட்ட நிர்வாகம் தெரிவிக்கிறது. தனியாகச் செல்ல முயல வேண்டாம். வழிகாட்டியுடன் செல்ல அனுமதி உள்ளதா என குற்றாலம் வனத்துறையிடம் கேட்கவும்.",
+      "best_time": "Closed to the public now. Check with the forest department first.",
+      "best_time_ta": "தற்போது பொதுமக்களுக்கு அனுமதி இல்லை. முதலில் வனத்துறையிடம் விசாரிக்கவும்.",
+      "nearest_town": "Courtallam",
+      "nearest_town_ta": "குற்றாலம்",
+      "map": "Shenbagadevi Falls Courtallam",
+      "season": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "cluster": "courtallam",
+      "hours": 3
     }
   ],
   "clusters": [
