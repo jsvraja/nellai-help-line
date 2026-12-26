@@ -391,6 +391,7 @@ legend { font-weight: 700; font-size: .9rem; margin-bottom: 8px; }
 /* Scroll reveal (only when JS is on) */
 .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s var(--ease), transform .6s var(--ease); }
 .js .reveal.in { opacity: 1; transform: none; }
+.js .reveal:target { opacity: 1; transform: none; transition: none; }
 
 /* Namma Tea Kadai: the site's own tea shop feature */
 .page-hero.t-chai { background: radial-gradient(900px 400px at 90% 0%, rgba(255,196,120,.35), transparent 60%), linear-gradient(150deg, #8a4512, #2b1206); }
@@ -625,4 +626,11 @@ html[lang="ta"] .new-type { text-transform: none; letter-spacing: 0; }
   .new-body { padding: 10px 12px 12px; }
   .new-body strong { font-size: .92rem; }
   .new-body .sub { font-size: .8rem; }
+}
+
+/* On phones the sticky header wraps to two rows (about 104px), so links that jump to a spot on the page stop below it */
+/* site.js sets the exact height; these are the fallbacks */
+@media (max-width: 760px) {
+  html { scroll-padding-top: 120px; }
+  html[lang="ta"] { scroll-padding-top: 170px; }
 }
