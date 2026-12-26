@@ -528,6 +528,19 @@
           "map": "Palayankottai Head Post Office 627002",
           "note": "Speed post, parcels, savings accounts and Aadhaar services. Counter hours are about 9 AM to 2 PM, Mon to Sat; check before you go.",
           "note_ta": "ஸ்பீட் போஸ்ட், பார்சல், சேமிப்புக் கணக்கு, ஆதார் சேவைகள். கவுண்டர் நேரம் சுமார் காலை 9 முதல் மதியம் 2 வரை, திங்கள் முதல் சனி; செல்லும் முன் உறுதி செய்யவும்."
+        },
+        {
+          "name": "Passport Seva Kendra, Tirunelveli",
+          "name_ta": "பாஸ்போர்ட் சேவா கேந்திரா, திருநெல்வேலி",
+          "added": "2026-12-26",
+          "area": "Head Post Office campus, Trivandrum Road, Palayamkottai",
+          "area_ta": "தலைமை அஞ்சல் நிலைய வளாகம், திருவனந்தபுரம் சாலை, பாளையங்கோட்டை",
+          "district": "tirunelveli",
+          "phone": "+91 00000 00000",
+          "verified": false,
+          "map": "Passport Seva Kendra Tirunelveli",
+          "note": "Passport appointments for Tirunelveli, Thoothukudi and Kanyakumari districts. Book online at passportindia.gov.in first, and go to the address on your appointment slip.",
+          "note_ta": "திருநெல்வேலி, தூத்துக்குடி, கன்னியாகுமரி மாவட்டங்களுக்கான பாஸ்போர்ட் சந்திப்பு. முதலில் passportindia.gov.in-இல் முன்பதிவு செய்து, சந்திப்புச் சீட்டில் உள்ள முகவரிக்குச் செல்லவும்."
         }
       ]
     },
