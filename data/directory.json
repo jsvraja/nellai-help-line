@@ -276,6 +276,30 @@
           "added": "2026-12-23"
         },
         {
+          "name": "Vikramasingapuram Police Station",
+          "name_ta": "விக்கிரமசிங்கபுரம் காவல் நிலையம்",
+          "area": "Vikramasingapuram",
+          "area_ta": "விக்கிரமசிங்கபுரம்",
+          "district": "tirunelveli",
+          "phone": "+91 4634 220330",
+          "verified": false,
+          "map": "Vikramasingapuram Police Station, Tirunelveli district",
+          "added": "2026-12-26",
+          "sources": ["https://www.tnurbantree.tn.gov.in/vikramasingapuram/important-contacts/"]
+        },
+        {
+          "name": "Seethaparpanallur Police Station",
+          "name_ta": "சீதபற்பநல்லூர் காவல் நிலையம்",
+          "area": "Seethaparpanallur",
+          "area_ta": "சீதபற்பநல்லூர்",
+          "district": "tirunelveli",
+          "phone": "+91 462 2487122",
+          "verified": false,
+          "map": "Seethaparpanallur Police Station, Tirunelveli district",
+          "added": "2026-12-26",
+          "sources": ["https://tirunelveli.nic.in/department/district-police-offices/page/4/"]
+        },
+        {
           "name": "Nanguneri Police Station",
           "name_ta": "நாங்குநேரி காவல் நிலையம்",
           "area": "Nanguneri",
@@ -467,7 +491,20 @@
           "district": "tirunelveli",
           "phone": "+91 462 2913160",
           "verified": false,
-          "map": "Police Commissioner Office Tirunelveli"
+          "map": "Police Commissioner Office Tirunelveli",
+          "sources": ["https://www.erolls.tn.gov.in/blo/SPs.aspx"]
+        },
+        {
+          "name": "Superintendent of Police Office, Tirunelveli",
+          "name_ta": "காவல் கண்காணிப்பாளர் அலுவலகம், திருநெல்வேலி",
+          "area": "High Ground Road, Palayamkottai",
+          "area_ta": "ஹைகிரவுண்ட் சாலை, பாளையங்கோட்டை",
+          "district": "tirunelveli",
+          "phone": "+91 462 2568020",
+          "verified": false,
+          "map": "Superintendent of Police Office, Palayamkottai, Tirunelveli",
+          "added": "2026-12-26",
+          "sources": ["https://www.erolls.tn.gov.in/blo/SPs.aspx"]
         },
         {
           "name": "Superintendent of Police Office, Tenkasi",
@@ -475,9 +512,10 @@
           "area": "Tenkasi",
           "area_ta": "தென்காசி",
           "district": "tenkasi",
-          "phone": "+91 00000 00000",
+          "phone": "+91 4633 299100",
           "verified": false,
-          "map": "SP Office Tenkasi"
+          "map": "SP Office Tenkasi",
+          "sources": ["https://www.erolls.tn.gov.in/blo/SPs.aspx"]
         },
         {
           "name": "Regional Transport Office (RTO), Tirunelveli",
