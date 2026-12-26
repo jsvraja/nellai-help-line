@@ -214,6 +214,30 @@
       ]
     },
     {
+      "slug": "manjolai-hills",
+      "district": "tirunelveli",
+      "kind": "wildlife",
+      "added": "2026-12-26",
+      "name": "Manjolai Hills",
+      "name_ta": "மாஞ்சோலை மலை",
+      "summary": "Tea estate hills about 1,160 m up, past Manimuthar, with views over the tiger reserve. Forest permission needed.",
+      "summary_ta": "மணிமுத்தாறைத் தாண்டி சுமார் 1,160 மீ உயரத்தில், புலிகள் காப்பகக் காட்சியுடன் கூடிய தேயிலைத் தோட்ட மலைகள். வனத்துறை அனுமதி தேவை.",
+      "about": "The road climbs from Manimuthar through Manjolai, Kakkachi and Nalumukku to the Kuthiraivetti viewpoint, about 63 km from Tirunelveli. The area is inside the Kalakkad Mundanthurai Tiger Reserve. Private vehicles need forest department permission, and the tea estate closed in 2024, so rules can change. Check at the Manimuthar forest check post before you plan the trip. There are no hotels on top; carry food and water and come back before dark.",
+      "about_ta": "மணிமுத்தாறிலிருந்து மாஞ்சோலை, காக்காச்சி, நாலுமுக்கு வழியாகக் குதிரைவெட்டி காட்சி முனை வரை மலைப்பாதை செல்கிறது; திருநெல்வேலியிலிருந்து சுமார் 63 கி.மீ. இப்பகுதி களக்காடு முண்டந்துறை புலிகள் காப்பகத்துக்குள் உள்ளது. தனியார் வாகனங்களுக்கு வனத்துறை அனுமதி தேவை; தேயிலைத் தோட்டம் 2024-இல் மூடப்பட்டதால் விதிகள் மாறலாம். பயணம் திட்டமிடும் முன் மணிமுத்தாறு வனச் சோதனைச் சாவடியில் விசாரிக்கவும். மேலே தங்கும் விடுதிகள் இல்லை; உணவும் தண்ணீரும் எடுத்துச் சென்று இருட்டும் முன் திரும்பவும்.",
+      "best_time": "March to May for cool weather; check forest permission first.",
+      "best_time_ta": "குளிர்ச்சிக்கு மார்ச் முதல் மே வரை; முதலில் வனத்துறை அனுமதியை உறுதி செய்யவும்.",
+      "nearest_town": "Manimuthar",
+      "nearest_town_ta": "மணிமுத்தாறு",
+      "map": "Manjolai Tea Estate",
+      "season": [
+        3,
+        4,
+        5
+      ],
+      "cluster": "papanasam-hills",
+      "hours": 6
+    },
+    {
       "slug": "karaiyar-dam",
       "district": "tirunelveli",
       "kind": "dam",
@@ -261,6 +285,39 @@
       "cluster": "papanasam-hills",
       "hours": 3,
       "added": "2026-12-24"
+    },
+    {
+      "slug": "thiruppudaimarudur-temple",
+      "district": "tirunelveli",
+      "kind": "heritage",
+      "added": "2026-12-26",
+      "name": "Thiruppudaimarudur Narumbunathar Temple",
+      "name_ta": "திருப்புடைமருதூர் நாறும்பூநாதர் கோயில்",
+      "summary": "A 1,100-year-old Shiva temple on the Thamirabarani near Veeravanallur, with rare old murals in its tower.",
+      "summary_ta": "வீரவநல்லூர் அருகே தாமிரபரணிக் கரையில், கோபுரத்தில் அரிய பழைய ஓவியங்களுடன் கூடிய 1,100 ஆண்டுப் பழமையான சிவன் கோயில்.",
+      "about": "The five-tier tower holds hundreds of 16th and 17th century paintings of the Ramayana, Mahabharata and Thiruvilaiyadal stories. One floor shows the 1532 battle on the Thamirabarani between the Travancore king and the Vijayanagara army. The river ghat beside the temple is calm and good for a quiet visit. Ask the temple staff before going up the tower, and do not touch the paintings.",
+      "about_ta": "ஐந்து நிலைக் கோபுரத்தில் இராமாயணம், மகாபாரதம், திருவிளையாடல் கதைகளைச் சொல்லும் 16, 17-ஆம் நூற்றாண்டு ஓவியங்கள் நூற்றுக்கணக்கில் உள்ளன. ஒரு நிலையில், 1532-இல் தாமிரபரணிக் கரையில் திருவிதாங்கூர் மன்னருக்கும் விஜயநகரப் படைக்கும் இடையே நடந்த போர் வரையப்பட்டுள்ளது. கோயிலை ஒட்டிய ஆற்றுப் படித்துறை அமைதியானது. கோபுரத்தில் ஏறும் முன் கோயில் பணியாளர்களிடம் கேட்கவும்; ஓவியங்களைத் தொட வேண்டாம்.",
+      "best_time": "All year. Mornings are cooler.",
+      "best_time_ta": "ஆண்டு முழுவதும். காலை நேரம் குளிர்ச்சியானது.",
+      "nearest_town": "Veeravanallur",
+      "nearest_town_ta": "வீரவநல்லூர்",
+      "map": "Thiruppudaimarudur Narumbunathar Temple",
+      "season": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "cluster": "papanasam-hills",
+      "hours": 2
     },
     {
       "slug": "kalakkad-mundanthurai",
