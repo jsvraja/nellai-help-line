@@ -180,6 +180,32 @@
       ]
     },
     {
+      "slug": "kalyana-theertham",
+      "district": "tirunelveli",
+      "kind": "waterfall",
+      "added": "2026-12-27",
+      "name": "Kalyana Theertham",
+      "name_ta": "கல்யாண தீர்த்தம்",
+      "summary": "A clear stream and small falls on the hill just above Agasthiyar Falls, with the Kodi Lingeswarar temple.",
+      "summary_ta": "அகஸ்தியர் அருவிக்கு மேலே உள்ள குன்றில், கோடி லிங்கேஸ்வரர் கோயிலுடன் கூடிய தெளிந்த ஓடையும் சிறு அருவியும்.",
+      "about": "Walk up the hill path above Agasthiyar Falls to reach it. The small Kodi Lingeswarar temple has shrines for Shiva and Loka Nayaki, and idols of Agasthiyar and Lopamudra sit on a rock by the stream. You may bathe in the stream, but going up to the falls itself is not allowed for safety. The path is steep and slippery after rain, so wear footwear with grip.",
+      "about_ta": "அகஸ்தியர் அருவிக்கு மேலே உள்ள மலைப்பாதையில் ஏறிச் செல்லலாம். சிறிய கோடி லிங்கேஸ்வரர் கோயிலில் சிவனுக்கும் லோக நாயகிக்கும் சன்னதிகள் உள்ளன; ஓடைக் கரையில் பாறையில் அகஸ்தியர், லோபாமுத்திரை சிலைகள் உள்ளன. ஓடையில் குளிக்கலாம், ஆனால் பாதுகாப்புக் காரணமாக அருவி வரை செல்ல அனுமதி இல்லை. மழைக்குப் பின் பாதை செங்குத்தாகவும் வழுக்கலாகவும் இருக்கும், பிடிப்புள்ள காலணி அணியவும்.",
+      "best_time": "October to February.",
+      "best_time_ta": "அக்டோபர் முதல் பிப்ரவரி வரை.",
+      "nearest_town": "Papanasam",
+      "nearest_town_ta": "பாபநாசம்",
+      "map": "Kalyana Theertham Papanasam",
+      "season": [
+        10,
+        11,
+        12,
+        1,
+        2
+      ],
+      "cluster": "papanasam-hills",
+      "hours": 2
+    },
+    {
       "slug": "manimuthar",
       "district": "tirunelveli",
       "kind": "dam",
@@ -394,6 +420,32 @@
           "height": 344
         }
       ]
+    },
+    {
+      "slug": "thalaiyanai",
+      "district": "tirunelveli",
+      "kind": "river",
+      "added": "2026-12-27",
+      "name": "Thalaiyanai, Kalakkad",
+      "name_ta": "தலையணை, களக்காடு",
+      "summary": "A forest eco-tourism spot above Kalakkad where people bathe in the water flowing over a check dam. Inside the tiger reserve.",
+      "summary_ta": "களக்காட்டுக்கு மேலே, தடுப்பணையில் வழிந்தோடும் நீரில் மக்கள் குளிக்கும் வனச் சுற்றுலா இடம். புலிகள் காப்பகத்துக்குள் உள்ளது.",
+      "about": "Thalaiyanai is run by the forest department in the Kalakkad range of the Kalakkad Mundanthurai Tiger Reserve. It is a popular family picnic spot with a cool, shallow stream. When it rains hard in the hills, the forest department stops bathing and sometimes closes the spot completely, so check with the Kalakkad forest office before you go. Do not carry plastic, and follow the forest staff.",
+      "about_ta": "தலையணை, களக்காடு முண்டந்துறை புலிகள் காப்பகத்தின் களக்காடு வனச்சரகத்தில் வனத்துறையால் நடத்தப்படுகிறது. குளிர்ந்த, ஆழமில்லாத ஓடையுடன் குடும்பச் சுற்றுலாவுக்குப் பிரபலமான இடம். மலையில் கனமழை பெய்யும் போது வனத்துறை குளிக்கத் தடை விதிக்கும், சில நேரம் இடத்தையே மூடும்; எனவே செல்லும் முன் களக்காடு வன அலுவலகத்தில் விசாரிக்கவும். பிளாஸ்டிக் எடுத்துச் செல்ல வேண்டாம், வனப் பணியாளர்களின் அறிவுரையைப் பின்பற்றவும்.",
+      "best_time": "January to May; check forest permission first, especially after rain.",
+      "best_time_ta": "ஜனவரி முதல் மே வரை; குறிப்பாக மழைக்குப் பின், முதலில் வனத்துறை அனுமதியை உறுதி செய்யவும்.",
+      "nearest_town": "Kalakkad",
+      "nearest_town_ta": "களக்காடு",
+      "map": "Kalakad Thalayanai",
+      "season": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "cluster": "nanguneri",
+      "hours": 3
     },
     {
       "slug": "thirukurungudi",
