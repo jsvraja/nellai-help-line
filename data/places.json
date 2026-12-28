@@ -489,6 +489,33 @@
       ]
     },
     {
+      "slug": "thirumalai-nambi-temple",
+      "district": "tirunelveli",
+      "kind": "temple",
+      "added": "2026-12-28",
+      "name": "Thirumalai Nambi (Malaimel Nambi) Temple",
+      "name_ta": "திருமலை நம்பி (மலைமேல் நம்பி) கோயில்",
+      "summary": "A Perumal temple in the forest hills about 9 km above Thirukurungudi, reached by jeep or a stony trek.",
+      "summary_ta": "திருக்குறுங்குடிக்கு மேலே சுமார் 9 கி.மீ. மலைக் காட்டில் உள்ள பெருமாள் கோயில்; ஜீப்பிலோ கரடுமுரடான பாதையில் நடந்தோ செல்லலாம்.",
+      "about": "Private vehicles can go only up to the forest check post. Shared jeeps leave from in front of the Azhagiya Nambi temple in Thirukurungudi until about 2 PM (in 2023 the fare was around ₹1,500 per jeep for up to six people). Walking up is possible but the path is rough and has many monkeys. Devotees bathe at a small waterfall on the way. Saturdays, especially in Purattasi, are very crowded. Temple hours are roughly 9:30 AM to 3 PM, so start early.",
+      "about_ta": "தனியார் வாகனங்கள் வனச் சோதனைச் சாவடி வரை மட்டுமே செல்ல முடியும். திருக்குறுங்குடி அழகிய நம்பி கோயில் முன்பிருந்து பகல் சுமார் 2 மணி வரை பகிர்வு ஜீப்புகள் புறப்படும் (2023-இல் ஆறு பேர் வரை ஒரு ஜீப்புக்குச் சுமார் ₹1,500). நடந்தும் செல்லலாம், ஆனால் பாதை கரடுமுரடானது, குரங்குகள் அதிகம். வழியில் உள்ள சிறு அருவியில் பக்தர்கள் நீராடுவர். சனிக்கிழமைகளில், குறிப்பாகப் புரட்டாசியில், கூட்டம் மிக அதிகம். கோயில் நேரம் சுமார் காலை 9:30 முதல் மதியம் 3 வரை, எனவே சீக்கிரம் புறப்படவும்.",
+      "best_time": "October to March; avoid heavy-rain days.",
+      "best_time_ta": "அக்டோபர் முதல் மார்ச் வரை; கனமழை நாட்களைத் தவிர்க்கவும்.",
+      "nearest_town": "Thirukurungudi",
+      "nearest_town_ta": "திருக்குறுங்குடி",
+      "map": "Thirumalai Nambi Temple Thirukurungudi",
+      "season": [
+        10,
+        11,
+        12,
+        1,
+        2,
+        3
+      ],
+      "cluster": "nanguneri",
+      "hours": 5
+    },
+    {
       "slug": "koonthankulam",
       "district": "tirunelveli",
       "kind": "wildlife",
@@ -1043,6 +1070,39 @@
           "height": 350
         }
       ]
+    },
+    {
+      "slug": "vasudevanallur-ardhanareeswarar-temple",
+      "district": "tenkasi",
+      "kind": "temple",
+      "added": "2026-12-28",
+      "name": "Ardhanareeswarar Temple, Vasudevanallur",
+      "name_ta": "அர்த்தநாரீஸ்வரர் கோயில், வாசுதேவநல்லூர்",
+      "summary": "An old Pandya-era Shiva temple where the Lord is worshipped as Ardhanareeswarar, half Shiva and half Parvati.",
+      "summary_ta": "இறைவன் அர்த்தநாரீஸ்வரராக (பாதி சிவன், பாதி பார்வதி) வணங்கப்படும் பழமையான பாண்டியர் காலச் சிவன் கோயில்.",
+      "about": "The main deity is Chintamaninathar in the Ardhanareeswarar form, with the goddess Idabagavalli as part of the same idol. The temple was completed by a 14th-century Pandya king and has inscriptions from the 1500s. Look for the carved yali pillars before the sanctum, the Panchalinga shrine where daylight falls only on the middle lingam, and the elephant-shaped water outlet. It is on the Tenkasi–Rajapalayam road, about 23 km from Sankarankovil. There are no hotels in the village, so eat in Sankarankovil or Tenkasi.",
+      "about_ta": "மூலவர் சிந்தாமணிநாதர், அர்த்தநாரீஸ்வரர் வடிவில்; இடபாகவல்லி அம்மன் அதே திருமேனியில் உள்ளார். 14-ஆம் நூற்றாண்டுப் பாண்டிய மன்னரால் கட்டி முடிக்கப்பட்ட இக்கோயிலில் 1500-களின் கல்வெட்டுகள் உள்ளன. கருவறைக்கு முன் உள்ள யாளித் தூண்கள், நடு லிங்கத்தின் மீது மட்டும் பகல் ஒளி விழும் பஞ்சலிங்கச் சன்னதி, யானை வடிவ நீர் வடிகால் ஆகியவற்றைப் பாருங்கள். தென்காசி–ராஜபாளையம் சாலையில், சங்கரன்கோவிலிலிருந்து சுமார் 23 கி.மீ. ஊரில் உணவகங்கள் இல்லை; சங்கரன்கோவில் அல்லது தென்காசியில் சாப்பிடவும்.",
+      "best_time": "All year. Mornings are cooler.",
+      "best_time_ta": "ஆண்டு முழுவதும். காலை நேரம் குளிர்ச்சியானது.",
+      "nearest_town": "Sankarankovil",
+      "nearest_town_ta": "சங்கரன்கோவில்",
+      "map": "Ardhanareeswarar Temple Vasudevanallur",
+      "season": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "cluster": "sankarankovil",
+      "hours": 1
     },
     {
       "slug": "thirumalai-kovil",
