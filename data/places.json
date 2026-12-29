@@ -924,6 +924,31 @@
       ]
     },
     {
+      "slug": "tiger-falls-courtallam",
+      "district": "tenkasi",
+      "kind": "waterfall",
+      "added": "2026-12-29",
+      "name": "Tiger Falls (Puli Aruvi), Courtallam",
+      "name_ta": "புலி அருவி, குற்றாலம்",
+      "summary": "A small, gentle falls between Main Falls and Old Courtallam, good for children and elders.",
+      "summary_ta": "பேரருவிக்கும் பழைய குற்றாலத்துக்கும் இடையே உள்ள, குழந்தைகளுக்கும் முதியோருக்கும் ஏற்ற சிறிய, மென்மையான அருவி.",
+      "about": "Tiger Falls is about 2 km from the Courtallam bus stand, on the way to Old Courtallam. The flow is light, so it is the easiest Courtallam falls for small children and older people. There is a Sastha temple and a bathing ghat next to it. In peak season it gets crowded, and police stop bathing when the water rises, so follow their instructions.",
+      "about_ta": "புலி அருவி, குற்றாலம் பேருந்து நிலையத்திலிருந்து பழைய குற்றாலம் செல்லும் வழியில் சுமார் 2 கி.மீ. தொலைவில் உள்ளது. நீர் வேகம் குறைவு என்பதால் சிறு குழந்தைகளுக்கும் முதியோருக்கும் குற்றாலத்திலேயே எளிதான அருவி. அருகில் சாஸ்தா கோயிலும் குளியல் படித்துறையும் உள்ளன. சீசனில் கூட்டம் அதிகம்; நீர் அதிகரிக்கும் போது காவல்துறை குளிக்கத் தடை விதிக்கும், அவர்களின் அறிவுரையைப் பின்பற்றவும்.",
+      "best_time": "June to September.",
+      "best_time_ta": "ஜூன் முதல் செப்டம்பர் வரை.",
+      "nearest_town": "Courtallam",
+      "nearest_town_ta": "குற்றாலம்",
+      "map": "Tiger Falls Courtallam",
+      "season": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "cluster": "courtallam",
+      "hours": 1
+    },
+    {
       "slug": "five-falls",
       "district": "tenkasi",
       "kind": "waterfall",
@@ -1619,6 +1644,39 @@
       ],
       "cluster": "courtallam",
       "hours": 3
+    },
+    {
+      "slug": "ayikudi-balasubramanya-temple",
+      "district": "tenkasi",
+      "kind": "temple",
+      "added": "2026-12-29",
+      "name": "Ayikudi Balasubramanya Swamy Temple",
+      "name_ta": "ஆய்க்குடி பாலசுப்பிரமணிய சுவாமி கோயில்",
+      "summary": "A well-known Murugan temple on the Hanuman river at Ayikudi, about 7 km from Tenkasi.",
+      "summary_ta": "தென்காசியிலிருந்து சுமார் 7 கி.மீ., ஆய்க்குடியில் அனுமன் நதிக்கரையில் உள்ள புகழ்பெற்ற முருகன் கோயில்.",
+      "about": "Murugan here is Balasubramanya Swamy, also called Rama Subramanya Swamy, seated on a lotus with four hands, one holding a peacock. The temple also has shrines for Vishnu, Shiva, Ambika, Ganesha and Surya. It was once managed and renovated by the Travancore royal family. It is about 1 km from the Ayikudi bus stop and 12 km from Courtallam, so it fits easily into a Courtallam trip.",
+      "about_ta": "இங்கு முருகன் பாலசுப்பிரமணிய சுவாமி (ராம சுப்பிரமணிய சுவாமி) என்று அழைக்கப்படுகிறார்; தாமரை மீது அமர்ந்து, நான்கு கைகளுடன், ஒரு கையில் மயிலுடன் காட்சி தருகிறார். கோயிலில் விஷ்ணு, சிவன், அம்பிகை, விநாயகர், சூரியன் சன்னதிகளும் உள்ளன. ஒரு காலத்தில் திருவிதாங்கூர் அரச குடும்பம் இதை நிர்வகித்துப் புதுப்பித்தது. ஆய்க்குடி பேருந்து நிறுத்தத்திலிருந்து சுமார் 1 கி.மீ., குற்றாலத்திலிருந்து 12 கி.மீ. என்பதால் குற்றாலப் பயணத்துடன் எளிதாகச் சேர்க்கலாம்.",
+      "best_time": "All year. Mornings are cooler.",
+      "best_time_ta": "ஆண்டு முழுவதும். காலை நேரம் குளிர்ச்சியானது.",
+      "nearest_town": "Tenkasi",
+      "nearest_town_ta": "தென்காசி",
+      "map": "Ayikudi Balasubramanya Swamy Temple",
+      "season": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "cluster": "courtallam",
+      "hours": 1
     }
   ],
   "clusters": [
