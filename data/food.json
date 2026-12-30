@@ -882,6 +882,33 @@
       ],
       "verified": false,
       "district": "tirunelveli"
+    },
+    {
+      "slug": "sethu-mess",
+      "area": "palayamkottai",
+      "dishes": [
+        "meals",
+        "tiffin"
+      ],
+      "veg": "veg",
+      "type": "Restaurant",
+      "added": "2026-12-30",
+      "name": "Sethu Mess",
+      "name_ta": "சேது மெஸ்",
+      "known_for": "Simple veg meals",
+      "known_for_ta": "எளிய சைவ சாப்பாடு",
+      "about": "A small vegetarian mess on Tiruchendur Road serving tiffin in the morning and rice meals with sambar and rasam at lunch. Budget friendly, under ₹200 a person. Reviews are mixed, so treat it as a quick, cheap meal rather than a special trip.",
+      "about_ta": "திருச்செந்தூர் சாலையில் உள்ள சிறிய சைவ மெஸ்; காலையில் டிபன், மதியம் சாம்பார், ரசத்துடன் சாப்பாடு. ஒருவருக்கு ₹200-க்குள். விமர்சனங்கள் கலவையானவை, எனவே தனிப் பயணமாக அல்லாமல் விரைவான, மலிவான சாப்பாட்டுக்கு ஏற்றது.",
+      "address": "Shop No 228, Tiruchendur Road, Palayamkottai",
+      "address_ta": "கடை எண் 228, திருச்செந்தூர் சாலை, பாளையங்கோட்டை",
+      "map": "Sethu Mess Tiruchendur Road Palayamkottai",
+      "timings": "6:30 AM to 10:30 PM; Monday till 3:30 PM.",
+      "timings_ta": "காலை 6:30 முதல் இரவு 10:30 வரை; திங்கள் மதியம் 3:30 வரை.",
+      "sources": [
+        "https://restaurant-guru.in/Sethu-Mess-Tirunelveli"
+      ],
+      "verified": false,
+      "district": "tirunelveli"
     }
   ]
 }
