@@ -110,6 +110,9 @@ $same = array_slice($same, 0, 3);
 <?php if ($photo = $images[0] ?? null): ?>
       <figure class="place-photo">
         <img<?= photo_class($photo) ?> src="<?= e($photo['src']) ?>" alt="<?= e(tr($photo, 'alt') ?: $name) ?>" width="<?= (int) $photo['width'] ?>" height="<?= (int) $photo['height'] ?>" decoding="async">
+<?php if (!empty($photo['credit'])): ?>
+        <figcaption><?= photo_credit($photo) ?></figcaption>
+<?php endif; ?>
       </figure>
 <?php endif; ?>
       <p class="big-text"><?= e(tr($shop, 'about')) ?></p>

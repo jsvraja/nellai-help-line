@@ -209,6 +209,21 @@ function photo_class(array $photo): string
     return ($photo['focus'] ?? '') === 'top' ? ' class="focus-top"' : '';
 }
 
+/** "Photo: Name, CC BY-SA 4.0" line, with links to the source page and licence when given. */
+function photo_credit(array $photo): string
+{
+    $link = function (string $text, string $href): string {
+        return preg_match('~^https://~', $href)
+            ? '<a href="' . e($href) . '" target="_blank" rel="noopener">' . e($text) . '</a>'
+            : e($text);
+    };
+    $out = e(t('photo_by')) . ': ' . $link($photo['credit'], $photo['source_url'] ?? '');
+    if (!empty($photo['license'])) {
+        $out .= ', ' . $link($photo['license'], $photo['license_url'] ?? '');
+    }
+    return $out;
+}
+
 /** Card for one tourist place, linking to its page. */
 function place_card(array $place, string $extra = ''): void
 {
