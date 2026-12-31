@@ -541,6 +541,31 @@
       "hours": 5
     },
     {
+      "slug": "kodumudiyar-dam",
+      "district": "tirunelveli",
+      "kind": "dam",
+      "added": "2026-12-31",
+      "name": "Kodumudiyar Dam",
+      "name_ta": "கொடுமுடியாறு அணை",
+      "summary": "An irrigation dam at the foot of the Kalakkad hills near Thirukurungudi, completed in 2004.",
+      "summary_ta": "திருக்குறுங்குடி அருகே களக்காடு மலையடிவாரத்தில், 2004-இல் கட்டி முடிக்கப்பட்ட பாசன அணை.",
+      "about": "The dam stands where the Kodumudiyar and Kombaiyar forest streams meet, at the foot of the Western Ghats in Thirukurungudi village, Nanguneri taluk. It waters fields in the Nanguneri and Radhapuram taluks. It is a quiet spot with hill views, close to the Thirukurungudi temples. The area borders the tiger reserve, so ask locally or at the forest office whether visitors are allowed up to the dam.",
+      "about_ta": "மேற்குத் தொடர்ச்சி மலையடிவாரத்தில், நாங்குநேரி வட்டம் திருக்குறுங்குடி கிராமத்தில், கொடுமுடியாறு, கொம்பையாறு ஆகிய வன ஓடைகள் சேருமிடத்தில் இந்த அணை உள்ளது. நாங்குநேரி, ராதாபுரம் வட்ட வயல்களுக்கு நீர் தருகிறது. திருக்குறுங்குடி கோயில்களுக்கு அருகில், மலைக் காட்சியுடன் அமைதியான இடம். இப்பகுதி புலிகள் காப்பக எல்லையில் உள்ளதால், அணை வரை செல்ல அனுமதி உண்டா என உள்ளூரிலோ வன அலுவலகத்திலோ கேட்கவும்.",
+      "best_time": "October to January, after the monsoon.",
+      "best_time_ta": "மழைக்குப் பின், அக்டோபர் முதல் ஜனவரி வரை.",
+      "nearest_town": "Thirukurungudi",
+      "nearest_town_ta": "திருக்குறுங்குடி",
+      "map": "Kodumudiyar Dam",
+      "season": [
+        10,
+        11,
+        12,
+        1
+      ],
+      "cluster": "nanguneri",
+      "hours": 2
+    },
+    {
       "slug": "koonthankulam",
       "district": "tirunelveli",
       "kind": "wildlife",
@@ -1000,6 +1025,30 @@
       ],
       "cluster": "courtallam",
       "hours": 1
+    },
+    {
+      "slug": "honey-falls-courtallam",
+      "district": "tenkasi",
+      "kind": "waterfall",
+      "added": "2026-12-31",
+      "name": "Honey Falls (Thenaruvi), Courtallam",
+      "name_ta": "தேனருவி, குற்றாலம்",
+      "summary": "A horseshoe-shaped forest falls about 4 km above Main Falls, named for the beehives on its rocks. No bathing; entry often restricted.",
+      "summary_ta": "பேரருவிக்கு மேலே சுமார் 4 கி.மீ. தொலைவில், பாறைகளில் உள்ள தேன்கூடுகளால் பெயர் பெற்ற குதிரைலாட வடிவ வன அருவி. குளிக்க அனுமதி இல்லை; நுழைவு அடிக்கடி கட்டுப்படுத்தப்படும்.",
+      "about": "Three streams fall into a small pool inside the rainforest, and in the dry months bees build hives on the rock face. It is about a 2-hour trek from the Main Falls through forest. Bathing is not allowed here, and the forest department often closes the path for safety or after rain. Check with the forest office at Courtallam before you plan it, and never go alone.",
+      "about_ta": "மூன்று நீரோடைகள் மழைக்காட்டுக்குள் ஒரு சிறு குளத்தில் விழுகின்றன; வறண்ட மாதங்களில் பாறைச் சுவரில் தேனீக்கள் கூடு கட்டும். பேரருவியிலிருந்து காடு வழியாகச் சுமார் 2 மணி நேர நடை. இங்கு குளிக்க அனுமதி இல்லை; பாதுகாப்புக்காகவோ மழைக்குப் பின்னோ வனத்துறை அடிக்கடி பாதையை மூடும். திட்டமிடும் முன் குற்றாலம் வன அலுவலகத்தில் விசாரிக்கவும்; தனியாகச் செல்ல வேண்டாம்.",
+      "best_time": "Check with the forest department first; the path is often closed.",
+      "best_time_ta": "முதலில் வனத்துறையிடம் விசாரிக்கவும்; பாதை அடிக்கடி மூடப்படும்.",
+      "nearest_town": "Courtallam",
+      "nearest_town_ta": "குற்றாலம்",
+      "map": "Honey Falls Courtallam",
+      "season": [
+        1,
+        2,
+        3
+      ],
+      "cluster": "courtallam",
+      "hours": 5
     },
     {
       "slug": "five-falls",
