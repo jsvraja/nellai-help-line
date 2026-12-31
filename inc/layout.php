@@ -219,7 +219,7 @@ function photo_credit(array $photo): string
     };
     $out = e(t('photo_by')) . ': ' . $link($photo['credit'], $photo['source_url'] ?? '');
     if (!empty($photo['license'])) {
-        $out .= ', ' . $link($photo['license'], $photo['license_url'] ?? '');
+        $out .= ', ' . $link($photo['license'], $photo['license_url'] ?? '') . ' (' . e(t('photo_resized')) . ')';
     }
     return $out;
 }

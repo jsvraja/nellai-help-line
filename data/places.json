@@ -74,7 +74,20 @@
         12
       ],
       "cluster": "nellai-town",
-      "hours": 1
+      "hours": 1,
+      "images": [
+        {
+          "src": "/assets/img/places/nellai-halwa.jpg",
+          "alt": "A piece of glossy Tirunelveli halwa on a green leaf",
+          "alt_ta": "பச்சை இலையில் பளபளக்கும் திருநெல்வேலி அல்வா துண்டு",
+          "width": 960,
+          "height": 640,
+          "credit": "Sriramlaxman",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Tirunelveli_halwa.jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
     },
     {
       "slug": "thamirabarani-river",
@@ -261,7 +274,20 @@
         5
       ],
       "cluster": "papanasam-hills",
-      "hours": 6
+      "hours": 6,
+      "images": [
+        {
+          "src": "/assets/img/places/manjolai-hills.jpg",
+          "alt": "Tea bushes and tall trees at Manjolai with a hill behind",
+          "alt_ta": "பின்னணியில் மலையுடன் மாஞ்சோலையின் தேயிலைச் செடிகளும் உயர்ந்த மரங்களும்",
+          "width": 1200,
+          "height": 900,
+          "credit": "Archana Venkatraj",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Manjolai_Tea_estate.jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
     },
     {
       "slug": "karaiyar-dam",
@@ -898,7 +924,20 @@
       "lng": 77.8992,
       "schema_type": "TouristAttraction",
       "timings": "Swayambulinga Swamy Temple: 6 to 11 AM and 4 to 8 PM.",
-      "timings_ta": "சுயம்புலிங்க சுவாமி கோயில்: காலை 6–11, மாலை 4–8."
+      "timings_ta": "சுயம்புலிங்க சுவாமி கோயில்: காலை 6–11, மாலை 4–8.",
+      "images": [
+        {
+          "src": "/assets/img/places/uvari.jpg",
+          "alt": "Kappal Matha Church at Uvari, shaped like a ship carrying an aeroplane",
+          "alt_ta": "விமானத்தைச் சுமக்கும் கப்பல் வடிவில் அமைந்த உவரி கப்பல் மாதா தேவாலயம்",
+          "width": 500,
+          "height": 322,
+          "credit": "Beno Fernando",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Uvari_Kappal_Matha_Church.JPG",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+        }
+      ]
     },
     {
       "slug": "pattamadai-mats",
@@ -1024,7 +1063,19 @@
         12
       ],
       "cluster": "courtallam",
-      "hours": 1
+      "hours": 1,
+      "images": [
+        {
+          "src": "/assets/img/places/chitraruvi-courtallam.jpg",
+          "alt": "Chitraruvi falls running down over rocks among trees at Courtallam",
+          "alt_ta": "குற்றாலத்தில் மரங்களுக்கிடையே பாறைகள் மீது வழிந்தோடும் சிற்றருவி",
+          "width": 900,
+          "height": 1200,
+          "credit": "Raji.srinivas",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Chitraruvi.jpg",
+          "license": "Public domain"
+        }
+      ]
     },
     {
       "slug": "honey-falls-courtallam",
