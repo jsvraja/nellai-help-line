@@ -106,7 +106,7 @@ $faq = $place['faq'] ?? [];
       <figure class="place-photo">
         <img<?= photo_class($photo) ?> src="<?= e($photo['src']) ?>" alt="<?= e(tr($photo, 'alt') ?: $name) ?>"<?= isset($photo['width'], $photo['height']) ? ' width="' . (int) $photo['width'] . '" height="' . (int) $photo['height'] . '"' : '' ?> decoding="async">
 <?php if (!empty($photo['credit'])): ?>
-        <figcaption><?= e(t('photo_by')) ?>: <?= e($photo['credit']) ?></figcaption>
+        <figcaption><?= photo_credit($photo) ?></figcaption>
 <?php endif; ?>
       </figure>
 <?php endif; ?>

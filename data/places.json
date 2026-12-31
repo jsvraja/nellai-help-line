@@ -74,7 +74,20 @@
         12
       ],
       "cluster": "nellai-town",
-      "hours": 1
+      "hours": 1,
+      "images": [
+        {
+          "src": "/assets/img/places/nellai-halwa.jpg",
+          "alt": "A piece of glossy Tirunelveli halwa on a green leaf",
+          "alt_ta": "பச்சை இலையில் பளபளக்கும் திருநெல்வேலி அல்வா துண்டு",
+          "width": 960,
+          "height": 640,
+          "credit": "Sriramlaxman",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Tirunelveli_halwa.jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
     },
     {
       "slug": "thamirabarani-river",
@@ -261,7 +274,20 @@
         5
       ],
       "cluster": "papanasam-hills",
-      "hours": 6
+      "hours": 6,
+      "images": [
+        {
+          "src": "/assets/img/places/manjolai-hills.jpg",
+          "alt": "Tea bushes and tall trees at Manjolai with a hill behind",
+          "alt_ta": "பின்னணியில் மலையுடன் மாஞ்சோலையின் தேயிலைச் செடிகளும் உயர்ந்த மரங்களும்",
+          "width": 1200,
+          "height": 900,
+          "credit": "Archana Venkatraj",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Manjolai_Tea_estate.jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
     },
     {
       "slug": "karaiyar-dam",
@@ -286,7 +312,20 @@
       ],
       "cluster": "papanasam-hills",
       "hours": 2,
-      "added": "2026-12-24"
+      "added": "2026-12-24",
+      "images": [
+        {
+          "src": "/assets/img/places/karaiyar-dam.jpg",
+          "alt": "Karaiyar Dam wall and its water, with forested hills behind",
+          "alt_ta": "காட்டு மலைகளின் பின்னணியில் காரையார் அணையின் சுவரும் நீரும்",
+          "width": 960,
+          "height": 720,
+          "credit": "TNSE THIRESE ANTONY TNV",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Karaiyar_Dam.jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
     },
     {
       "slug": "servalar-dam",
@@ -311,7 +350,20 @@
         1
       ],
       "cluster": "papanasam-hills",
-      "hours": 2
+      "hours": 2,
+      "images": [
+        {
+          "src": "/assets/img/places/servalar-dam.jpg",
+          "alt": "Servalar Dam seen across the water between forested hills",
+          "alt_ta": "காட்டு மலைகளுக்கு நடுவே, நீருக்கு அப்பால் தெரியும் சேர்வலாறு அணை",
+          "width": 960,
+          "height": 720,
+          "credit": "Vjgeorgeinn",
+          "source_url": "https://commons.wikimedia.org/wiki/File:ServalarDam_-_Mundanthurai.jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
     },
     {
       "slug": "banatheertham-falls",
@@ -368,7 +420,20 @@
         12
       ],
       "cluster": "papanasam-hills",
-      "hours": 2
+      "hours": 2,
+      "images": [
+        {
+          "src": "/assets/img/places/thiruppudaimarudur-temple.jpg",
+          "alt": "Painted gopuram at the entrance of the Narumbunathar Temple, Thiruppudaimarudur",
+          "alt_ta": "திருப்புடைமருதூர் நாறும்பூநாதர் கோயில் நுழைவாயிலின் வண்ணக் கோபுரம்",
+          "width": 960,
+          "height": 636,
+          "credit": "PJeganathan",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Narumbunathaswamy_Temple_JEG2397.jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
     },
     {
       "slug": "kalakkad-mundanthurai",
@@ -470,7 +535,20 @@
         5
       ],
       "cluster": "nanguneri",
-      "hours": 3
+      "hours": 3,
+      "images": [
+        {
+          "src": "/assets/img/places/thalaiyanai.jpg",
+          "alt": "Forest stream rushing between trees and rocks at Thalaiyanai, Kalakkad",
+          "alt_ta": "களக்காடு தலையணையில் மரங்களுக்கும் பாறைகளுக்கும் இடையே பாயும் வன ஓடை",
+          "width": 960,
+          "height": 480,
+          "credit": "PMSathish33",
+          "source_url": "https://commons.wikimedia.org/wiki/File:%E0%AE%A4%E0%AE%B2%E0%AF%88%E0%AE%AF%E0%AE%A3%E0%AF%88.jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
     },
     {
       "slug": "thirukurungudi",
@@ -538,7 +616,20 @@
         3
       ],
       "cluster": "nanguneri",
-      "hours": 5
+      "hours": 5,
+      "images": [
+        {
+          "src": "/assets/img/places/thirumalai-nambi-temple.jpg",
+          "alt": "Entrance of the Thirumalai Nambi temple with red and white striped walls",
+          "alt_ta": "சிவப்பு வெள்ளைப் பட்டைகள் கொண்ட சுவருடன் திருமலை நம்பி கோயில் நுழைவாயில்",
+          "width": 960,
+          "height": 557,
+          "credit": "Raji.srinivas",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Malanambi_Entrance.jpg",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+        }
+      ]
     },
     {
       "slug": "kodumudiyar-dam",
@@ -866,7 +957,20 @@
       "timings": "9:30 AM to 5 PM. Closed on Fridays, second Saturdays and national holidays.",
       "timings_ta": "காலை 9:30 முதல் மாலை 5 வரை. வெள்ளி, இரண்டாம் சனி, தேசிய விடுமுறை நாட்களில் விடுமுறை.",
       "entry_fee": "Adults ₹5, children ₹3, foreign visitors ₹100. Camera ₹20, video ₹100. Listed on the district website and may have changed.",
-      "entry_fee_ta": "பெரியவர்கள் ₹5, குழந்தைகள் ₹3, வெளிநாட்டினர் ₹100. கேமரா ₹20, வீடியோ ₹100. மாவட்ட இணையதளத்தில் உள்ள கட்டணம்; மாறியிருக்கலாம்."
+      "entry_fee_ta": "பெரியவர்கள் ₹5, குழந்தைகள் ₹3, வெளிநாட்டினர் ₹100. கேமரா ₹20, வீடியோ ₹100. மாவட்ட இணையதளத்தில் உள்ள கட்டணம்; மாறியிருக்கலாம்.",
+      "images": [
+        {
+          "src": "/assets/img/places/government-museum-palayamkottai.jpg",
+          "alt": "Main building of the Government Museum with a dinosaur model in the garden",
+          "alt_ta": "தோட்டத்தில் டைனோசர் சிலையுடன் அரசு அருங்காட்சியகத்தின் முதன்மைக் கட்டடம்",
+          "width": 675,
+          "height": 900,
+          "credit": "Booradleyp1",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Tirunelveli_Govt_Museum_Main_Building.jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
     },
     {
       "slug": "uvari",
@@ -898,7 +1002,20 @@
       "lng": 77.8992,
       "schema_type": "TouristAttraction",
       "timings": "Swayambulinga Swamy Temple: 6 to 11 AM and 4 to 8 PM.",
-      "timings_ta": "சுயம்புலிங்க சுவாமி கோயில்: காலை 6–11, மாலை 4–8."
+      "timings_ta": "சுயம்புலிங்க சுவாமி கோயில்: காலை 6–11, மாலை 4–8.",
+      "images": [
+        {
+          "src": "/assets/img/places/uvari.jpg",
+          "alt": "Kappal Matha Church at Uvari, shaped like a ship carrying an aeroplane",
+          "alt_ta": "விமானத்தைச் சுமக்கும் கப்பல் வடிவில் அமைந்த உவரி கப்பல் மாதா தேவாலயம்",
+          "width": 500,
+          "height": 322,
+          "credit": "Beno Fernando",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Uvari_Kappal_Matha_Church.JPG",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+        }
+      ]
     },
     {
       "slug": "pattamadai-mats",
@@ -936,7 +1053,20 @@
       "hours": 1,
       "lat": 8.6642,
       "lng": 77.5822,
-      "schema_type": "TouristAttraction"
+      "schema_type": "TouristAttraction",
+      "images": [
+        {
+          "src": "/assets/img/places/pattamadai-mats.jpg",
+          "alt": "Workers finishing colourful korai grass mats outside a shop in Pattamadai",
+          "alt_ta": "பத்தமடையில் கடை முன் வண்ணக் கோரைப் பாய்களைத் தயாரிக்கும் தொழிலாளர்கள்",
+          "width": 960,
+          "height": 636,
+          "credit": "PJeganathan",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Pathamadai_mats_in_making_JEG1741.jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
     },
     {
       "slug": "courtallam-main-falls",
@@ -1024,7 +1154,19 @@
         12
       ],
       "cluster": "courtallam",
-      "hours": 1
+      "hours": 1,
+      "images": [
+        {
+          "src": "/assets/img/places/chitraruvi-courtallam.jpg",
+          "alt": "Chitraruvi falls running down over rocks among trees at Courtallam",
+          "alt_ta": "குற்றாலத்தில் மரங்களுக்கிடையே பாறைகள் மீது வழிந்தோடும் சிற்றருவி",
+          "width": 750,
+          "height": 1000,
+          "credit": "Raji.srinivas",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Chitraruvi.jpg",
+          "license": "Public domain"
+        }
+      ]
     },
     {
       "slug": "honey-falls-courtallam",
