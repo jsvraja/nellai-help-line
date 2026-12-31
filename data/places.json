@@ -387,7 +387,20 @@
       ],
       "cluster": "papanasam-hills",
       "hours": 3,
-      "added": "2026-12-24"
+      "added": "2026-12-24",
+      "images": [
+        {
+          "src": "/assets/img/places/banatheertham-falls.jpg",
+          "alt": "Banatheertham Falls pouring over rocks into the Karaiyar reservoir",
+          "alt_ta": "பாறைகள் மீது பாய்ந்து காரையார் நீர்த்தேக்கத்தில் விழும் பாணதீர்த்தம் அருவி",
+          "width": 960,
+          "height": 720,
+          "credit": "Rajkumar1985",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Banatheertham_Waterfalls.jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
     },
     {
       "slug": "thiruppudaimarudur-temple",
@@ -1008,12 +1021,12 @@
           "src": "/assets/img/places/uvari.jpg",
           "alt": "Kappal Matha Church at Uvari, shaped like a ship carrying an aeroplane",
           "alt_ta": "விமானத்தைச் சுமக்கும் கப்பல் வடிவில் அமைந்த உவரி கப்பல் மாதா தேவாலயம்",
-          "width": 500,
-          "height": 322,
-          "credit": "Beno Fernando",
-          "source_url": "https://commons.wikimedia.org/wiki/File:Uvari_Kappal_Matha_Church.JPG",
-          "license": "CC BY-SA 3.0",
-          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+          "width": 960,
+          "height": 432,
+          "credit": "SAHAYA RAJAN S",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Selva_matha_church_uvari.jpg",
+          "license": "CC0 1.0",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
         }
       ]
     },
@@ -1481,7 +1494,20 @@
         12
       ],
       "cluster": "courtallam",
-      "hours": 3
+      "hours": 3,
+      "images": [
+        {
+          "src": "/assets/img/places/thoranamalai.jpg",
+          "alt": "White steps climbing towards the rocky hill of the Thoranamalai Murugan temple",
+          "alt_ta": "தோரணமலை முருகன் கோயில் பாறை மலையை நோக்கி ஏறும் வெள்ளைப் படிகள்",
+          "width": 675,
+          "height": 1200,
+          "credit": "Manukrishnan80",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Thoranamalai_Sri_Murugan_Kovil.jpg",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+        }
+      ]
     },
     {
       "slug": "ramanathi-dam",
@@ -1680,7 +1706,20 @@
         12
       ],
       "cluster": "courtallam",
-      "hours": 2
+      "hours": 2,
+      "images": [
+        {
+          "src": "/assets/img/places/adavinainar-dam.jpg",
+          "alt": "The tall wall of Adavinainar Dam with cloudy hills behind",
+          "alt_ta": "மேகம் சூழ்ந்த மலைகளின் பின்னணியில் அடவிநயினார் அணையின் உயர்ந்த சுவர்",
+          "width": 960,
+          "height": 720,
+          "credit": "Eeebalaji82",
+          "source_url": "https://commons.wikimedia.org/wiki/File:%E0%AE%85%E0%AE%9F%E0%AE%B5%E0%AE%BF%E0%AE%A8%E0%AE%AF%E0%AE%BF%E0%AE%A9%E0%AE%BE%E0%AE%B0%E0%AF%8D_%E0%AE%85%E0%AE%A3%E0%AF%881_%E0%AE%A4%E0%AE%AE%E0%AE%BF%E0%AE%B4%E0%AF%8D%E0%AE%A8%E0%AE%BE%E0%AE%9F%E0%AF%81.jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
     },
     {
       "slug": "karuppanadhi-dam",
@@ -1705,7 +1744,20 @@
         1
       ],
       "cluster": "courtallam",
-      "hours": 2
+      "hours": 2,
+      "images": [
+        {
+          "src": "/assets/img/places/karuppanadhi-dam.jpg",
+          "alt": "Karuppanadhi Dam reservoir at the foot of the Western Ghats",
+          "alt_ta": "மேற்குத் தொடர்ச்சி மலையின் அடிவாரத்தில் கருப்பாநதி அணை நீர்த்தேக்கம்",
+          "width": 960,
+          "height": 540,
+          "credit": "Uyarafath",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Karuppanadhi_dam.jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
     },
     {
       "slug": "gadananathi-dam-sivasailam",
@@ -1735,7 +1787,20 @@
         12
       ],
       "cluster": "courtallam",
-      "hours": 2
+      "hours": 2,
+      "images": [
+        {
+          "src": "/assets/img/places/gadananathi-dam-sivasailam.jpg",
+          "alt": "Gadananathi Dam bank and reservoir below green hills",
+          "alt_ta": "பசுமையான மலைகளின் கீழே கடனாநதி அணையின் கரையும் நீர்த்தேக்கமும்",
+          "width": 960,
+          "height": 720,
+          "credit": "Rahuljeswin",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Gadana_nadi_dam.jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
     },
     {
       "slug": "ilanji-kumarar-temple",
@@ -1772,7 +1837,20 @@
       "cluster": "courtallam",
       "hours": 1,
       "timings": "About 6:15 AM to 12:30 PM and 4:30 to 8 PM. Temple office: 04633 283201.",
-      "timings_ta": "சுமார் காலை 6:15 – 12:30, மாலை 4:30 – 8. கோயில் அலுவலகம்: 04633 283201."
+      "timings_ta": "சுமார் காலை 6:15 – 12:30, மாலை 4:30 – 8. கோயில் அலுவலகம்: 04633 283201.",
+      "images": [
+        {
+          "src": "/assets/img/places/ilanji-kumarar-temple.jpg",
+          "alt": "Gopuram of the Ilanji Kumarar Temple with a vel above the entrance",
+          "alt_ta": "நுழைவாயிலின் மேல் வேலுடன் இலஞ்சி குமாரர் கோயில் கோபுரம்",
+          "width": 960,
+          "height": 720,
+          "credit": "Sumathy1959",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Ilanji_Kumaran_Temple.jpg",
+          "license": "CC0 1.0",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+        }
+      ]
     },
     {
       "slug": "krishnapuram-anjaneyar-temple",
@@ -1887,7 +1965,20 @@
         9
       ],
       "cluster": "courtallam",
-      "hours": 3
+      "hours": 3,
+      "images": [
+        {
+          "src": "/assets/img/places/shenbagadevi-falls.jpg",
+          "alt": "Shenbagadevi Falls in the dry season, a thin stream falling into a rock pool",
+          "alt_ta": "வறண்ட காலத்தில் பாறைக் குளத்தில் மெல்லிய ஓடையாக விழும் செண்பகாதேவி அருவி",
+          "width": 750,
+          "height": 1000,
+          "credit": "Pandiaeee",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Shenbagadevifalls.jpg",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+        }
+      ]
     },
     {
       "slug": "ayikudi-balasubramanya-temple",
@@ -1920,7 +2011,20 @@
         12
       ],
       "cluster": "courtallam",
-      "hours": 1
+      "hours": 1,
+      "images": [
+        {
+          "src": "/assets/img/places/ayikudi-balasubramanya-temple.jpg",
+          "alt": "Crowd at the Ayikudi temple during the Skanda Sashti festival",
+          "alt_ta": "கந்த சஷ்டி விழாவில் ஆய்க்குடி கோயிலில் திரண்ட பக்தர்கள்",
+          "width": 960,
+          "height": 720,
+          "credit": "Harivel17",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Ayikudi_Balasubramanya_Swami.jpg",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+        }
+      ]
     }
   ],
   "clusters": [
