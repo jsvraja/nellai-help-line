@@ -1139,7 +1139,20 @@
         9
       ],
       "cluster": "courtallam",
-      "hours": 1
+      "hours": 1,
+      "images": [
+        {
+          "src": "/assets/img/places/tiger-falls-courtallam.jpg",
+          "alt": "People bathing at the low, wide Tiger Falls in Courtallam",
+          "alt_ta": "குற்றாலம் புலி அருவியில் குளிக்கும் மக்கள்",
+          "width": 960,
+          "height": 720,
+          "credit": "Aronrusewelt",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Courtallam_Tiger_falls.JPG",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+        }
+      ]
     },
     {
       "slug": "chitraruvi-courtallam",
@@ -1203,7 +1216,21 @@
         3
       ],
       "cluster": "courtallam",
-      "hours": 5
+      "hours": 5,
+      "images": [
+        {
+          "src": "/assets/img/places/honey-falls-courtallam.jpg",
+          "alt": "Honey Falls dropping down a rock cleft in the forest above Courtallam",
+          "alt_ta": "குற்றாலத்துக்கு மேலே உள்ள காட்டில் பாறை இடுக்கில் விழும் தேனருவி",
+          "width": 750,
+          "height": 1000,
+          "credit": "Jabbarcommons",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Thenaruvi.jpg",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "focus": "top"
+        }
+      ]
     },
     {
       "slug": "five-falls",
